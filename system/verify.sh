@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # backlabel - independent system verification
