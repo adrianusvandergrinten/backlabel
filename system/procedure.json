@@ -1,9 +1,9 @@
-
 {
   "schema_version": "1.0.0",
   "module": "system",
   "description": "Establish the native Arch Linux foundation of backlabel",
   "status": "active_development",
+  "working_directory": "system",
   "prerequisites": {
     "operating_system": "Arch Linux",
     "root_access": true,
@@ -18,7 +18,8 @@
   },
   "authority": {
     "human_controlled": true,
-    "configuration_changes_require_authorisation": true
+    "configuration_changes_require_authorisation": true,
+    "automatic_reboot_permitted": false
   },
   "procedures": [
     {
@@ -34,18 +35,53 @@
       "id": "system.02",
       "name": "Package management",
       "script": "packages.sh",
-      "execution": "bash packages.sh",
-      "read_only": false,
-      "status": "planned",
+      "default_execution": "bash packages.sh",
+      "operations": [
+        {
+          "name": "inspect",
+          "execution": "bash packages.sh --inspect",
+          "read_only": true
+        },
+        {
+          "name": "upgrade",
+          "execution": "bash packages.sh --upgrade",
+          "read_only": false,
+          "human_authorisation_required": true,
+          "confirmation": "UPGRADE"
+        }
+      ],
+      "status": "published",
       "independently_verified": false
     },
     {
       "id": "system.03",
       "name": "System hardening",
       "script": "hardening.sh",
-      "execution": "bash hardening.sh",
-      "read_only": false,
-      "status": "planned",
+      "default_execution": "bash hardening.sh",
+      "operations": [
+        {
+          "name": "inspect",
+          "execution": "bash hardening.sh --inspect",
+          "read_only": true
+        },
+        {
+          "name": "apply",
+          "execution": "bash hardening.sh --apply",
+          "read_only": false,
+          "human_authorisation_required": true,
+          "confirmation": "HARDEN"
+        }
+      ],
+      "configuration": {
+        "path": "/etc/sysctl.d/90-backlabel-hardening.conf",
+        "overwrite_existing": false,
+        "parameters": {
+          "kernel.kptr_restrict": 2,
+          "kernel.dmesg_restrict": 1,
+          "kernel.yama.ptrace_scope": 1
+        }
+      },
+      "status": "published",
       "independently_verified": false
     },
     {
@@ -54,7 +90,12 @@
       "script": "verify.sh",
       "execution": "bash verify.sh",
       "read_only": true,
-      "status": "planned",
+      "exit_codes": {
+        "0": "passed",
+        "1": "failed",
+        "2": "human_review_required"
+      },
+      "status": "published",
       "independently_verified": false
     }
   ],
@@ -65,7 +106,16 @@
     "minimise_dependencies": true,
     "protect_sensitive_information": true,
     "document_unresolved_findings": true,
-    "independent_verification": true
-  }
+    "independent_verification": true,
+    "post_reboot_verification": true
+  },
+  "outstanding": [
+    "Independent procedure execution",
+    "Processor-specific microcode management",
+    "Processor mitigation assessment",
+    "Kernel replacement protection",
+    "Configuration conflict detection",
+    "Failure recovery and rollback",
+    "Post-reboot persistence verification"
+  ]
 }
-
