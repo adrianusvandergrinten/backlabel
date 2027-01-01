@@ -23,6 +23,16 @@
   },
   "procedures": [
     {
+      "id": "system.00",
+      "name": "Repository bootstrap",
+      "documentation": "../README.md#bootstrap",
+      "execution": "manual",
+      "read_only": false,
+      "human_authorisation_required": true,
+      "status": "published",
+      "independently_verified": false
+    },
+    {
       "id": "system.01",
       "name": "Initial system inspection",
       "script": "inspect.sh",

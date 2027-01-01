@@ -10,6 +10,10 @@ The system module establishes the native Arch Linux foundation of an independent
 
 No particular hosting provider, hardware configuration or virtualisation platform is required by design.
 
+## Bootstrap
+
+Complete [system.00 in the repository bootstrap instructions](../README.md#bootstrap) before running the system procedures. Record the repository commit locally. The first executable procedure is `system.01` (`bash inspect.sh`), which requires root authority and is read-only.
+
 ## Scope
 
 - Initial system inspection
