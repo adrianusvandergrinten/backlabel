@@ -8,7 +8,7 @@ backlabel provides the technological foundation for establishing and operating a
 
 ## System requirements
 
-web3 basics:
+web3 preconditions:
 
 - Jekyll machine readable application layer
 - Arch Linux native operating environment
