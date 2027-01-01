@@ -22,7 +22,10 @@ Refer to README.md and backlabel.json for the definition, architecture and gover
 
 ## Operational procedures
 
+- Assess every existing Arch Linux installation against the established operational requirements, adapting checks to its infrastructure.
 - Inspect the existing environment before modifying it.
+- Preserve configurations that already satisfy requirements; do not modify them merely to reproduce the reference implementation.
+- Distinguish shared assessment requirements from conditional, instance-specific remediation. Record satisfied, not applicable and unresolved requirements separately.
 - Identify prerequisites and instance-specific parameters.
 - Present intended changes and obtain human authorisation.
 - Preserve existing configurations where appropriate.

@@ -34,6 +34,12 @@ Configuration knowledge is maintained in machine-readable JSON, supported by nat
 
 Implementation does not require artificial intelligence or a particular intelligence provider. Published procedures must be sufficient without access to previous conversations.
 
+### Consistency across installations
+
+backlabel aims to establish a consistent operational foundation across existing Arch Linux installations, independently of their underlying infrastructure. Configuration procedures assess the existing environment, preserve valid configurations and apply only necessary, explicitly authorised modifications. Infrastructure-specific characteristics determine the applicable implementation steps, not the overall methodology.
+
+Consistency means satisfying established operational requirements, not reproducing identical configurations. An installation that already satisfies a requirement needs no modification for that requirement. Applicability across physical, virtual and cloud infrastructure is a design objective; independent validation remains outstanding.
+
 ### Continuous implementation
 
 Review the published procedure, execute only authorised operations, assess the results, document generalisable findings, obtain authorisation for improvements, publish them and verify the updated procedure before relying on it. Keep instance-specific evidence private. Distinguish reference execution from independent verification and retain unresolved requirements explicitly.

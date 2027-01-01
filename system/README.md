@@ -43,6 +43,10 @@ Configuration procedures must accommodate the actual characteristics of the unde
 
 Hardware-specific and provider-specific requirements must be identified rather than assumed.
 
+Apply the same assessment methodology to existing Arch Linux installations on physical, virtual and cloud infrastructure. Assess applicable requirements for package consistency, boot configuration, storage integrity, security and recovery. Select checks appropriate to the actual environment; for example, physical RAID and firmware checks may not apply to a virtual guest. Preserve configurations that already satisfy the requirements. Record satisfied requirements without modification, non-applicable requirements with their rationale, and unresolved requirements without claiming success. Apply only necessary, explicitly authorised remediation.
+
+The physical reference implementation is evidence for its own environment, not a mandatory hardware configuration or proof of applicability to every installation. Independent validation across infrastructure types remains outstanding.
+
 Preserve administrative access and recovery capabilities throughout implementation.
 
 All consequential changes require human authorisation.
