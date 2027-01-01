@@ -4,15 +4,15 @@ agentic commerce utilizing backlabel governance
 
 ## Purpose
 
-backlabel provides the technological foundation to establish and operate an independent node where each instance retains its own infrastructure, cryptographic identity and economic autonomy in order to automatically selling goods online.
+backlabel provides the technological foundation to establish and operate an independent node where each instance retains its own infrastructure, cryptographic identity and economic autonomy.
 
 ## System requirements
 
-- Jekyll machine readable application layer
-- Arch Linux native operating environment
+- Jekyll
+- Arch Linux
 - Root access and internet connectivity
 
-It is designed for native deployment on physical or virtual infrastructure, without requiring any containerization or orchestration platforms like docker or kubernetes: plain Linux.
+It is designed for native deployment on physical or virtual infrastructure, without requiring any containerization or orchestration platforms like docker or kubernetes.
 
 ## Architecture
 
