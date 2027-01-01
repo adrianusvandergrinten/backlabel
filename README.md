@@ -8,8 +8,6 @@ backlabel provides the technological foundation for establishing and operating a
 
 ## System requirements
 
-web3
-
 - Jekyll machine readable application layer
 - Arch Linux native operating environment
 - Root access and internet connectivity
@@ -18,13 +16,9 @@ It is designed for native deployment on physical or virtual infrastructure, with
 
 ## Architecture
 
-environments
-
 - Administration
 - Development
 - Production
-
-The architecture incorporates Jekyll production.
 
 ## Governance
 
