@@ -67,7 +67,21 @@
         }
       ],
       "status": "published",
-      "independently_verified": false
+      "independently_verified": false,
+      "repository_assessment": {
+        "documentation": "README.md#package-repository-assessment-and-remediation-system02",
+        "execution": "manual",
+        "status": "published",
+        "independently_verified": false,
+        "stable_repositories_preferred": true,
+        "additional_repositories_require_operational_justification": true,
+        "cached_membership_establishes_provenance": false,
+        "configuration_backup_required": true,
+        "configuration_change_requires_human_authorisation": true,
+        "verify_effective_repositories": true,
+        "package_version_consistency_review_required": true,
+        "automatic_package_transaction": false
+      }
     },
     {
       "id": "system.03",
@@ -161,7 +175,19 @@
       "system.02": {
         "status": "inspection_completed",
         "upgrade": "not_executed",
-        "configuration_changes": false
+        "configuration_changes": false,
+        "repository_assessment": {
+          "source_commit": "9c0d04551fc57d2efa455d2a7fe14da45c0d00f2",
+          "status": "read_only_assessment_reported",
+          "testing_configuration_inconsistent": true,
+          "lib32_matches_reported": false,
+          "cached_multilib_installed_matches_reported": false,
+          "operational_multilib_requirement_identified": false,
+          "historical_provenance_verified": false,
+          "upstream_currency_verified": false,
+          "remediation": "proposed_not_executed",
+          "rollback": "not_executed"
+        }
       }
     }
   }

@@ -47,6 +47,77 @@ Preserve administrative access and recovery capabilities throughout implementati
 
 All consequential changes require human authorisation.
 
+## Package repository assessment and remediation (system.02)
+
+Perform this assessment before authorising a package upgrade. Prefer stable repositories and enable additional repositories only for established operational requirements. Multilib is not universally prohibited.
+
+### Read-only assessment
+
+Review the effective repositories and configuration, including any included configuration files:
+
+```bash
+pacman-conf --repo-list
+cat /etc/pacman.conf
+pacman -Dk
+```
+
+Keep private repository details local. Review repository ordering, signature policy, package exclusions and testing repository compatibility. If multilib and multilib-testing are both enabled, inspect installed packages and cached repository membership:
+
+```bash
+pacman -Qq | grep '^lib32-'
+pacman -Sl multilib multilib-testing | grep '\[installed'
+```
+
+Adapt the repository names to the enabled repositories. Check command errors separately from an empty match result (grep status 1); a missing or unreadable database is not evidence of absence. Review installed package dependencies and operational requirements. Cached membership does not establish historical package provenance or current upstream versions. Review installed versions against coherent repository metadata before any upgrade; do not refresh databases in isolation and then install individual packages.
+
+### Conditional remediation
+
+If assessment establishes that additional repositories are unnecessary, propose disabling them. If testing packages or dependencies may remain, stop and establish a coherent migration plan before upgrading. Disabling a repository does not downgrade installed packages. Do not remove packages or automatically downgrade the system.
+
+Obtain explicit human authorisation for the exact configuration change. Preserve administrative and recovery access. Ensure no package transaction is running. As root, preserve the original configuration with a unique backup and verify it before editing:
+
+```bash
+backup=$(mktemp /etc/pacman.conf.backlabel.XXXXXXXX)
+cp -a -- /etc/pacman.conf "$backup"
+cmp -- /etc/pacman.conf "$backup"
+printf 'Recovery backup: %s\n' "$backup"
+```
+
+Execute each command only after the preceding command succeeds; stop on failure. Record the backup path privately. If included files require changes, preserve and verify those files separately before editing.
+
+Use an available trusted text editor to comment out only the authorised repository headers and their associated directives. For an instance that requires neither multilib repository, the relevant entries may become:
+
+```ini
+#[multilib-testing]
+#Include = /etc/pacman.d/mirrorlist
+
+#[multilib]
+#Include = /etc/pacman.d/mirrorlist
+```
+
+Do not alter unrelated options. Review the exact difference and verify the resulting effective repositories and local package database:
+
+```bash
+diff -u -- "$backup" /etc/pacman.conf
+pacman-conf --repo-list
+pacman -Dk
+```
+
+A diff status of 1 indicates differences; a higher status indicates an error. If verification fails or unexpected differences appear, stop. With human authorisation, restore the recorded original configuration (and any changed included files) before package transactions, and repeat verification:
+
+```bash
+cp -a -- "$backup" /etc/pacman.conf
+cmp -- "$backup" /etc/pacman.conf
+pacman-conf --repo-list
+pacman -Dk
+```
+
+Configuration restoration alone cannot undo a package transaction. Review package version consistency, upstream Arch Linux notices, kernel and microcode changes, and recovery arrangements before separately authorising a coherent full upgrade. No automatic reboot or package transaction is part of this remediation.
+
+### Reference assessment status
+
+A maintainer-reported read-only assessment at revision `9c0d04551fc57d2efa455d2a7fe14da45c0d00f2` found multilib-testing enabled without core-testing or extra-testing. No installed lib32-prefixed packages or installed names matching the cached multilib repositories were reported. No operational multilib requirement was identified. A stable core and extra configuration was proposed for this instance, subject to further assessment and separate authorisation. Historical provenance and upstream currency remain unresolved. Remediation and rollback have not been executed or independently verified.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.
