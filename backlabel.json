@@ -1,0 +1,68 @@
+
+{
+  "schema_version": "1.0.0",
+  "identity": {
+    "name": "backlabel",
+    "description": "blockchain participation utilizing backlabel governance"
+  },
+  "purpose": {
+    "independent_node": true,
+    "instance_autonomy": {
+      "infrastructure": true,
+      "cryptographic_identities": true,
+      "governance": true,
+      "economic_autonomy": true
+    }
+  },
+  "system_requirements": {
+    "application_layer": {
+      "technology": "Jekyll",
+      "machine_readable": true
+    },
+    "operating_environment": {
+      "distribution": "Arch Linux",
+      "native": true
+    },
+    "root_access_required": true,
+    "internet_connectivity_required": true
+  },
+  "deployment": {
+    "physical_infrastructure": true,
+    "virtual_infrastructure": true,
+    "containerisation_required": false,
+    "orchestration_required": false
+  },
+  "architecture": {
+    "operational_environments": [
+      "administration",
+      "development",
+      "production"
+    ],
+    "environment_separation": true,
+    "further_blockchain_integration": true
+  },
+  "governance": {
+    "name": "backlabel governance",
+    "token": {
+      "name": "Siacoin",
+      "symbol": "SC",
+      "role": "official_governance_token"
+    }
+  },
+  "independence": {
+    "reference_implementation": "backlabel.me",
+    "reference_implementation_required": false,
+    "commercial_dependency": false,
+    "economic_dependency": false
+  },
+  "implementation": {
+    "configuration_format": "JSON",
+    "procedure_language": "Bash",
+    "independent_verification": true
+  },
+  "development": {
+    "status": "active_development",
+    "individual_implementation_records": true,
+    "individual_verification_records": true
+  }
+}
