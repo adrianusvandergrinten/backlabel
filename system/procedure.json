@@ -175,7 +175,7 @@
       "system.02": {
         "status": "inspection_completed",
         "upgrade": "not_executed",
-        "configuration_changes": false,
+        "configuration_changes": true,
         "repository_assessment": {
           "source_commit": "9c0d04551fc57d2efa455d2a7fe14da45c0d00f2",
           "status": "read_only_assessment_reported",
@@ -185,8 +185,18 @@
           "operational_multilib_requirement_identified": false,
           "historical_provenance_verified": false,
           "upstream_currency_verified": false,
-          "remediation": "proposed_not_executed",
-          "rollback": "not_executed"
+          "remediation": "completed_reference_execution",
+          "rollback": "not_executed",
+          "remediation_source_commit": "51a392f64ec0e755fe5779c46a1f1c89fb07c102",
+          "configuration_backup_verified": true,
+          "authorised_difference_verified": true,
+          "effective_repositories_verified": [
+            "core",
+            "extra"
+          ],
+          "package_database_consistency_verified": true,
+          "package_transaction_performed": false,
+          "independently_verified": false
         }
       }
     }
