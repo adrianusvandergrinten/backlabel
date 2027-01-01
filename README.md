@@ -14,7 +14,7 @@ web3
 - Arch Linux native operating environment
 - Root access and internet connectivity
 
-It is designed for native deployment on physical or virtual infrastructure, without requiring containerization or orchestration platforms.
+It is designed for native deployment on physical or virtual infrastructure, without requiring any containerization or orchestration platforms like docker or kubernetes. Plain Linux.
 
 ## Architecture
 
@@ -24,7 +24,7 @@ environments
 - Development
 - Production
 
-The architecture incorporates Jekyll, while remaining open to further blockchain integration.
+The architecture incorporates Jekyll production.
 
 ## Governance
 
