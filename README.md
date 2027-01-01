@@ -31,9 +31,7 @@ Siacoin (SC) is the official governance token of backlabel.
 
 ## Independence
 
-backlabel.me is an implementation of backlabel, not a prerequisite for implementing backlabel.
-
-No dependency on its commercial services or economic value proposition is required.
+backlabel.me is an implementation of backlabel, not a prerequisite for implementing backlabel. No dependency on its commercial services or economic value proposition is required.
 
 ## Implementation
 
