@@ -4,7 +4,7 @@ agentic commerce utilizing backlabel governance
 
 ## Purpose
 
-backlabel provides the technological foundation for establishing and operating an independent node where each instance retains its own infrastructure, cryptographic identities, backlabel governance and economic autonomy.
+backlabel provides the technological foundation for establishing and operating an independent node where each instance retains its own infrastructure, cryptographic identities, backlabel governance and economic autonomy for selling goods online.
 
 ## System requirements
 
