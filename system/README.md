@@ -118,6 +118,20 @@ Configuration restoration alone cannot undo a package transaction. Review packag
 
 A maintainer-reported read-only assessment at revision `9c0d04551fc57d2efa455d2a7fe14da45c0d00f2` found multilib-testing enabled without core-testing or extra-testing. No installed lib32-prefixed packages or installed names matching the cached multilib repositories were reported. No operational multilib requirement was identified. A stable core and extra configuration was proposed for this instance, subject to further assessment and separate authorisation. Historical provenance and upstream currency remain unresolved. The subsequent authorised reference remediation used commit `51a392f64ec0e755fe5779c46a1f1c89fb07c102`. Administrative access and absence of an active package transaction were checked. The original configuration was preserved and compared successfully. Only the two multilib repository headers and their associated Include directives were commented out. The effective repositories were verified as core and extra, and `pacman -Dk` reported no database errors. No package transaction was performed. The recovery copy remains local. This is a successful maintainer-reported reference execution, not independent verification. Rollback remains untested. Operators whose repository configuration already meets their operational requirements need not repeat the modification.
 
+### Post-remediation package consistency assessment
+
+After verifying the effective repository configuration and local database integrity, inspect installed packages against the cached metadata of the remaining repositories. These checks do not require root authority:
+
+```bash
+pacman -Qm
+pacman -Qu
+pacman -Sl core extra | grep '\[installed:'
+```
+
+Adapt the repository names to the actual enabled repositories. The first command lists foreign packages (installed names absent from the configured cached sync databases); the second lists cached upgrades; the third identifies installed versions differing from corresponding cached repository versions, in either direction. Check command errors separately from empty results. For the pipeline, inspect Bash's `PIPESTATUS` immediately: pacman must succeed and grep status 1 means no matches. Do not treat missing or unreadable databases as a successful assessment. Review any reported differences individually, including intentional foreign packages and repository priority; do not automatically remove or downgrade packages.
+
+At revision `2f19515a5af4539cd6bc5afbc7828ccb144fb54b`, the maintainer reported no output or visible errors from all three commands after remediation to core and extra. This supports local cached package consistency; individual exit statuses were not recorded. No additional system modification or package transaction was performed. Historical package provenance, upstream currency, independent verification and upgrade readiness remain unresolved. Review upstream notices, boot and kernel configuration, processor microcode, storage health and recovery access before authorising a full upgrade. Do not refresh sync databases in isolation and then install individual packages.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.

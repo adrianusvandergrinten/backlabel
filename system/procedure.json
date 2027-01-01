@@ -81,6 +81,22 @@
         "verify_effective_repositories": true,
         "package_version_consistency_review_required": true,
         "automatic_package_transaction": false
+      },
+      "post_remediation_assessment": {
+        "documentation": "README.md#post-remediation-package-consistency-assessment",
+        "execution": "manual",
+        "read_only": true,
+        "root_required": false,
+        "commands": [
+          "pacman -Qm",
+          "pacman -Qu",
+          "pacman -Sl core extra | grep '\\[installed:'"
+        ],
+        "repository_names_instance_specific": true,
+        "command_errors_require_review": true,
+        "cached_metadata_only": true,
+        "independently_verified": false,
+        "status": "published"
       }
     },
     {
@@ -196,6 +212,20 @@
           ],
           "package_database_consistency_verified": true,
           "package_transaction_performed": false,
+          "independently_verified": false
+        },
+        "post_remediation_assessment": {
+          "source_commit": "2f19515a5af4539cd6bc5afbc7828ccb144fb54b",
+          "status": "maintainer_reported",
+          "foreign_packages_reported": false,
+          "cached_upgrades_reported": false,
+          "version_differences_reported": false,
+          "visible_errors_reported": false,
+          "exit_statuses_recorded": false,
+          "configuration_changes": false,
+          "package_transaction_performed": false,
+          "upstream_currency_verified": false,
+          "historical_provenance_verified": false,
           "independently_verified": false
         }
       }
