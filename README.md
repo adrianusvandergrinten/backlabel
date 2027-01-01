@@ -7,15 +7,17 @@ backlabel provides the technological foundation for establishing and operating a
 
 ## System requirements
 
+web3 basics:
+
 - Jekyll machine readable application layer
 - Arch Linux native operating environment
 - Root access and internet connectivity
 
-It is designed for native deployment on physical or virtual infrastructure, without requiring containerisation or orchestration platforms.
+It is designed for native deployment on physical or virtual infrastructure, without requiring containerization or orchestration platforms.
 
 ## Architecture
 
-It establishes three distinct operational environments:
+Three distinct operational environments:
 
 - Administration
 - Development
