@@ -59,6 +59,28 @@ Distinguish between existing system conditions, proposed changes, implemented ch
 
 The presence of a procedure does not establish that its implementation has been verified.
 
+## Reference execution findings
+
+The reference execution on physical infrastructure used commit `80810b5361425c16bd302ef505efff58f061efaf`. This is a maintainer-reported execution, not independent third-party verification.
+
+- system.00: repository acquisition as a non-root owner succeeded with Git already installed and a newly created local account. The missing-Git and virtual infrastructure paths remain untested.
+- system.01: read-only inspection completed. No virtualisation was detected; the non-zero detection status is expected in that case. Processor mitigation information and active RAID members were reported, but microcode currency, disk health, backups and firewall protection were not established.
+- system.02: read-only package inspection completed; the local database consistency check reported no errors, and no foreign packages or cached upgrades were listed. A testing repository was enabled. Processor-specific microcode and an LTS kernel were installed. Multiple firewall management packages were present. No upgrade or configuration change was performed.
+
+### Outstanding assessment requirements
+
+- Distinguish expected diagnostic exit statuses from failures.
+- Assess processor-specific microcode installation, loading and currency, and interpret mitigation reports.
+- Assess storage redundancy, disk health and independent recovery arrangements.
+- Identify listening services and active firewall rules; assess configuration conflicts before changing services.
+- Review repository compatibility and installed package dependencies before changing repository configuration. Do not assume that testing or multilib repositories can safely be removed.
+- Distinguish cached package information from upstream currency. Review upstream notices, kernel changes and recovery access before an authorised full upgrade.
+- Provide kernel replacement protection, failure recovery and rollback, and post-reboot persistence verification.
+- Provide sanitised inspection reporting; do not publish raw instance-specific evidence.
+- Validate reproducibility on independent infrastructure and with different intelligence providers or without AI.
+
+These requirements are not implemented or verified merely by being documented. Do not proceed with consequential changes until relevant findings and prerequisites have been reviewed and human authorisation obtained.
+
 ## Development status
 
 This module is under active development. Individual procedures are reviewed and verified separately.

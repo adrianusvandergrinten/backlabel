@@ -123,7 +123,10 @@
     "protect_sensitive_information": true,
     "document_unresolved_findings": true,
     "independent_verification": true,
-    "post_reboot_verification": true
+    "post_reboot_verification": true,
+    "continuous_publication": true,
+    "publication_requires_human_authorisation": true,
+    "ai_required": false
   },
   "outstanding": [
     "Independent procedure execution",
@@ -132,6 +135,34 @@
     "Kernel replacement protection",
     "Configuration conflict detection",
     "Failure recovery and rollback",
-    "Post-reboot persistence verification"
-  ]
+    "Post-reboot persistence verification",
+    "Expected diagnostic exit status classification",
+    "Storage redundancy and disk health assessment",
+    "Listening service and firewall assessment",
+    "Repository compatibility and dependency assessment",
+    "Upstream package currency assessment",
+    "Sanitised inspection reporting",
+    "Independent cross-provider and AI-free reproducibility"
+  ],
+  "reference_execution": {
+    "source_commit": "80810b5361425c16bd302ef505efff58f061efaf",
+    "infrastructure": "physical",
+    "evidence": "maintainer_reported",
+    "independent_verification": false,
+    "procedures": {
+      "system.00": {
+        "status": "completed",
+        "coverage": "git_present_new_non_root_account"
+      },
+      "system.01": {
+        "status": "completed",
+        "configuration_changes": false
+      },
+      "system.02": {
+        "status": "inspection_completed",
+        "upgrade": "not_executed",
+        "configuration_changes": false
+      }
+    }
+  }
 }

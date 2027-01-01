@@ -32,6 +32,12 @@ backlabel.me is an implementation of backlabel, not a prerequisite for implement
 
 Configuration knowledge is maintained in machine-readable JSON, supported by native bash procedures and independent verification.
 
+Implementation does not require artificial intelligence or a particular intelligence provider. Published procedures must be sufficient without access to previous conversations.
+
+### Continuous implementation
+
+Review the published procedure, execute only authorised operations, assess the results, document generalisable findings, obtain authorisation for improvements, publish them and verify the updated procedure before relying on it. Keep instance-specific evidence private. Distinguish reference execution from independent verification and retain unresolved requirements explicitly.
+
 ## Bootstrap
 
 Start with an existing Arch Linux installation, administrative access and internet connectivity. Use the same procedure on physical and virtual infrastructure.
@@ -96,7 +102,7 @@ Record the commit locally for reproducibility. Review the published procedures b
 cd system
 ```
 
-Run the initial read-only inspection with root authority (use an authorised privilege escalation mechanism if not already root):
+Run the initial read-only inspection with root authority (use an authorised privilege escalation mechanism if not already root). When returning to an existing root session, the working directory may change. Navigate to the reviewed checkout using its absolute path (for example `/home/exampleuser/backlabel/system`); do not assume that `~` refers to the repository owner's home. Review the trusted script and ensure it has not changed before privileged execution:
 
 ```bash
 bash inspect.sh

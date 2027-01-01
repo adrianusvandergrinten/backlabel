@@ -50,6 +50,15 @@ Do not represent untested procedures as verified.
 
 Use published backlabel procedures when implementing backlabel itself.
 
+## Continuous publication
+
+- Support implementation by humans without AI and by interchangeable intelligence providers.
+- Record generalisable findings, prerequisites, limitations and proposed improvements in the public repository as implementation proceeds.
+- Obtain human authorisation before publishing changes to the shared repository.
+- Review and verify published changes before relying on them in subsequent procedures.
+- Distinguish reference execution from independent verification; do not require conversation history or provider-specific instructions.
+- Keep private operational evidence local to the instance.
+
 ## Governance
 
 Respect Siacoin (SC) as the official backlabel governance token.
