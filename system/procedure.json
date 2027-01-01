@@ -1,1 +1,71 @@
 
+{
+  "schema_version": "1.0.0",
+  "module": "system",
+  "description": "Establish the native Arch Linux foundation of backlabel",
+  "status": "active_development",
+  "prerequisites": {
+    "operating_system": "Arch Linux",
+    "root_access": true,
+    "internet_connectivity": true
+  },
+  "dependencies": {
+    "hosting_provider": null,
+    "hardware_platform": null,
+    "llm_provider": null,
+    "containerisation_required": false,
+    "orchestration_required": false
+  },
+  "authority": {
+    "human_controlled": true,
+    "configuration_changes_require_authorisation": true
+  },
+  "procedures": [
+    {
+      "id": "system.01",
+      "name": "Initial system inspection",
+      "script": "inspect.sh",
+      "execution": "bash inspect.sh",
+      "read_only": true,
+      "status": "published",
+      "independently_verified": false
+    },
+    {
+      "id": "system.02",
+      "name": "Package management",
+      "script": "packages.sh",
+      "execution": "bash packages.sh",
+      "read_only": false,
+      "status": "planned",
+      "independently_verified": false
+    },
+    {
+      "id": "system.03",
+      "name": "System hardening",
+      "script": "hardening.sh",
+      "execution": "bash hardening.sh",
+      "read_only": false,
+      "status": "planned",
+      "independently_verified": false
+    },
+    {
+      "id": "system.04",
+      "name": "System verification",
+      "script": "verify.sh",
+      "execution": "bash verify.sh",
+      "read_only": true,
+      "status": "planned",
+      "independently_verified": false
+    }
+  ],
+  "requirements": {
+    "inspect_before_modification": true,
+    "preserve_administrative_access": true,
+    "preserve_recovery_capabilities": true,
+    "minimise_dependencies": true,
+    "protect_sensitive_information": true,
+    "document_unresolved_findings": true,
+    "independent_verification": true
+  }
+}
+
