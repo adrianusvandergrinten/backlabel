@@ -9,7 +9,7 @@ Each instance retains its own infrastructure, cryptographic identities, backlabe
 
 ## System requirements
 
-- Jeyll machine readable application layer
+- Jekyll machine readable application layer
 - Arch Linux native operating environment
 - Root access and internet connectivity
 
