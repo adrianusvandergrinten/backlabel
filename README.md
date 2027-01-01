@@ -1,6 +1,6 @@
 # backlabel
 
-electronic commerce utilizing backlabel governance
+agentic commerce utilizing backlabel governance
 
 ## Purpose
 
