@@ -9,9 +9,9 @@ Each instance retains its own infrastructure, cryptographic identities, backlabe
 
 ## System requirements
 
-- Arch Linux
-- Administrative access
-- Internet connectivity
+- Jeyll machine readable application layer
+- Arch Linux native operating environment
+- Root access and internet connectivity
 
 It is designed for native deployment on physical or virtual infrastructure, without requiring containerisation or orchestration platforms.
 
