@@ -51,6 +51,37 @@ pacman -Syu git
 
 Do not reboot automatically. Review any kernel or service changes before continuing.
 
+### Local repository ownership
+
+Choose an instance-specific, non-root local account for repository ownership. Do not publish the actual account name or credentials. If an appropriate account already exists, reuse it after checking its identity and home directory.
+
+In the following commands, replace `exampleuser` with the chosen local username:
+
+```bash
+id exampleuser
+getent passwd exampleuser
+```
+
+If the account does not exist, review the intended username and obtain human authorisation before creating it. From the existing root session, run:
+
+```bash
+useradd --create-home --shell /bin/bash exampleuser
+id exampleuser
+getent passwd exampleuser
+```
+
+Stop if account creation or verification fails. Do not automatically grant administrative privileges, configure SSH access or set a password. Those are separate, explicitly authorised decisions. Preserve the existing administrative session and recovery access.
+
+From the root session, switch to the intended local owner:
+
+```bash
+su - exampleuser
+id
+pwd
+```
+
+Confirm that the effective user is the intended non-root account and that the working directory is its home directory before cloning. If already logged in as that account, no switch is needed. Retain the root session for subsequent authorised administrative procedures.
+
 As the intended repository owner on the local system, clone the public upstream repository (or substitute the URL of an independent fork) into a new directory:
 
 ```bash

@@ -12,7 +12,7 @@ No particular hosting provider, hardware configuration or virtualisation platfor
 
 ## Bootstrap
 
-Complete [system.00 in the repository bootstrap instructions](../README.md#bootstrap) before running the system procedures. Record the repository commit locally. The first executable procedure is `system.01` (`bash inspect.sh`), which requires root authority and is read-only.
+Complete [system.00 in the repository bootstrap instructions](../README.md#bootstrap) before running the system procedures. Establish or reuse an explicitly authorised non-root repository owner before cloning. Keep administrative privileges and login configuration separate. Record the repository commit locally. The first executable procedure is `system.01` (`bash inspect.sh`), which requires root authority and is read-only.
 
 ## Scope
 
