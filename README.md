@@ -12,7 +12,7 @@ backlabel provides the technological foundation to establish and operate an inde
 - Arch Linux native operating environment
 - Root access and internet connectivity
 
-It is designed for native deployment on physical or virtual infrastructure, without requiring any containerization or orchestration platforms like docker or kubernetes. Plain Linux.
+It is designed for native deployment on physical or virtual infrastructure, without requiring any containerization or orchestration platforms like docker or kubernetes: plain Linux.
 
 ## Architecture
 
