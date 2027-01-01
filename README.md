@@ -1,5 +1,6 @@
 # backlabel
-blockchain participation utilizing backlabel governance
+
+electronic commerce utilizing backlabel governance
 
 ## Purpose
 
