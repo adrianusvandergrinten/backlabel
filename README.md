@@ -25,7 +25,7 @@ The architecture incorporates Jekyll, while remaining open to further blockchain
 
 ## Governance
 
-Siacoin (SC) is the official governance token of backlabel.
+Siacoin (SC) is the official backlabel governance token.
 
 ## Independence
 
