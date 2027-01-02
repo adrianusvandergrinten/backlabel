@@ -374,12 +374,68 @@
         "additional_packages_required_for_assessment": false
       },
       "implementation_pending": [
-        "functional_signing_and_verification_tests",
         "trusted_signer_enrollment",
         "protected_trust_storage",
         "revocation_enforcement",
         "replay_protection"
-      ]
+      ],
+      "reference_functional_verification": {
+        "repository_commit": "abebdcae44983e8f1e8f454b3688aacdca4a88b9",
+        "environment": "isolated_non_root_directory_outside_repository",
+        "directory_mode": "0700",
+        "private_key_mode": "0600",
+        "public_key_mode": "0644",
+        "disposable_key": true,
+        "empty_passphrase_for_disposable_test_only": true,
+        "algorithm": "ed25519",
+        "signature_format": "SSHSIG",
+        "namespace": "backlabel.authorization",
+        "payload": "synthetic_json_not_operational_authorization",
+        "methodology": "Generate disposable key, register public key in isolated allowed signers file, sign exact synthetic record bytes, verify original and altered payloads, wrong namespace, unauthorized principal and revoked key using isolated KRL.",
+        "tests": [
+          {
+            "test": "valid_signature",
+            "expected": "accept",
+            "exit_status": 0,
+            "passed": true
+          },
+          {
+            "test": "altered_record",
+            "expected": "reject",
+            "exit_status": 255,
+            "passed": true
+          },
+          {
+            "test": "incorrect_namespace",
+            "expected": "reject",
+            "exit_status": 255,
+            "passed": true
+          },
+          {
+            "test": "unauthorized_principal",
+            "expected": "reject",
+            "exit_status": 255,
+            "passed": true
+          },
+          {
+            "test": "revoked_signing_key",
+            "expected": "reject",
+            "exit_status": 255,
+            "passed": true
+          }
+        ],
+        "tests_passed": 5,
+        "tests_failed": 0,
+        "evidence_source": "human_reported_terminal_output",
+        "independently_reproduced": false,
+        "distinct_untrusted_key_tested": false,
+        "operational_authorization_enforcement_verified": false,
+        "production_trust_enrolled": false,
+        "test_artifacts_remain": true,
+        "packages_installed": false,
+        "system_configuration_modified": false,
+        "instance_specific_key_material_published": false
+      }
     }
   },
   "development": {
