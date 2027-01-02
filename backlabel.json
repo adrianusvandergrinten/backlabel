@@ -257,6 +257,48 @@
       "definition_reference_implies_satisfaction": false,
       "actual_instance_evidence_required": true,
       "unresolved_required_prerequisites_block_execution": true
+    },
+    "validation_model": {
+      "structural": {
+        "schema_conformance_required": true,
+        "uuid_format_validation_required": true,
+        "timestamp_format_validation_required": true,
+        "structural_validity_implies_authorization": false
+      },
+      "referential": {
+        "instance_binding_required": true,
+        "execution_binding_required": true,
+        "procedure_binding_required": true,
+        "operation_binding_required": true,
+        "repository_commit_binding_required": true,
+        "parameters_digest_binding_required": true
+      },
+      "temporal": {
+        "authorization_expiry_validation_required": true,
+        "chronological_execution_history_required": true
+      },
+      "authority": {
+        "authenticity_required": true,
+        "approved_scope_validation_required": true,
+        "revocation_check_required": true,
+        "consumed_authorization_reuse_permitted": false
+      },
+      "transition": {
+        "permitted_transitions_required": true,
+        "transition_guards_required": true,
+        "history_consistency_required": true
+      },
+      "verification": {
+        "required_condition_coverage_required": true,
+        "required_evidence_validation_required": true,
+        "pending_required_conditions_prevent_completion": true,
+        "failed_required_conditions_prevent_completion": true
+      },
+      "failure_policy": {
+        "invalid_authorization_permits_execution": false,
+        "unresolved_required_validation_permits_execution": false,
+        "unresolved_required_verification_permits_completion": false
+      }
     }
   },
   "development": {
