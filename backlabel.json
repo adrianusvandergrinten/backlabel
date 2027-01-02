@@ -227,7 +227,8 @@
       "record_directories": {
         "executions": "executions",
         "authorizations": "authorizations",
-        "verifications": "verifications"
+        "verifications": "verifications",
+        "enrollments": "enrollments"
       },
       "external_database_required": false,
       "external_service_required": false,
@@ -330,7 +331,8 @@
         "authorization": "backlabel.authorization",
         "execution": "backlabel.execution",
         "verification": "backlabel.verification",
-        "instance": "backlabel.instance"
+        "instance": "backlabel.instance",
+        "enrollment": "backlabel.enrollment"
       },
       "trust": {
         "trusted_signer_enrollment_required": true,
@@ -477,15 +479,16 @@
         "unrestricted_root_can_circumvent_local_trust_protections": true
       },
       "implementation_pending": [
-        "atomic_trust_updates",
         "key_rotation_and_revocation_procedures",
         "trust_recovery_procedure",
-        "identity_registry_collection_structure",
         "formal_schema_validation",
         "bootstrap_execution_and_verification",
         "filesystem_policy_enforcement",
-        "proof_of_possession_protocol",
-        "restricted_evidence_storage_definition"
+        "challenge_encoding_and_nonce_generation",
+        "enrollment_challenge_consumption_enforcement",
+        "restricted_evidence_storage_permissions",
+        "multi_file_trust_transaction_implementation",
+        "interrupted_update_recovery_implementation"
       ],
       "identity_registry_schema": "schemas/identity.schema.json",
       "filesystem_policy": {
@@ -517,6 +520,50 @@
         "agent_self_enrollment_permitted": false,
         "private_key_transfer_permitted": false,
         "completion_requires_verification": true
+      },
+      "registry_collection": {
+        "schema": "schemas/identity-registry.schema.json",
+        "initial_revision": 1,
+        "sequential_revision_required": true,
+        "unique_key_identifiers_required": true,
+        "consistent_identity_associations_required": true,
+        "instance_binding_required": true,
+        "authorized_updates_only": true
+      },
+      "enrollment_protocol": {
+        "signature_namespace": "backlabel.enrollment",
+        "signed_payload": "exact_challenge_bytes",
+        "required_challenge_fields": [
+          "nonce",
+          "instance_id",
+          "key_fingerprint",
+          "expires_at"
+        ],
+        "unique_unpredictable_nonce_required": true,
+        "single_use_challenge_required": true,
+        "expected_public_key_verification_required": true,
+        "expected_namespace_verification_required": true,
+        "challenge_expiry_validation_required": true,
+        "challenge_instance_and_key_binding_required": true,
+        "proof_of_possession_implies_authority": false,
+        "separate_trusted_bootstrap_approval_required": true
+      },
+      "enrollment_evidence_storage": {
+        "directory": "/var/lib/backlabel/enrollments",
+        "restricted_access_required": true,
+        "public_access_permitted": false,
+        "confidential_evidence_in_readable_registry_permitted": false,
+        "human_private_key_storage_permitted": false
+      },
+      "trust_update_requirements": {
+        "concurrent_modifications_permitted": false,
+        "candidate_validation_before_activation_required": true,
+        "atomic_individual_file_replacement_required": true,
+        "multi_file_consistency_required": true,
+        "affected_authorization_blocked_during_inconsistent_or_interrupted_update": true,
+        "previous_valid_configuration_preservation_required": true,
+        "authorized_recovery_only": true,
+        "unauthorized_rollback_permitted": false
       }
     }
   },

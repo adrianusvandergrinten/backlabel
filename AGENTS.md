@@ -49,6 +49,12 @@ Follow the global trust model and identity record schema. Preserve valid existin
 
 Protect trust configuration under `/etc/backlabel/trust/` according to the declared ownership and permissions. Ordinary execution agents may read non-confidential trust records but must not modify them. Keep confidential enrollment evidence in separate restricted storage and never expose trust configuration through the web or public repository. Do not self-enroll, expand authority or treat a valid signature alone as authorization. Unrestricted root access can circumvent local protections.
 
+## Enrollment proof and trust updates
+
+Use the identity registry collection schema and validate instance binding, unique key identifiers, consistent identity associations and sequential revisions. Enrollment requires a unique unpredictable, single-use, expiring challenge bound to the instance and expected key fingerprint. Verify the exact challenge bytes with the expected public key in the `backlabel.enrollment` namespace. Proof of possession is not operational authorization and does not replace explicit trusted bootstrap approval. Keep restricted enrollment evidence under `/var/lib/backlabel/enrollments`, separate from readable trust configuration.
+
+Serialize authorized trust updates, validate candidates before activation, require atomic individual file replacement and maintain consistency across the registry, allowed signers and revocation list. Block affected authorization during inconsistent or interrupted updates. Preserve the previous valid configuration for authorized recovery only; never perform unauthorized rollback. Individual atomic file replacements alone do not establish multi-file consistency.
+
 ## Foundation
 
 Refer to README.md and backlabel.json for the definition, architecture and governance of backlabel.
