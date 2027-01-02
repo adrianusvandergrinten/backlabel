@@ -157,6 +157,44 @@
           "not_applicable"
         ]
       }
+    },
+    "authorization_model": {
+      "authority": "human",
+      "explicit_authorization_required": true,
+      "technical_access_implies_authorization": false,
+      "record_required": true,
+      "record_storage_scope": "local_instance",
+      "required_record_fields": [
+        "authorization_id",
+        "instance_id",
+        "execution_id",
+        "procedure_id",
+        "operation",
+        "scope",
+        "parameters_digest",
+        "repository_commit",
+        "authorizer_identity",
+        "decision",
+        "issued_at",
+        "expires_at",
+        "authorization_evidence"
+      ],
+      "decisions": [
+        "approved",
+        "denied",
+        "revoked"
+      ],
+      "validation": {
+        "authenticity_required": true,
+        "scope_validation_required": true,
+        "instance_binding_required": true,
+        "execution_binding_required": true,
+        "expiry_validation_required": true,
+        "revocation_check_required": true,
+        "revalidation_before_execution": true,
+        "agent_self_authorization_permitted": false,
+        "authorization_reuse_permitted": false
+      }
     }
   },
   "development": {
