@@ -336,6 +336,23 @@
           "stop_on_failed_condition": true,
           "waives_boot_or_upgrade_recovery": false
         }
+      },
+      "redundant_account_removal": {
+        "scope": "all_existing_arch_linux_installations",
+        "manual_procedure": true,
+        "conditional_on_identified_redundant_account": true,
+        "skip_if_none": true,
+        "mandatory_username": null,
+        "explicit_human_authorisation_required": true,
+        "verify_alternative_administrative_access": true,
+        "assess_authentication_processes_jobs_services_groups_filesystems_subordinate_ids_and_provisioning": true,
+        "review_retention_rollback_and_recovery": true,
+        "stop_on_unresolved_dependencies": true,
+        "force_removal": false,
+        "verify_numeric_ownership_and_account_dependencies": true,
+        "preserve_shared_infrastructure_and_historical_records": true,
+        "automatic_provisioning_reset": false,
+        "independently_verified": false
       }
     },
     {
@@ -866,6 +883,49 @@
           "independent_recovery_verified": false,
           "independently_verified": false,
           "system_03_complete": false
+        },
+        "administrator_followup": {
+          "source_commit": "8814e5d029b11a2f21ad3e450625b48b01456efa",
+          "evidence": "maintainer_reported",
+          "sudo_cache_invalidated": true,
+          "sudo_noninteractive_uid": 0,
+          "other_account_sudo_denied": true,
+          "unexpected_password_status": "P",
+          "password_status_origin_established": false,
+          "password_locked_after_correction": true,
+          "post_lock_sudo_cache_invalidated": true,
+          "post_lock_sudo_noninteractive_uid": 0,
+          "fresh_post_lock_ssh_session_explicitly_confirmed": false
+        },
+        "redundant_account_removal": {
+          "source_commit": "8814e5d029b11a2f21ad3e450625b48b01456efa",
+          "evidence": "maintainer_reported",
+          "provider_provisioned_account": true,
+          "explicit_human_authorisation": true,
+          "implementation_before_publication": true,
+          "password_locked": true,
+          "running_processes_reported": false,
+          "conventional_authorized_keys_empty": true,
+          "root_filesystem_ownership_confined_to_home": true,
+          "exclusive_primary_group": true,
+          "cloud_init_done": true,
+          "users_groups_completion_marker_present": true,
+          "native_userdel_recursive_home": true,
+          "missing_mail_spool_reported": true,
+          "exit_status_captured": false,
+          "account_absent": true,
+          "primary_group_absent": true,
+          "wheel_membership_removed": true,
+          "subordinate_id_entries_absent": true,
+          "home_absent": true,
+          "root_filesystem_numeric_ownership_absent": true,
+          "selected_transient_filesystem_search_no_matches": true,
+          "all_nested_mounts_checked": false,
+          "external_dependencies_comprehensively_excluded": false,
+          "shared_provisioning_preserved": true,
+          "permanent_recreation_prevention_verified": false,
+          "independent_recovery_verified": false,
+          "independently_verified": false
         }
       }
     }
