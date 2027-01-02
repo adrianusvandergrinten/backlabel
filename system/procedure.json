@@ -310,12 +310,24 @@
         "inspect_include_and_match_scope": true,
         "validate_staged_complete_configuration": true,
         "verify_administrator_and_root_effective_policy": true,
-        "independent_recovery_required_for_consequential_access_changes": true,
         "human_authorisation_required": true,
         "automatic_reload": false,
         "automatic_root_access_restriction": false,
         "verify_sudo_before_root_restriction": true,
-        "independently_verified": false
+        "independently_verified": false,
+        "independent_recovery_required_for_existing_access_restriction": true,
+        "narrowly_scoped_establishment_exception": {
+          "preserve_existing_administrative_access": true,
+          "verified_separate_public_key_login": true,
+          "verified_configuration_backup": true,
+          "rollback_plan_required": true,
+          "validate_scope_and_effective_policy": true,
+          "preserve_existing_sessions": true,
+          "explicit_human_acceptance_of_residual_lockout_risk": true,
+          "verify_fresh_connections": true,
+          "stop_on_failed_condition": true,
+          "waives_boot_or_upgrade_recovery": false
+        }
       }
     },
     {
@@ -804,7 +816,22 @@
           "ssh_policy_modified": false,
           "ssh_reloaded": false,
           "independent_recovery_verified": false,
-          "independently_verified": false
+          "independently_verified": false,
+          "candidate_validation": {
+            "source_commit": "7065a1e6bf3cec80ca405cf1acada7125f227b7d",
+            "syntax_no_errors_reported": true,
+            "diff_only_intended_three_lines": true,
+            "administrator_loopback_policy_expected": true,
+            "root_loopback_policy_expected": true,
+            "administrator_client_source_address_policy_expected": true,
+            "complete_effective_policy_equivalence_verified": false,
+            "all_relevant_contexts_verified": false,
+            "active_configuration_modified": false,
+            "reloaded": false,
+            "backup_verified": false,
+            "activation_authorised": false,
+            "independent_recovery_verified": false
+          }
         }
       }
     }
