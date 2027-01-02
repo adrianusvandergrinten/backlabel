@@ -85,6 +85,25 @@
       "required": true,
       "execution_success_implies_verification": false,
       "record_unresolved_findings": true
+    },
+    "state_model": {
+      "initial_state": "pending",
+      "states": [
+        "pending",
+        "assessing",
+        "awaiting_human",
+        "authorized",
+        "executing",
+        "verifying",
+        "completed",
+        "not_applicable",
+        "blocked",
+        "failed"
+      ],
+      "completion_requires_verification": true,
+      "state_persistence_required": true,
+      "state_storage_scope": "local_instance",
+      "public_state_disclosure_default": false
     }
   },
   "development": {
