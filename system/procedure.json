@@ -300,7 +300,15 @@
         "preserve_root_access": true,
         "verify_complete_policy_and_authentication": true,
         "independent_recovery_distinct": true,
-        "independently_verified": false
+        "independently_verified": false,
+        "passwordless_explicit_alternative": {
+          "human_authorisation_required": true,
+          "unrestricted_process_privileges": true,
+          "human_presence_enforced": false,
+          "separate_unprivileged_agent_identities_required": true,
+          "local_password_required": false,
+          "verification": "sudo -k; sudo -n id -u"
+        }
       },
       "staged_ssh_authentication": {
         "scope": "all_existing_arch_linux_installations",
@@ -832,6 +840,32 @@
             "activation_authorised": false,
             "independent_recovery_verified": false
           }
+        },
+        "administrative_access_implementation": {
+          "source_commit": "cdcf3e9fcc9d8322ccca5ef67f6a37463afbfa8f",
+          "evidence": "maintainer_reported",
+          "ssh_backup_comparison_exit_status": 0,
+          "administrator_effective_diff_only_password_authentication": true,
+          "root_effective_diff_empty": true,
+          "activation_authorised": true,
+          "residual_lockout_risk_accepted": true,
+          "fresh_administrator_login_reported": true,
+          "fresh_root_login_reported": true,
+          "active_administrator_public_key_enabled": true,
+          "active_administrator_password_authentication_enabled": false,
+          "active_administrator_keyboard_interactive_enabled": false,
+          "passwordless_sudo_explicitly_authorised": true,
+          "local_password_set": false,
+          "fresh_password_status_verified": false,
+          "individual_sudo_rule_recognized": true,
+          "sudoers_permissions_corrected": true,
+          "sudoers_complete_syntax_valid": true,
+          "sudo_noninteractive_uid": 0,
+          "cache_invalidation_reported": false,
+          "other_account_post_change_policy_verified": false,
+          "independent_recovery_verified": false,
+          "independently_verified": false,
+          "system_03_complete": false
         }
       }
     }
