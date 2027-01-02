@@ -202,7 +202,13 @@
         "automatic_service_restart": false,
         "automatic_reboot": false,
         "consequential_changes_require_human_authorisation_and_independent_recovery": true,
-        "independently_verified": false
+        "independently_verified": false,
+        "marked_service_lifecycle": {
+          "inspect_effective_hooks_and_installed_documentation": true,
+          "inspect_current_service_markers_read_only": true,
+          "distinguish_job_completion_service_activation_and_reconnection": true,
+          "execute_service_jobs_during_assessment": false
+        }
       }
     },
     {
@@ -479,7 +485,7 @@
             "wildcard_listening": true,
             "syntax_validation": "maintainer_confirmed",
             "transaction_restart_hooks_reviewed": true,
-            "enqueue_marked_hook_reviewed": false,
+            "enqueue_marked_hook_reviewed": true,
             "independent_access_verified": false,
             "firewall_verified": false
           },
@@ -517,11 +523,34 @@
             "boot_critical_remediation",
             "ssh_hardening",
             "firewall_assessment",
-            "remaining_transaction_hook_review",
             "post_reboot_verification",
             "historical_execution_and_runtime_authority",
-            "independent_verification"
-          ]
+            "independent_verification",
+            "actual_transaction_service_behavior_and_marker_clearing",
+            "remote_reconnection"
+          ],
+          "marked_service_lifecycle": {
+            "source_commit": "5cc071f8acc720cfbdf8551d4ef729448211607c",
+            "package": "systemd",
+            "package_version": "262.2-1",
+            "hook": "35-systemd-enqueue-marked.hook",
+            "timing": "PostTransaction",
+            "trigger": "upgrade of usr/lib/systemd/system/*",
+            "hook_and_script_package_owned": true,
+            "installed_documentation_reviewed": true,
+            "waits_for_jobs_by_default": true,
+            "inactive_restart_reload_targets_not_started": true,
+            "multiple_restart_requests_possible": true,
+            "actual_duplicate_restarts_established": false,
+            "ssh_active_state": "active",
+            "ssh_sub_state": "running",
+            "ssh_markers_empty": true,
+            "ssh_automatic_restart_count": 0,
+            "marker_clearing_verified": false,
+            "transaction_executed": false,
+            "service_operations_executed": false,
+            "independently_verified": false
+          }
         }
       }
     }
