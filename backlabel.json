@@ -245,6 +245,12 @@
         "conversation_history_required": false,
         "reassessment_before_resumption": true,
         "authorization_revalidation_required": true
+      },
+      "schemas": {
+        "instance": "schemas/instance.schema.json",
+        "execution": "schemas/execution.schema.json",
+        "authorization": "schemas/authorization.schema.json",
+        "verification": "schemas/verification.schema.json"
       }
     },
     "prerequisite_validation": {

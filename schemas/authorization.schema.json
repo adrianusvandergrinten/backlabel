@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "backlabel authorization record",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "instance_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "authorization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "execution_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "procedure_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repository_commit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameters_digest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorizer_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "denied",
+        "revoked"
+      ]
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "authorization_evidence": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "instance_id",
+    "authorization_id",
+    "execution_id",
+    "procedure_id",
+    "operation",
+    "repository_commit",
+    "scope",
+    "parameters_digest",
+    "authorizer_identity",
+    "decision",
+    "issued_at",
+    "expires_at",
+    "authorization_evidence"
+  ],
+  "additionalProperties": false
+}
