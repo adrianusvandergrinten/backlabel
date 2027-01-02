@@ -60,6 +60,33 @@
     "procedure_language": "Bash",
     "independent_verification": true
   },
+  "execution": {
+    "provider_independent": true,
+    "human_execution_supported": true,
+    "agent_execution_supported": true,
+    "authority": {
+      "ultimate_authority": "human",
+      "agent_self_authorization": false,
+      "agent_self_privilege_escalation": false,
+      "human_authorization_required_for_changes": true
+    },
+    "identity": {
+      "human_agent_separation": true,
+      "human_private_key_disclosure_permitted": false,
+      "least_privilege": true
+    },
+    "interaction": {
+      "human_input_supported": true,
+      "suspend_on_missing_authorization": true,
+      "suspend_on_missing_required_input": true,
+      "resume_after_prerequisites_verified": true
+    },
+    "verification": {
+      "required": true,
+      "execution_success_implies_verification": false,
+      "record_unresolved_findings": true
+    }
+  },
   "development": {
     "status": "active_development",
     "individual_implementation_records": true,
