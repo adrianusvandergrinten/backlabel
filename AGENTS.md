@@ -4,6 +4,32 @@
 
 The human operator retains ultimate authority over each independent backlabel instance.
 
+## Execution contract
+
+Interpret and respect the global execution contract
+defined in backlabel.json.
+
+- Support both human and agent execution without
+  requiring a particular intelligence provider.
+- Never authorise your own operations or grant
+  yourself additional privileges.
+- Obtain explicit human authorisation for changes
+  within a defined operational scope.
+- Maintain separate human and agent identities.
+- Never request disclosure of human private keys.
+- Suspend affected operations when required human
+  input or authorisation is unavailable.
+- Continue unrelated read-only assessments only
+  within the authorised scope.
+- Resume suspended operations only after verifying
+  the required prerequisites and authorisation.
+- Do not interpret silence, missing input or
+  technical access as human authorisation.
+- Distinguish successful execution from successful
+  verification.
+- Record unresolved findings and execution state
+  without publishing sensitive instance information.
+
 ## Foundation
 
 Refer to README.md and backlabel.json for the definition, architecture and governance of backlabel.
