@@ -343,6 +343,54 @@ At revision `e840cb639b6120048d4a2783f06ceb7ef5897b07`, the maintainer reported 
 
 The inspected depmod and mkinitcpio transaction hooks and invoked scripts were package-owned by kmod and mkinitcpio. Static inspection identified module dependency generation and conditional metadata cleanup, preset creation/restoration, shell sourcing of configuration, kernel copying, boot artifact removal, and selective or general image regeneration. The mkinitcpio script can copy a kernel before generating its image; explicit rollback of the matching kernel/image pair was not established. The mdadm trigger can select presets using mdadm_udev, and other dependency changes can trigger regeneration without a kernel upgrade. Regeneration under the existing configuration could retain the previously identified hazardous unmanaged RAID hook; this is an existing customization, not a defect established in the native transaction scripts. No actual transaction, script execution test, configuration change, image regeneration or reboot was performed. Exit statuses were not recorded. Other transaction hooks, including those affecting SSH availability, require separate review. Independent recovery, native-only bootability, rollback and independent verification remain unresolved; planned consequential upgrades and reboot remain blocked.
 
+## Infrastructure provisioning and administrative access assessment (system.02)
+
+Assess existing provisioning mechanisms on every installation, including physical systems, virtual guests and cloud images. Neither cloud-init nor any provider, network manager, account name or storage layout is required. Distinguish absent or non-applicable mechanisms from unresolved inspection failures.
+
+### Administrative access and transaction effects
+
+Inspect effective SSH service units, drop-ins, package transaction hooks and invoked executables before changes that may affect access. Read scripts as data; do not execute or source excerpts. For OpenSSH and systemd installations, adapt these read-only examples to actual packages and units:
+
+- `systemctl cat sshd.service`
+- `systemctl show sshd.service -p ActiveState -p UnitFileState -p MainPID -p NRestarts -p NeedDaemonReload`
+- `sshd -t` and `sshd -T` with appropriate administrative authority; record exit statuses and account for Match contexts using appropriate connection parameters.
+- Inspect actual Include paths and ordering, authentication mechanisms, listening scope, account authority, forwarding and external key lookup. Compare with listening sockets and firewall policy.
+
+Use package ownership and integrity diagnostics with sufficient read authority. Distinguish inaccessible files, expected local configuration changes and effective tmpfiles ownership policy from unexplained executable discrepancies. Local package metadata is not independent cryptographic verification. Configuration syntax and effective on-disk policy do not prove the running daemon uses that policy or that reconnection works.
+
+Before authorised changes, establish a separate working administrative login, required privilege escalation, independent recovery, validated configuration, rollback and a controlled reconnection test. Preserve existing access. Do not automatically disable root/password access, restart services or alter firewall rules before prerequisites are met.
+
+### Provisioning provenance and lifecycle
+
+Where present, inspect provisioning service status, configuration, datasource policy, module frequency, execution records, markers and scripts. For cloud-init, `cloud-init status --long` and metadata-only listings of actual script directories are examples. Read relevant scripts individually without executing them. Keep credentials, hashes, addresses, hardware identifiers, instance IDs and raw logs private. Do not clear provisioning state, remove markers, rerun scripts or disable provisioning automatically.
+
+Assess target selection, platform assumptions, error propagation, idempotence, destructive operations, bootloader writes, account changes, service reloads and reboot requests. Markers and successful exit statuses do not prove successful execution. Review historical logs where available; timestamps may be unreliable. Preserve markers that prevent destructive repetition. Treat unattended destructive storage operations or reboot requests as hazards requiring explicit review, independent recovery and human authorisation before consequential changes.
+
+### Network and resource configuration
+
+Identify configuration ownership, protection attributes, effective precedence and runtime authority. For sysctl-managed systems, inspect actual configuration files and query named parameters without assignments. A textual search does not exclude wildcard settings, later writers or userspace network management. Compare actual addresses and routes with intended policy without disclosing identifiers. A kernel parameter discrepancy is not itself a kernel binary integrity violation. Userspace network management may legitimately configure addresses and routes while native router advertisement processing is disabled.
+
+Where applicable, inspect network manager service state, interface management and connection methods; compare available and total processors using `nproc` and `nproc --all`, and query supported/current interface channels using `ethtool -l` with the actual interface. Do not assume channel counts must equal processor counts. Assess swap availability and persistence against workload requirements without mandating swap. Do not change immutable attributes, apply sysctl settings, change channels, activate connections or reload services during inspection.
+
+### Reference execution findings
+
+Maintainer-reported physical reference execution at commit `0db27fd4f39269f428ad00e1d0acf639c9a5a4a6`; not independently verified.
+
+OpenSSH upgrade hooks mark and conditionally restart the service through native systemd tooling. Static review found no explicit connectivity check or rollback. The separate enqueue-marked transaction hook remains to be reviewed. Root package checks found a local sshd configuration difference and journal group difference consistent with inspected tmpfiles policy; ACLs and independent integrity remain unverified. An initial non-root check could not read a protected executable; the root repeat did not report that executable discrepancy. An illustrative shell branch was inadvertently entered at the terminal and rejected; no successful restart was indicated. Only executable instructions should be presented as commands.
+
+SSH was active and enabled with no observed unit drop-ins. Syntax validation was maintainer-confirmed; effective configuration reported wildcard IPv4/IPv6 listening, root and password authentication enabled, public-key authentication enabled, and systemd user database key lookup. An initial case-sensitive filter missed the reported settings; unfiltered inspection corrected this. A provider-associated unmanaged cloud-init drop-in enabled password authentication, and datasource policy was consistent with root/password access. Exact generation history, Match-specific policy, running daemon configuration, firewall protection and independent administrative access remain unresolved.
+
+Cloud-init reported completion without listed errors, with provider datasource and execution records; timestamps were not reliable evidence of execution time. Six vendor scripts were statically assessed, with no execution or modification during inspection:
+
+- Storage/bootloader: destructive disk preparation, RAID assembly and bootloader installation with insufficient target validation and error handling. Existing completion marker and historical log support prior provisioning; two bootloader installations reported completion with physical-volume warnings. Independent bootability and warning cause remain unresolved. Preserve the marker; do not rerun.
+- Swap: existing 8 GiB swapfile, restrictive permissions, active swap and matching fstab entry; workload suitability and persistence unverified. Script can mark completion without establishing success.
+- Networking: unmanaged immutable provider sysctl file; five of six queried settings matched. Interface router advertisement setting declared 2, runtime 0; no competing explicit assignment found in inspected locations. Active NetworkManager with manual IPv4 and automatic IPv6, dynamic global IPv6 address and RA-derived default route support legitimate userspace management, but exact writer, external connectivity and persistence remain unverified. Four available and eight total logical processors; four supported and configured combined channels. Script may request unsupported channel counts; historical command success and performance suitability unverified. Preserve current settings.
+- Account: distribution-specific password modification targeted an account absent from current account lookup (exit 2 twice); not applicable to current state. Historical account existence unknown.
+- SSH: conditional configuration rewrite and reload without explicit backup, validation or access verification. Provider-specific target and reboot marker absent; no explicit active ListenAddress found in inspected files. Effective wildcard listening is consistent with defaults, not proof of historical script execution.
+- Reboot: conditional marker removal followed by immediate or scheduled reboot, without independent readiness checks; failure may be masked and marker consumed. Marker absent at inspection. No reboot authorised or performed.
+
+No configuration remediation, package transaction, provisioning rerun or planned reboot occurred in this assessment. Independent recovery, hazardous boot customization remediation, SSH hardening, firewall assessment, remaining transaction hook review and post-reboot verification remain outstanding. Preserve private evidence and distinguish historical observations from current state.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.

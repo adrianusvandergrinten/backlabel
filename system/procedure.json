@@ -186,6 +186,23 @@
         "consequential_changes_require_human_authorisation": true,
         "automatic_reboot": false,
         "independently_verified": false
+      },
+      "infrastructure_provisioning_assessment": {
+        "scope": "all_existing_arch_linux_installations",
+        "provider_required": false,
+        "cloud_init_required": false,
+        "network_manager_required": false,
+        "read_only_assessment": true,
+        "inspect_administrative_access_and_transaction_hooks": true,
+        "inspect_provisioning_provenance_lifecycle_and_executable_customizations": true,
+        "inspect_runtime_configuration_authority_and_device_capabilities": true,
+        "preserve_justified_configuration_and_provisioning_markers": true,
+        "protect_private_evidence": true,
+        "automatic_provisioning_rerun": false,
+        "automatic_service_restart": false,
+        "automatic_reboot": false,
+        "consequential_changes_require_human_authorisation_and_independent_recovery": true,
+        "independently_verified": false
       }
     },
     {
@@ -448,6 +465,63 @@
           "exit_statuses_recorded": false,
           "independent_recovery_verified": false,
           "independently_verified": false
+        },
+        "infrastructure_provisioning_assessment": {
+          "source_commit": "0db27fd4f39269f428ad00e1d0acf639c9a5a4a6",
+          "maintainer_reported": true,
+          "independently_verified": false,
+          "ssh": {
+            "active": true,
+            "enabled": true,
+            "root_login_enabled": true,
+            "password_authentication_enabled": true,
+            "public_key_authentication_enabled": true,
+            "wildcard_listening": true,
+            "syntax_validation": "maintainer_confirmed",
+            "transaction_restart_hooks_reviewed": true,
+            "enqueue_marked_hook_reviewed": false,
+            "independent_access_verified": false,
+            "firewall_verified": false
+          },
+          "provisioning": {
+            "mechanism": "cloud-init",
+            "vendor_scripts_statically_assessed": 6,
+            "scripts_executed_during_assessment": 0,
+            "storage_destructive_operations_identified": true,
+            "storage_completion_marker_present": true,
+            "bootloader_warnings_unresolved": true,
+            "swap_active": true,
+            "swap_bytes": 8589934592,
+            "network_sysctl_unmanaged_immutable": true,
+            "network_parameters_matching": 5,
+            "network_parameters_assessed": 6,
+            "ipv6_accept_ra_declared": 2,
+            "ipv6_accept_ra_runtime": 0,
+            "ipv6_userspace_management": "supported_not_conclusively_established",
+            "ipv6_global_address_and_default_route_present": true,
+            "available_processors": 4,
+            "total_processors": 8,
+            "maximum_combined_channels": 4,
+            "current_combined_channels": 4,
+            "distribution_specific_account_lookup_exit_status": 2,
+            "distribution_specific_account_applicable": false,
+            "ssh_provider_target_present": false,
+            "reboot_marker_present": false,
+            "conditional_reboot_mechanism_identified": true
+          },
+          "configuration_changes": false,
+          "package_transaction": false,
+          "reboot_performed": false,
+          "unresolved": [
+            "independent_recovery",
+            "boot_critical_remediation",
+            "ssh_hardening",
+            "firewall_assessment",
+            "remaining_transaction_hook_review",
+            "post_reboot_verification",
+            "historical_execution_and_runtime_authority",
+            "independent_verification"
+          ]
         }
       }
     }
