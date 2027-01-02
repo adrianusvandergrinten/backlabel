@@ -195,6 +195,34 @@
         "agent_self_authorization_permitted": false,
         "authorization_reuse_permitted": false
       }
+    },
+    "persistence_model": {
+      "storage_scope": "local_instance",
+      "storage_format": "JSON",
+      "state_directory": "/var/lib/backlabel",
+      "instance_record": "instance.json",
+      "record_directories": {
+        "executions": "executions",
+        "authorizations": "authorizations",
+        "verifications": "verifications"
+      },
+      "external_database_required": false,
+      "external_service_required": false,
+      "provider_dependency": false,
+      "security": {
+        "least_privilege_required": true,
+        "public_access_permitted": false,
+        "human_private_key_storage_permitted": false,
+        "atomic_writes_required": true,
+        "concurrent_write_protection_required": true,
+        "record_integrity_required": true
+      },
+      "continuity": {
+        "agent_replacement_supported": true,
+        "conversation_history_required": false,
+        "reassessment_before_resumption": true,
+        "authorization_revalidation_required": true
+      }
     }
   },
   "development": {
