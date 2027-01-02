@@ -38,7 +38,7 @@
         "uri": "native_absolute_uri_syntax_profile_correction_pending_reference_verification"
       },
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "uuid": "passed",
         "date_time": "passed",
@@ -141,7 +141,7 @@
         "structural_validator_functionally_verified": false
       },
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 37,
         "tests_failed": 0,
@@ -181,7 +181,7 @@
         "independently_reproduced": false
       },
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 12,
         "tests_failed": 0,
@@ -207,7 +207,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 11,
         "tests_failed": 0,
@@ -232,7 +232,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 9,
         "tests_failed": 0,
@@ -250,7 +250,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 8,
         "tests_failed": 0,
@@ -268,7 +268,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 5,
         "tests_failed": 0,
@@ -287,9 +287,9 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
-        "tests_passed": 19,
+        "tests_passed": 23,
         "tests_failed": 0,
         "exit_status": 0,
         "independently_reproduced": false
@@ -298,7 +298,7 @@
         "assessed_snapshot_copies": true,
         "approval_evidence_binding": true,
         "tests_defined": 23,
-        "verification_pending": true,
+        "verification_pending": false,
         "operational_use_permitted": false
       }
     },
@@ -309,7 +309,7 @@
       "read_only": true,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "e5f06d49797b4e8f62fd3a8a4a24d87686c9d208",
+        "repository_commit": "602595997cb7bcb92080195e4f12e1d0c9fe6d31",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 9,
         "tests_failed": 0,
