@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Synthetic execution lifecycle only; never launches an operation."""
+import hashlib
 from datetime import datetime, timezone
 from uuid import UUID
 
@@ -79,6 +80,8 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
         aid = approval["authorization_id"]
         require(str(UUID(aid)) == aid, "authorization_uuid")
         store.consume("authorization", aid, execution_id)
+        store.write("approval-digest-" + aid, {"sha256": hashlib.sha256(payload).hexdigest(),
+                    "binding": execution_id})
         stamp = now.isoformat()
         record["transition_history"].append(dict(from_state="authorized",
             to_state="executing", recorded_at=stamp,
@@ -89,9 +92,14 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
         return record
 
 
-def guarded_candidate_complete(store, execution_id, instance, registry, approval,
-                               verification, required, model):
-    """Synthetic completion only. Evidence authenticity is not established."""
+def guarded_candidate_complete(store, execution_id, instance, registry, approval_payload,
+                               verification_payload, signature, allowed_signers, revoked_keys,
+                               required, model):
+    """Signed synthetic completion; no operational trust or evidence truth claim."""
+    from validate_authority import decode_record
+    from validate_verification import verify_candidate
+    approval = decode_record(approval_payload)
+    verification = decode_record(verification_payload)
     from validate import validate_record
     from validate_semantics import check_records, check_required_evidence
     from trust import check_candidate_registry
@@ -111,9 +119,14 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
         check_candidate_registry(instance, registry)
         marker = store.read("authorization-" + approval["authorization_id"])
         require(marker == {"binding": execution_id, "consumed": True}, "consumption_missing")
+        require(store.read("approval-digest-" + approval["authorization_id"]) ==
+                {"sha256": hashlib.sha256(approval_payload).hexdigest(), "binding": execution_id},
+                "approval_digest_mismatch")
         require(approval["decision"] == "approved", "approval_required")
         require(verification["verifier_identity"] != record["executor_identity"],
                 "independent_verifier_required")
+        verification = verify_candidate(verification_payload, signature, registry,
+                                        allowed_signers, revoked_keys)
         require(verification["outcome"] == "passed", "verification_not_passed")
         conditions = verification["conditions"]
         evidence = {item["condition"]: item for item in conditions}
@@ -131,5 +144,10 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
         canonical = {k: v for k, v in record.items() if k != "synthetic_only"}
         validate_record("execution", canonical)
         check_records(instance, canonical, [approval], [verification], registry, model, now)
+        vid = verification["verification_id"]
+        require(str(UUID(vid)) == vid, "verification_uuid")
+        require(store.read("verification-" + vid) is None, "verification_replayed")
+        store.write("verification-" + vid, {"binding": execution_id,
+                    "sha256": hashlib.sha256(verification_payload).hexdigest()})
         store.write(name, record)
         return record

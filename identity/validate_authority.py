@@ -18,11 +18,11 @@ def decode_record(payload):
                      parse_constant=reject_constant)
 
 
-def native_verify(payload, signature, principal, allowed_signers, revoked_keys):
+def native_verify(payload, signature, principal, allowed_signers, revoked_keys, namespace=NAMESPACE):
     # Paths must come from a trusted caller. No shell, no agent-supplied command.
     result = subprocess.run(
         ["/usr/bin/ssh-keygen", "-Y", "verify", "-f", str(allowed_signers),
-         "-I", principal, "-n", NAMESPACE, "-s", str(signature),
+         "-I", principal, "-n", namespace, "-s", str(signature),
          "-r", str(revoked_keys)],
         input=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         timeout=15, check=False)

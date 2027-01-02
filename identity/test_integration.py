@@ -24,7 +24,8 @@ class IntegrationTests(unittest.TestCase):
         self.store = Store(self.root)
         self.key = self.root / "key"
         other = self.root / "other"
-        for key in (self.key, other):
+        self.verifier_key = self.root / "verifier"
+        for key in (self.key, other, self.verifier_key):
             self.run_key("-t", "ed25519", "-N", "", "-f", key)
         public = " ".join((self.root / "key.pub").read_text().split()[:2])
         self.public = public
@@ -51,6 +52,14 @@ class IntegrationTests(unittest.TestCase):
             key_purpose="authorization", public_key=public, fingerprint=fingerprint(public))
         self.registry = dict(schema_version="1.0.0", revision=1, updated_at=stamp,
                              instance_id=self.instance["instance_id"], identities=[entry])
+        self.verifier = str(uuid4())
+        verifier_public = " ".join((self.root / "verifier.pub").read_text().split()[:2])
+        self.registry["identities"].append(dict(entry, identity_id=self.verifier,
+            key_id=str(uuid4()), key_purpose="verification", public_key=verifier_public,
+            fingerprint=fingerprint(verifier_public)))
+        self.verifier_allowed = self.root / "verifier-allowed"
+        self.verifier_allowed.write_text(self.verifier + ' namespaces="backlabel.verification" '
+                                         + verifier_public + "\n")
         approval = dict({k: self.record[k] for k in ("schema_version", "instance_id",
             "execution_id", "procedure_id", "operation", "repository_commit", "parameters_digest")},
                         authorization_evidence={}, authorization_id=self.aid, authorizer_identity=human,
@@ -121,14 +130,25 @@ class IntegrationTests(unittest.TestCase):
                    self.record["executor_identity"], datetime.now(timezone.utc))
         return dict({k: self.record[k] for k in ("schema_version", "instance_id",
             "execution_id", "procedure_id", "operation", "repository_commit")},
-            verification_id=str(uuid4()), verifier_identity=str(uuid4()),
+            verification_id=str(uuid4()), verifier_identity=self.verifier,
             verified_at=datetime.now(timezone.utc).isoformat(), outcome="passed",
             unresolved_findings=[], conditions=[
                 dict(condition="synthetic", outcome="passed", evidence={"test": True})])
 
-    def complete(self, verification):
+    def signed_verification(self, verification, namespace="backlabel.verification"):
+        payload = json.dumps(verification).encode()
+        path = self.root / ("verification-" + str(uuid4()))
+        path.write_bytes(payload)
+        self.run_key("-Y", "sign", "-f", self.verifier_key, "-n", namespace, path)
+        return payload, Path(str(path) + ".sig")
+
+    def complete_signed(self, payload, signature):
         return guarded_candidate_complete(self.store, self.eid, self.instance,
-            self.registry, self.approval, verification, ["synthetic"], self.model)
+            self.registry, self.payload, payload, signature, self.verifier_allowed,
+            self.revoked, ["synthetic"], self.model)
+
+    def complete(self, verification):
+        return self.complete_signed(*self.signed_verification(verification))
 
     def test_completion(self):
         self.assertEqual(self.complete(self.verification())["state"], "completed")
@@ -149,6 +169,41 @@ class IntegrationTests(unittest.TestCase):
         verification = self.verification()
         verification["conditions"][0]["outcome"] = "pending"
         with self.assertRaisesRegex(ValueError, "required_evidence_not_passed"):
+            self.complete(verification)
+
+    def test_verification_tampered(self):
+        payload, signature = self.signed_verification(self.verification())
+        with self.assertRaisesRegex(ValueError, "signature_rejected"):
+            self.complete_signed(payload + b" ", signature)
+
+    def test_verification_wrong_namespace(self):
+        payload, signature = self.signed_verification(self.verification(), "backlabel.authorization")
+        with self.assertRaisesRegex(ValueError, "signature_rejected"):
+            self.complete_signed(payload, signature)
+
+    def test_verification_revoked(self):
+        verification = self.verification()
+        self.run_key("-k", "-u", "-f", self.revoked, self.root / "verifier.pub")
+        with self.assertRaisesRegex(ValueError, "signature_rejected"):
+            self.complete(verification)
+
+    def test_verification_untrusted(self):
+        verification = self.verification()
+        self.registry["identities"][-1]["status"] = "revoked"
+        with self.assertRaisesRegex(ValueError, "unique_active_verifier_required"):
+            self.complete(verification)
+
+    def test_approval_substitution(self):
+        verification = self.verification()
+        self.payload += b" "
+        with self.assertRaisesRegex(ValueError, "approval_digest_mismatch"):
+            self.complete(verification)
+
+    def test_verification_replay(self):
+        verification = self.verification()
+        with self.store.transaction():
+            self.store.write("verification-" + verification["verification_id"], {"binding": self.eid})
+        with self.assertRaisesRegex(ValueError, "verification_replayed"):
             self.complete(verification)
 
     def test_challenge_consumption(self):
