@@ -962,6 +962,44 @@
           "independently_verified": false,
           "system_03_complete": false
         }
+      },
+      "system.04": {
+        "status": "executed_zero_failed_checks_review_pending",
+        "configuration_changes": false,
+        "verification_execution": {
+          "source_commit": "171faa48161ce9f2f35b8556fd3da6a325e9683c",
+          "evidence": "maintainer_reported",
+          "passed": 14,
+          "failed": 0,
+          "review_required": 13,
+          "arch_linux_detected": true,
+          "root_authority_confirmed": true,
+          "package_database_consistency_passed": true,
+          "runtime_kernel_parameters": {
+            "kernel.kptr_restrict": 2,
+            "kernel.dmesg_restrict": 1,
+            "kernel.yama.ptrace_scope": 1
+          },
+          "system_state": "running",
+          "failed_units_reported": 0,
+          "time_synchronised": true,
+          "processor_reports": {
+            "total": 19,
+            "not_affected": 6,
+            "mitigation_reported_review": 13,
+            "explicitly_unmitigated_reported": 0
+          },
+          "exit_status_captured": false,
+          "independent_recovery_verified": false,
+          "upstream_package_currency_verified": false,
+          "package_transaction_readiness_verified": false,
+          "boot_critical_raid_remediation_verified": false,
+          "configuration_precedence_verified": false,
+          "post_reboot_persistence_verified": false,
+          "rollback_verified": false,
+          "comprehensive_system_readiness_verified": false,
+          "independently_verified": false
+        }
       }
     }
   }

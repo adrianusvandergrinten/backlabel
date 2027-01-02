@@ -503,6 +503,12 @@ Reference execution at commit `d10be922347682248212f63e9f898f3144e01c06` (mainta
 
 This establishes the reported runtime implementation and configuration-file verification, not verified persistence or completion of all system.03 requirements. Configuration precedence, post-reboot persistence, rollback behavior, workload compatibility beyond the observed execution and independent reproducibility remain unverified. Independent recovery remains deferred; do not reboot or undertake blocked package or boot-critical changes merely to test persistence. The existing script and its explicit authorization mechanism remain unchanged.
 
+### Reference system verification execution (system.04)
+
+Reference execution at commit `171faa48161ce9f2f35b8556fd3da6a325e9683c` (maintainer-reported, not independently verified): the existing read-only verify.sh procedure was executed with root authority. Its reported summary was 14 passed, zero failed and 13 requiring review. Arch Linux detection, root authority, package database consistency, all three configured runtime kernel hardening parameters, running system state and time synchronization passed. The failed-unit listing reported zero loaded units. Of 19 processor vulnerability reports, six were classified as not affected and passed; 13 reported mitigations and retained the REVIEW classification. No explicitly unmitigated vulnerability was reported in this output. A reported mitigation is not proof of complete protection; retain review classification and distinguish local reports from current upstream assessment. No configuration changes were reported. The command exit status was not separately captured.
+
+Successful execution with zero failed checks establishes only the reported scope of the verification script, not comprehensive system readiness. Package database consistency does not establish package currency or full package integrity. The running service state does not establish external service reachability or application health. Independent recovery, upstream package currency and transaction readiness, boot-critical RAID remediation, configuration precedence, post-reboot persistence, rollback and independent reproducibility remain unresolved. Do not treat this execution as authorization for upgrades, reboot, boot-critical changes or restriction of existing root access. The executable verification procedure remains unchanged.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.
