@@ -324,7 +324,191 @@
         "automatic_upgrade": false,
         "automatic_reboot": false,
         "independently_verified": false
-      }
+      },
+      "authorization_gates": [
+        {
+          "id": "system.02.repository_configuration",
+          "operation": "modify_package_repository_configuration",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_exact_approved_repository_configuration"
+          },
+          "prerequisites": [
+            "repository_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "effective_repositories_verified",
+              "package_version_consistency_reviewed"
+            ]
+          }
+        },
+        {
+          "id": "system.02.upgrade",
+          "operation": "perform_full_system_upgrade",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "execute_approved_full_system_package_upgrade"
+          },
+          "prerequisites": [
+            "assessment_conclusion_and_upgrade_readiness",
+            "transaction_lifecycle_assessment",
+            "boot_critical_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "package_transaction_successful",
+              "package_integrity_and_boot_artifacts_reviewed",
+              "affected_service_health_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.02.active_storage_diagnostics",
+          "operation": "perform_active_storage_diagnostics",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "execute_approved_storage_health_tests"
+          },
+          "prerequisites": [
+            "storage_assessment.active_diagnostics"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "new_test_results_reviewed",
+              "storage_health_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.02.boot_configuration",
+          "operation": "modify_boot_critical_configuration",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_exact_approved_boot_configuration"
+          },
+          "prerequisites": [
+            "boot_critical_assessment",
+            "transaction_lifecycle_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "configuration_and_generated_artifacts_verified",
+              "boot_validation_status_recorded"
+            ]
+          }
+        },
+        {
+          "id": "system.02.microcode_configuration",
+          "operation": "modify_microcode_or_processor_mitigation_policy",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_exact_approved_microcode_or_mitigation_configuration"
+          },
+          "prerequisites": [
+            "microcode_assessment",
+            "boot_critical_assessment",
+            "transaction_lifecycle_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "configured_policy_verified",
+              "loaded_microcode_and_runtime_mitigation_status_recorded"
+            ]
+          }
+        },
+        {
+          "id": "system.02.provisioning_configuration",
+          "operation": "modify_infrastructure_provisioning_configuration",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_exact_approved_provisioning_configuration"
+          },
+          "prerequisites": [
+            "infrastructure_provisioning_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "approved_configuration_verified",
+              "required_access_and_services_preserved"
+            ]
+          }
+        },
+        {
+          "id": "system.02.network_configuration",
+          "operation": "remediate_network_configuration",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_exact_approved_network_configuration"
+          },
+          "prerequisites": [
+            "network_configuration_compatibility_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "effective_configuration_verified",
+              "required_connectivity_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.02.firewall_configuration",
+          "operation": "modify_firewall_or_service_exposure",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_exact_approved_firewall_or_exposure_configuration"
+          },
+          "prerequisites": [
+            "firewall_and_service_exposure_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "persistent_and_runtime_policy_verified",
+              "required_access_and_exposure_verified"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "system.03",
@@ -475,6 +659,118 @@
               "authorized_public_key_installed",
               "correct_ownership_and_permissions",
               "independent_public_key_login_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.03.ssh_policy",
+          "operation": "modify_ssh_authentication_policy",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "modify_and_activate_exact_approved_ssh_policy"
+          },
+          "prerequisites": [
+            "staged_ssh_authentication"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "effective_ssh_policy_verified",
+              "required_fresh_connections_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.03.administrator_privileges",
+          "operation": "grant_administrative_privileges",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "grant_exact_approved_privileges_to_designated_human"
+          },
+          "prerequisites": [
+            "administrator_authorization"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "complete_privilege_policy_verified",
+              "authorized_administrator_access_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.03.account_removal",
+          "operation": "remove_redundant_account",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "remove_exact_approved_redundant_account"
+          },
+          "prerequisites": [
+            "redundant_account_removal"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "account_removal_verified",
+              "numeric_ownership_and_dependencies_reviewed",
+              "required_access_preserved"
+            ]
+          }
+        },
+        {
+          "id": "system.03.kernel_hardening",
+          "operation": "apply_native_kernel_hardening",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "apply_approved_native_kernel_hardening_parameters"
+          },
+          "prerequisites": [
+            "configuration",
+            "operations.apply"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "persistent_configuration_verified",
+              "runtime_parameters_verified"
+            ]
+          }
+        },
+        {
+          "id": "system.03.kernel_restrictions",
+          "operation": "introduce_consequential_kernel_restrictions",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "apply_exact_approved_additional_kernel_restrictions"
+          },
+          "prerequisites": [
+            "native_kernel_security_assessment"
+          ],
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "effective_restrictions_verified",
+              "required_workload_compatibility_verified"
             ]
           }
         }
