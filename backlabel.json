@@ -299,6 +299,24 @@
         "unresolved_required_validation_permits_execution": false,
         "unresolved_required_verification_permits_completion": false
       }
+    },
+    "identity_model": {
+      "provider_independent": true,
+      "application_specific_identities": true,
+      "identity_types": [
+        "human",
+        "agent",
+        "instance"
+      ],
+      "key_purpose_separation_required": true,
+      "human_authority_transfer_permitted": false,
+      "human_private_key_disclosure_permitted": false,
+      "agent_self_authorization_permitted": false,
+      "agent_identity_replacement_supported": true,
+      "instance_identity_continuity_required": true,
+      "key_rotation_supported": true,
+      "key_revocation_supported": true,
+      "blockchain_dependency_required": false
     }
   },
   "development": {
