@@ -166,6 +166,26 @@
           "post_reboot_verification_separate": true,
           "independently_verified": false
         }
+      },
+      "transaction_lifecycle_assessment": {
+        "documentation": "README.md#package-transaction-lifecycle-and-boot-artifact-protection-system02",
+        "execution": "manual",
+        "status": "published",
+        "scope": "all_existing_arch_linux_installations",
+        "infrastructure_specific_checks": true,
+        "read_only_assessment": true,
+        "package_backup_file_differences_distinguished": true,
+        "effective_presets_and_overrides_review_required": true,
+        "effective_transaction_hooks_review_required": true,
+        "executable_inputs_and_side_effects_review_required": true,
+        "service_availability_review_required": true,
+        "boot_artifact_protection_required": true,
+        "independent_recovery_required": true,
+        "rollback_plan_required": true,
+        "partial_upgrades_allowed": false,
+        "consequential_changes_require_human_authorisation": true,
+        "automatic_reboot": false,
+        "independently_verified": false
       }
     },
     {
@@ -386,6 +406,48 @@
             "post_reboot_persistence_verified": false,
             "independently_verified": false
           }
+        },
+        "transaction_lifecycle_assessment": {
+          "source_commit": "e840cb639b6120048d4a2783f06ceb7ef5897b07",
+          "status": "passive_assessment_reported",
+          "package_file_counts_reported": {
+            "linux-lts": 7646,
+            "linux-lts-headers": 21370,
+            "grub": 1245,
+            "mkinitcpio": 103,
+            "mdadm": 41,
+            "kmod": 62,
+            "intel-ucode": 167
+          },
+          "total_files_reported": 30634,
+          "altered_files_in_summaries_reported": 0,
+          "modified_backup_files_reported": [
+            "/etc/default/grub",
+            "/etc/mkinitcpio.conf",
+            "/etc/mdadm.conf"
+          ],
+          "default_only_preset_reported": true,
+          "configuration_dropins_empty_reported": true,
+          "fallback_image_identified": false,
+          "additional_hook_directory_absent_reported": true,
+          "kernel_transaction_hook_ownership_reported": true,
+          "invoked_script_ownership_reported": true,
+          "static_source_review_completed": true,
+          "configuration_sourcing_identified": true,
+          "kernel_copy_before_generation_identified": true,
+          "non_kernel_regeneration_triggers_identified": true,
+          "existing_hazard_may_be_retained": true,
+          "native_script_defect_established": false,
+          "automatic_rollback_established": false,
+          "other_transaction_hooks_review_pending": true,
+          "configuration_changes": false,
+          "package_transaction_performed": false,
+          "execution_test_performed": false,
+          "image_regeneration_performed": false,
+          "reboot_performed": false,
+          "exit_statuses_recorded": false,
+          "independent_recovery_verified": false,
+          "independently_verified": false
         }
       }
     }

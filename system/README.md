@@ -298,6 +298,51 @@ Adapt checks to the architecture and infrastructure. Distinguish reported mitiga
 
 At revision `8525c5f471d7fbe923d82736056a7227a4f9e909`, the maintainer reported 19 vulnerability entries: 13 reporting mitigations, six reporting not affected and none explicitly reporting an unmitigated vulnerability. Conditional mitigations included speculative store bypass control via prctl and conditional IBPB; several reports identified disabled SMT. Runtime SMT active was 0, control was off, and the running command line contained nosmt, consistent with the previously inspected GRUB configuration. No processor configuration change or reboot was performed. Command exit statuses were not recorded. Upstream currency, comprehensive security, provider-specific parameter necessity, post-reboot persistence and independent verification remain unresolved. Existing boot-critical and recovery blockers remain in effect.
 
+## Package transaction lifecycle and boot artifact protection (system.02)
+
+Assess the consequences of package transactions, not merely the packages being installed, upgraded or removed. Apply this assessment to every existing Arch Linux installation, adapting to its actual kernel, boot chain, storage, services and infrastructure. No particular kernel, bootloader, initramfs generator, RAID configuration or fallback image is universally required.
+
+### Passive inventory and provenance
+
+Identify installed boot-critical packages, their local file verification results, effective generator configuration, presets, overrides and generated artifacts. Example commands for an installation using Linux LTS, GRUB, mkinitcpio and software RAID:
+
+```bash
+pacman -Qkk linux-lts linux-lts-headers grub mkinitcpio mdadm kmod
+ls -la /etc/mkinitcpio.d/
+ls -la /etc/mkinitcpio.conf.d/
+cat /etc/mkinitcpio.d/linux-lts.preset
+pacman-conf HookDir
+ls -la /etc/pacman.d/hooks/
+ls -la /usr/share/libalpm/hooks/
+```
+
+Adapt package names and paths; use appropriate read authority. Record exit statuses and distinguish absent optional directories from errors. Distinguish altered package files from modified package-designated backup configuration files, unmanaged executable customizations and generated artifacts. Zero altered files in a package summary does not negate separately reported backup-file differences or establish cryptographic integrity, configuration correctness or bootability.
+
+Inspect all effective transaction hook directories, including precedence, overrides and disabled hooks. Review relevant triggers, target types, operations, execution timing, dependencies, failure options and invoked executables. Examples, where present:
+
+```bash
+cat /usr/share/libalpm/hooks/60-depmod.hook
+cat /usr/share/libalpm/hooks/60-mkinitcpio-remove.hook
+cat /usr/share/libalpm/hooks/90-mkinitcpio-install.hook
+pacman -Qo /usr/share/libalpm/hooks/60-depmod.hook /usr/share/libalpm/hooks/60-mkinitcpio-remove.hook /usr/share/libalpm/hooks/90-mkinitcpio-install.hook /usr/share/libalpm/scripts/depmod /usr/share/libalpm/scripts/mkinitcpio
+cat /usr/share/libalpm/scripts/depmod
+cat /usr/share/libalpm/scripts/mkinitcpio
+```
+
+Read source without sourcing or executing discovered hooks, scripts, presets or configuration. Assess executable inputs, target handling, side effects, error propagation and recovery behavior. Package ownership and local metadata verification do not establish safe execution. Consider service restarts, administrative access, device management and other operational consequences in addition to boot artifacts.
+
+### Protection and conditional execution
+
+A transaction affecting firmware, storage utilities, generators or other dependencies may regenerate boot images without a kernel upgrade. Excluding kernel packages is not a general protection mechanism and must not be used to justify partial upgrades. Inspect the proposed transaction and applicable automatic actions before authorisation. Assess executable configuration inputs and whether a replacement image would preserve hazardous customizations. Distinguish a known existing hazard from a new hazard introduced by a transaction.
+
+Before authorised consequential changes, verify independent recovery access and backups, actual mounted boot destinations, available space, recoverable matching kernel and boot artifacts, relevant configurations and a reviewed failure recovery and rollback plan. Account for package and module compatibility; a fallback image or copied kernel alone does not establish recovery. Assess whether replacement occurs before generation completes and whether failures can leave inconsistent artifacts. Do not assume shell error handling or package transaction success provides rollback. Where feasible, validate a proposed replacement separately without overwriting the working image. Review upstream notices and applicable package consistency requirements. Preserve justified native mechanisms; do not automatically disable hooks, restore defaults or remove customizations. Stop on unresolved consequential hazards. Verify resulting artifacts and service availability after an authorised transaction; controlled reboot and persistence verification require separate review and authorisation.
+
+### Reference assessment status
+
+At revision `e840cb639b6120048d4a2783f06ceb7ef5897b07`, the maintainer reported local package verification of linux-lts (7646 files), linux-lts-headers (21370), grub (1245), mkinitcpio (103), mdadm (41) and kmod (62), each with zero altered files in its summary. Together with the previously assessed intel-ucode (167), the reported total was 30634 files. Separate backup-file timestamp, size and checksum differences were reported for /etc/default/grub, /etc/mkinitcpio.conf and /etc/mdadm.conf. Their operational correctness remains subject to review. One Linux LTS preset enabled only the default image, with no active alternative configuration or UKI target; the configuration drop-in directory was empty. No separate fallback image was identified. The configured additional pacman hook directory was absent; standard hooks were present.
+
+The inspected depmod and mkinitcpio transaction hooks and invoked scripts were package-owned by kmod and mkinitcpio. Static inspection identified module dependency generation and conditional metadata cleanup, preset creation/restoration, shell sourcing of configuration, kernel copying, boot artifact removal, and selective or general image regeneration. The mkinitcpio script can copy a kernel before generating its image; explicit rollback of the matching kernel/image pair was not established. The mdadm trigger can select presets using mdadm_udev, and other dependency changes can trigger regeneration without a kernel upgrade. Regeneration under the existing configuration could retain the previously identified hazardous unmanaged RAID hook; this is an existing customization, not a defect established in the native transaction scripts. No actual transaction, script execution test, configuration change, image regeneration or reboot was performed. Exit statuses were not recorded. Other transaction hooks, including those affecting SSH availability, require separate review. Independent recovery, native-only bootability, rollback and independent verification remain unresolved; planned consequential upgrades and reboot remain blocked.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.
