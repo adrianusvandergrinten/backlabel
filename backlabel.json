@@ -103,7 +103,60 @@
       "completion_requires_verification": true,
       "state_persistence_required": true,
       "state_storage_scope": "local_instance",
-      "public_state_disclosure_default": false
+      "public_state_disclosure_default": false,
+      "transitions": {
+        "pending": [
+          "assessing"
+        ],
+        "assessing": [
+          "awaiting_human",
+          "authorized",
+          "executing",
+          "verifying",
+          "not_applicable",
+          "blocked",
+          "failed"
+        ],
+        "awaiting_human": [
+          "assessing",
+          "blocked"
+        ],
+        "authorized": [
+          "executing",
+          "assessing",
+          "blocked"
+        ],
+        "executing": [
+          "verifying",
+          "blocked",
+          "failed"
+        ],
+        "verifying": [
+          "completed",
+          "blocked",
+          "failed"
+        ],
+        "completed": [],
+        "not_applicable": [],
+        "blocked": [
+          "assessing"
+        ],
+        "failed": [
+          "assessing"
+        ]
+      },
+      "transition_rules": {
+        "undefined_transitions_permitted": false,
+        "authorization_bypass_permitted": false,
+        "authorization_revalidation_before_execution": true,
+        "reassessment_before_retry": true,
+        "automatic_retry_permitted": false,
+        "transition_recording_required": true,
+        "terminal_states": [
+          "completed",
+          "not_applicable"
+        ]
+      }
     }
   },
   "development": {
