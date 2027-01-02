@@ -376,7 +376,41 @@
           "independent_recovery",
           "explicit_human_authorization"
         ]
-      }
+      },
+      "authorization_gates": [
+        {
+          "id": "system.03.ssh_identity",
+          "operation": "establish_human_ssh_identity",
+          "conditional": true,
+          "authorization": {
+            "required": true,
+            "authority": "human",
+            "scope": "install_human_ssh_public_key"
+          },
+          "required_inputs": [
+            {
+              "name": "administrator_username",
+              "source": "human"
+            },
+            {
+              "name": "ssh_public_key",
+              "source": "human"
+            }
+          ],
+          "private_key_access_permitted": false,
+          "on_missing_input": "awaiting_human",
+          "on_missing_authorization": "awaiting_human",
+          "on_denied_authorization": "blocked",
+          "verification": {
+            "required": true,
+            "conditions": [
+              "authorized_public_key_installed",
+              "correct_ownership_and_permissions",
+              "independent_public_key_login_verified"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "system.04",
