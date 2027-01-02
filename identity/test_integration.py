@@ -10,7 +10,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from enrollment import issue_candidate, consume_issued_candidate, encode
-from execution import guarded_candidate_start
+from execution import guarded_candidate_start, guarded_candidate_complete, transition
 from persistence import Store
 from trust import fingerprint, signer_line
 from validate_semantics import ROOT
@@ -30,23 +30,33 @@ class IntegrationTests(unittest.TestCase):
         self.public = public
         self.now = datetime.now(timezone.utc)
         stamp = (self.now - timedelta(seconds=5)).isoformat()
-        self.instance = dict(instance_id=str(uuid4()), repository_commit="synthetic", created_at=stamp)
+        self.instance = dict(schema_version="1.0.0", instance_id=str(uuid4()),
+                             repository_commit="synthetic", created_at=stamp,
+                             repository_source="https://example.invalid/repository")
         self.eid, self.aid, human = str(uuid4()), str(uuid4()), str(uuid4())
         self.parameters = b"synthetic"
-        self.record = dict(self.instance, execution_id=self.eid, procedure_id="synthetic",
+        self.record = dict({k: v for k, v in self.instance.items() if k != "repository_source"},
+            execution_id=self.eid, procedure_id="synthetic",
             operation="synthetic", parameters_digest="sha256:" + hashlib.sha256(self.parameters).hexdigest(),
             executor_identity=str(uuid4()), synthetic_only=True, state="authorized",
             updated_at=stamp, authorization_ids=[self.aid], verification_ids=[],
             unresolved_findings=[], transition_history=[
                 dict(from_state="pending", to_state="assessing", recorded_at=stamp),
                 dict(from_state="assessing", to_state="authorized", recorded_at=stamp)])
-        entry = dict(instance_id=self.instance["instance_id"], identity_id=human,
+        for step in self.record["transition_history"]:
+            step["executor_identity"] = self.record["executor_identity"]
+        entry = dict(schema_version="1.0.0", enrolled_at=stamp, enrollment_evidence={},
+            instance_id=self.instance["instance_id"], identity_id=human,
             identity_type="human", key_id=str(uuid4()), status="active",
             key_purpose="authorization", public_key=public, fingerprint=fingerprint(public))
-        self.registry = dict(instance_id=self.instance["instance_id"], identities=[entry])
-        approval = dict(self.record, authorization_id=self.aid, authorizer_identity=human,
+        self.registry = dict(schema_version="1.0.0", revision=1, updated_at=stamp,
+                             instance_id=self.instance["instance_id"], identities=[entry])
+        approval = dict({k: self.record[k] for k in ("schema_version", "instance_id",
+            "execution_id", "procedure_id", "operation", "repository_commit", "parameters_digest")},
+                        authorization_evidence={}, authorization_id=self.aid, authorizer_identity=human,
                         decision="approved", scope="synthetic", issued_at=stamp,
                         expires_at=(self.now + timedelta(minutes=5)).isoformat())
+        self.approval = approval
         self.payload = json.dumps(approval).encode()
         path = self.root / "approval"
         path.write_bytes(self.payload)
@@ -94,6 +104,52 @@ class IntegrationTests(unittest.TestCase):
             self.store.consume("authorization", self.aid, self.eid)
         with self.assertRaisesRegex(ValueError, "already_consumed"):
             self.start()
+
+    def test_structural_rejection(self):
+        with self.store.transaction():
+            record = self.store.read("execution-" + self.eid)
+            record["unexpected"] = True
+            self.store.write("execution-" + self.eid, record)
+        with self.assertRaisesRegex(ValueError, "structural_execution"):
+            self.start()
+        with self.store.transaction():
+            self.assertIsNone(self.store.read("authorization-" + self.aid))
+
+    def verification(self):
+        self.start()
+        transition(self.store, self.eid, "executing", "verifying", self.model,
+                   self.record["executor_identity"], datetime.now(timezone.utc))
+        return dict({k: self.record[k] for k in ("schema_version", "instance_id",
+            "execution_id", "procedure_id", "operation", "repository_commit")},
+            verification_id=str(uuid4()), verifier_identity=str(uuid4()),
+            verified_at=datetime.now(timezone.utc).isoformat(), outcome="passed",
+            unresolved_findings=[], conditions=[
+                dict(condition="synthetic", outcome="passed", evidence={"test": True})])
+
+    def complete(self, verification):
+        return guarded_candidate_complete(self.store, self.eid, self.instance,
+            self.registry, self.approval, verification, ["synthetic"], self.model)
+
+    def test_completion(self):
+        self.assertEqual(self.complete(self.verification())["state"], "completed")
+
+    def test_completion_missing_evidence(self):
+        verification = self.verification()
+        verification["conditions"] = []
+        with self.assertRaisesRegex(ValueError, "evidence_coverage"):
+            self.complete(verification)
+
+    def test_completion_self_verification(self):
+        verification = self.verification()
+        verification["verifier_identity"] = self.record["executor_identity"]
+        with self.assertRaisesRegex(ValueError, "independent_verifier_required"):
+            self.complete(verification)
+
+    def test_completion_pending(self):
+        verification = self.verification()
+        verification["conditions"][0]["outcome"] = "pending"
+        with self.assertRaisesRegex(ValueError, "required_evidence_not_passed"):
+            self.complete(verification)
 
     def test_challenge_consumption(self):
         iid = self.instance["instance_id"]

@@ -54,7 +54,7 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
     Synthetic evidence and caller-selected trust are not authoritative.
     The older transition helper remains a synthetic unit-test interface.
     """
-    from validate_authority import verify_candidate
+    from validate_authority import validate_signed_candidate
     from validate_semantics import check_required_evidence, check_records
     from trust import check_candidate_registry
     require(str(UUID(execution_id)) == execution_id, "execution_uuid")
@@ -67,7 +67,8 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
         require(record["state"] == "authorized", "reassessment_or_authorization_required")
         check_required_evidence(required, evidence)
         check_candidate_registry(instance, registry)
-        approval = verify_candidate(payload, signature, record, registry,
+        canonical = {k: v for k, v in record.items() if k != "synthetic_only"}
+        approval = validate_signed_candidate(payload, signature, instance, canonical, registry,
                                     expected_scope, parameter_bytes,
                                     allowed_signers, revoked_keys)
         now = datetime.now(timezone.utc)
@@ -84,5 +85,51 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
             executor_identity=record["executor_identity"]))
         record["state"] = "executing"
         record["updated_at"] = stamp
+        store.write(name, record)
+        return record
+
+
+def guarded_candidate_complete(store, execution_id, instance, registry, approval,
+                               verification, required, model):
+    """Synthetic completion only. Evidence authenticity is not established."""
+    from validate import validate_record
+    from validate_semantics import check_records, check_required_evidence
+    from trust import check_candidate_registry
+    require(str(UUID(execution_id)) == execution_id, "execution_uuid")
+    name = "execution-" + execution_id
+    with store.transaction():
+        record = store.read(name)
+        require(record is not None and record.get("synthetic_only") is True
+                and record["execution_id"] == execution_id, "synthetic_only")
+        require(record["state"] == "verifying", "verification_state_required")
+        require("completed" in model["transitions"]["verifying"], "forbidden_transition")
+        canonical = {k: v for k, v in record.items() if k != "synthetic_only"}
+        for kind, item in (("instance", instance), ("identity-registry", registry),
+                           ("execution", canonical), ("authorization", approval),
+                           ("verification", verification)):
+            validate_record(kind, item)
+        check_candidate_registry(instance, registry)
+        marker = store.read("authorization-" + approval["authorization_id"])
+        require(marker == {"binding": execution_id, "consumed": True}, "consumption_missing")
+        require(approval["decision"] == "approved", "approval_required")
+        require(verification["verifier_identity"] != record["executor_identity"],
+                "independent_verifier_required")
+        require(verification["outcome"] == "passed", "verification_not_passed")
+        conditions = verification["conditions"]
+        evidence = {item["condition"]: item for item in conditions}
+        require(len(evidence) == len(conditions), "duplicate_condition")
+        check_required_evidence(required, evidence)
+        now = datetime.now(timezone.utc)
+        require(instant(record["updated_at"]) <= instant(verification["verified_at"]) <= now,
+                "verification_time_order")
+        require(not record["verification_ids"], "prior_verification_requires_reassessment")
+        record["verification_ids"] = [verification["verification_id"]]
+        record["transition_history"].append(dict(from_state="verifying", to_state="completed",
+            recorded_at=now.isoformat(), executor_identity=record["executor_identity"]))
+        record["state"] = "completed"
+        record["updated_at"] = now.isoformat()
+        canonical = {k: v for k, v in record.items() if k != "synthetic_only"}
+        validate_record("execution", canonical)
+        check_records(instance, canonical, [approval], [verification], registry, model, now)
         store.write(name, record)
         return record
