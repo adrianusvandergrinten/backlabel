@@ -32,26 +32,35 @@ def load(path):
                          parse_constant=reject_constant)
 
 
+def structural_validator(name):
+    schemas = {key: load(ROOT / (key + ".schema.json")) for key in NAMES}
+    registry = Registry()
+    for key, schema in schemas.items():
+        Draft202012Validator.check_schema(schema)
+        registry = registry.with_resource(key + ".schema.json", Resource.from_contents(schema))
+    checker = FormatChecker()
+    for fmt, valid in (("uuid", "123e4567-e89b-12d3-a456-426614174000"),
+                       ("date-time", "2026-01-01T00:00:00Z"),
+                       ("uri", "https://example.invalid/")):
+        if (fmt not in checker.checkers or not checker.conforms(valid, fmt)
+                or checker.conforms("invalid", fmt)):
+            raise ValueError("Required format checker unavailable: " + fmt)
+    return Draft202012Validator(schemas[name], registry=registry, format_checker=checker)
+
+
+def validate_record(name, record):
+    if not structural_validator(name).is_valid(record):
+        raise ValueError("structural_" + name)
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("schema", choices=NAMES)
     parser.add_argument("record", type=Path)
     args = parser.parse_args()
     try:
-        schemas = {name: load(ROOT / (name + ".schema.json")) for name in NAMES}
-        registry = Registry()
-        for name, schema in schemas.items():
-            Draft202012Validator.check_schema(schema)
-            registry = registry.with_resource(name + ".schema.json",
-                                              Resource.from_contents(schema))
-        checker = FormatChecker()
-        for fmt in ("uuid", "date-time"):
-            if fmt not in checker.checkers or checker.conforms("invalid", fmt):
-                raise ValueError("Required format checker unavailable")
-        validator = Draft202012Validator(schemas[args.schema],
-                                         registry=registry,
-                                         format_checker=checker)
-        if not validator.is_valid(load(args.record)):
+        if not structural_validator(args.schema).is_valid(load(args.record)):
             print("FAIL: record does not conform to schema", file=sys.stderr)
             return 1
     except Exception as exc:

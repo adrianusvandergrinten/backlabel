@@ -1,4 +1,3 @@
-
 {
   "schema_version": "1.0.0",
   "identity": {
@@ -66,8 +65,16 @@
       "cryptographic_tests": "identity/test.sh",
       "structural_validation": "identity/validate.py",
       "schema_validation_engine": "Python jsonschema Draft 2020-12",
-      "status": "published_pending_functional_verification",
-      "permanent_bootstrap_implemented": false
+      "status": "candidate_integration_published_pending_functional_verification",
+      "permanent_bootstrap_implemented": false,
+      "semantic_validation": "identity/validate_semantics.py",
+      "authority_validation": "identity/validate_authority.py",
+      "trust": "identity/trust.py",
+      "enrollment": "identity/enrollment.py",
+      "persistence": "identity/persistence.py",
+      "execution": "identity/execution.py",
+      "integration_tests": "identity/test_integration.py",
+      "operational_execution_permitted": false
     }
   },
   "execution": {

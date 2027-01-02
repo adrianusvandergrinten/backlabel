@@ -62,3 +62,23 @@ def verify_and_consume_candidate(store, record, expected_bytes, instance_id,
     with store.transaction():
         verify_proof(record, expected_bytes, instance_id, public_key, signature, now)
         store.consume("challenge", record["nonce"], instance_id)
+
+
+def issue_candidate(store, instance_id, public_key, now):
+    """Record an isolated issued challenge before returning its bytes."""
+    record = challenge(instance_id, public_key, now)
+    with store.transaction():
+        name = "issued-" + record["nonce"]
+        require(store.read(name) is None, "challenge_collision")
+        store.write(name, record)
+    return record
+
+
+def consume_issued_candidate(store, record, instance_id, public_key, signature, now):
+    require(re.fullmatch(r"[0-9a-f]{64}", record["nonce"]) is not None, "challenge_nonce")
+    with store.transaction():
+        issued = store.read("issued-" + record["nonce"])
+        require(issued is not None, "challenge_not_issued")
+        require(store.read("challenge-" + record["nonce"]) is None, "already_consumed")
+        verify_proof(record, encode(issued), instance_id, public_key, signature, now)
+        store.consume("challenge", record["nonce"], instance_id)

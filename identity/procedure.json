@@ -156,7 +156,7 @@
         "independently_reproduced": false
       },
       "latest_reference_verification": {
-        "repository_commit": "c13994524bf40ef7de1a1bed2e31618095ffaba7",
+        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 12,
         "tests_failed": 0,
@@ -182,7 +182,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "c13994524bf40ef7de1a1bed2e31618095ffaba7",
+        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 11,
         "tests_failed": 0,
@@ -207,7 +207,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "c13994524bf40ef7de1a1bed2e31618095ffaba7",
+        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 8,
         "tests_failed": 0,
@@ -223,7 +223,15 @@
       "scope": "isolated_temporary_test_artifacts_only",
       "human_authorisation_required": true,
       "operational_use_permitted": false,
-      "independently_verified": false
+      "independently_verified": false,
+      "latest_reference_verification": {
+        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 6,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
+      }
     },
     {
       "id": "identity.12",
@@ -232,6 +240,25 @@
       "read_only": false,
       "scope": "isolated_temporary_test_artifacts_only",
       "human_authorisation_required": true,
+      "operational_use_permitted": false,
+      "independently_verified": false,
+      "latest_reference_verification": {
+        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 5,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
+      }
+    },
+    {
+      "id": "identity.13",
+      "name": "Isolated guarded lifecycle integration tests",
+      "execution": "python3 -B test_integration.py",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "root_permitted": false,
       "operational_use_permitted": false,
       "independently_verified": false
     }

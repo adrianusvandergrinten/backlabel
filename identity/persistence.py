@@ -14,6 +14,8 @@ from validate_semantics import require
 
 class Store:
     def __init__(self, directory):
+        require(os.geteuid() != 0, "non_root_store_required")
+        require(not Path(directory).is_symlink(), "store_symlink")
         self.root = Path(directory).resolve(strict=True)
         require(self.root.is_relative_to(Path("/tmp").resolve()), "isolated_store_only")
         info = self.root.stat()
@@ -63,6 +65,7 @@ class Store:
         path = self.path(name)
         require(isinstance(record, dict), "record_object_required")
         payload = json.dumps(record, sort_keys=True, allow_nan=False).encode() + b"\n"
+        self.read(name)  # Reject unsafe existing record types before replacement.
         fd, temporary = tempfile.mkstemp(prefix=".candidate-", dir=self.root)
         try:
             with os.fdopen(fd, "wb") as stream:

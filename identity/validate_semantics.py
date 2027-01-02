@@ -145,3 +145,14 @@ if __name__ == "__main__":
 def requires_reassessment(record):
     """An interrupted operation must be assessed, not automatically repeated."""
     return record["state"] in ("executing", "verifying", "blocked", "failed")
+
+
+def check_required_evidence(required, evidence):
+    """Check coverage of synthetic evidence, not authenticity."""
+    require(bool(required) and len(set(required)) == len(required),
+            "required_conditions_missing")
+    require(set(evidence) == set(required), "evidence_coverage")
+    for condition in required:
+        item = evidence[condition]
+        require(item["outcome"] == "passed" and bool(item["evidence"]),
+                "required_evidence_not_passed")

@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Synthetic integration, deliberately not an operational authorization test."""
+import hashlib
+import json
+import subprocess
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from uuid import uuid4
+
+from enrollment import issue_candidate, consume_issued_candidate, encode
+from execution import guarded_candidate_start
+from persistence import Store
+from trust import fingerprint, signer_line
+from validate_semantics import ROOT
+
+
+class IntegrationTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory(dir="/tmp")
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.store = Store(self.root)
+        self.key = self.root / "key"
+        other = self.root / "other"
+        for key in (self.key, other):
+            self.run_key("-t", "ed25519", "-N", "", "-f", key)
+        public = " ".join((self.root / "key.pub").read_text().split()[:2])
+        self.public = public
+        self.now = datetime.now(timezone.utc)
+        stamp = (self.now - timedelta(seconds=5)).isoformat()
+        self.instance = dict(instance_id=str(uuid4()), repository_commit="synthetic", created_at=stamp)
+        self.eid, self.aid, human = str(uuid4()), str(uuid4()), str(uuid4())
+        self.parameters = b"synthetic"
+        self.record = dict(self.instance, execution_id=self.eid, procedure_id="synthetic",
+            operation="synthetic", parameters_digest="sha256:" + hashlib.sha256(self.parameters).hexdigest(),
+            executor_identity=str(uuid4()), synthetic_only=True, state="authorized",
+            updated_at=stamp, authorization_ids=[self.aid], verification_ids=[],
+            unresolved_findings=[], transition_history=[
+                dict(from_state="pending", to_state="assessing", recorded_at=stamp),
+                dict(from_state="assessing", to_state="authorized", recorded_at=stamp)])
+        entry = dict(instance_id=self.instance["instance_id"], identity_id=human,
+            identity_type="human", key_id=str(uuid4()), status="active",
+            key_purpose="authorization", public_key=public, fingerprint=fingerprint(public))
+        self.registry = dict(instance_id=self.instance["instance_id"], identities=[entry])
+        approval = dict(self.record, authorization_id=self.aid, authorizer_identity=human,
+                        decision="approved", scope="synthetic", issued_at=stamp,
+                        expires_at=(self.now + timedelta(minutes=5)).isoformat())
+        self.payload = json.dumps(approval).encode()
+        path = self.root / "approval"
+        path.write_bytes(self.payload)
+        self.run_key("-Y", "sign", "-f", self.key, "-n", "backlabel.authorization", path)
+        self.signature = self.root / "approval.sig"
+        self.allowed, self.revoked = self.root / "allowed", self.root / "revoked"
+        self.allowed.write_text(signer_line(entry) + "\n")
+        self.run_key("-k", "-f", self.revoked, self.root / "other.pub")
+        self.model = json.loads((ROOT / "backlabel.json").read_text())["execution"]["state_model"]
+        self.evidence = {"synthetic": {"outcome": "passed", "evidence": {"test": True}}}
+        with self.store.transaction():
+            self.store.write("execution-" + self.eid, self.record)
+
+    def run_key(self, *args):
+        subprocess.run(["/usr/bin/ssh-keygen", *map(str, args)], check=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def start(self):
+        return guarded_candidate_start(self.store, self.eid, self.instance, self.registry,
+            self.payload, self.signature, "synthetic", self.parameters,
+            self.allowed, self.revoked, ["synthetic"], self.evidence, self.model)
+
+    def test_start_and_interruption(self):
+        self.assertEqual(self.start()["state"], "executing")
+        with self.assertRaisesRegex(ValueError, "reassessment_or_authorization_required"):
+            self.start()
+
+    def test_missing_evidence(self):
+        self.evidence = {}
+        with self.assertRaisesRegex(ValueError, "evidence_coverage"):
+            self.start()
+
+    def test_pending_evidence(self):
+        self.evidence["synthetic"]["outcome"] = "pending"
+        with self.assertRaisesRegex(ValueError, "required_evidence_not_passed"):
+            self.start()
+
+    def test_signature(self):
+        self.payload += b" "
+        with self.assertRaisesRegex(ValueError, "signature_rejected"):
+            self.start()
+
+    def test_consumed(self):
+        with self.store.transaction():
+            self.store.consume("authorization", self.aid, self.eid)
+        with self.assertRaisesRegex(ValueError, "already_consumed"):
+            self.start()
+
+    def test_challenge_consumption(self):
+        iid = self.instance["instance_id"]
+        record = issue_candidate(self.store, iid, self.public, self.now)
+        path = self.root / "challenge"
+        path.write_bytes(encode(record))
+        self.run_key("-Y", "sign", "-f", self.key, "-n", "backlabel.enrollment", path)
+        args = (self.store, record, iid, self.public, self.root / "challenge.sig", self.now)
+        consume_issued_candidate(*args)
+        with self.assertRaisesRegex(ValueError, "already_consumed"):
+            consume_issued_candidate(*args)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

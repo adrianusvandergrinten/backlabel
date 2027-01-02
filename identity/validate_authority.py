@@ -88,3 +88,21 @@ def require_unconsumed_candidate(store, authorization_id):
     with store.transaction():
         require(store.read("authorization-" + authorization_id) is None,
                 "already_consumed")
+
+
+def validate_signed_candidate(payload, signature, instance, execution, registry,
+                              expected_scope, parameter_bytes, allowed_signers,
+                              revoked_keys):
+    """Structural plus candidate signature checks; not an operational gate."""
+    from validate import validate_record
+    from trust import check_candidate_registry
+    for name, record in (("instance", instance), ("execution", execution),
+                         ("identity-registry", registry),
+                         ("authorization", decode_record(payload))):
+        validate_record(name, record)
+    require(instance["instance_id"] == execution["instance_id"], "instance_binding")
+    require(instance["repository_commit"] == execution["repository_commit"],
+            "instance_revision")
+    check_candidate_registry(instance, registry)
+    return verify_candidate(payload, signature, execution, registry, expected_scope,
+                            parameter_bytes, allowed_signers, revoked_keys)
