@@ -138,6 +138,24 @@
         "stop_on_hazardous_boot_behavior": true,
         "automatic_reboot": false,
         "independently_verified": false
+      },
+      "microcode_assessment": {
+        "documentation": "README.md#processor-microcode-assessment-system02",
+        "execution": "manual",
+        "status": "published",
+        "scope": "all_existing_arch_linux_installations",
+        "infrastructure_specific_checks": true,
+        "required_vendor_package": null,
+        "required_delivery_mechanism": null,
+        "host_managed_microcode_supported": true,
+        "read_only": true,
+        "installed_embedded_loaded_distinction_required": true,
+        "local_package_verification": true,
+        "upstream_currency_assessment_required": true,
+        "mitigation_review_required": true,
+        "changes_require_human_authorisation": true,
+        "automatic_reboot": false,
+        "independently_verified": false
       }
     },
     {
@@ -308,6 +326,34 @@
           "independent_recovery_verified": false,
           "boot_critical_changes": "blocked_pending_remediation_and_recovery",
           "configuration_changes": false,
+          "independently_verified": false
+        },
+        "microcode_assessment": {
+          "source_commit": "9ea88050030bec350dc2eeb9b20a1276ffc22897",
+          "status": "passive_assessment_reported",
+          "processor_vendor": "Intel",
+          "package": "intel-ucode",
+          "package_version": "20261110-1",
+          "package_files_reported": 167,
+          "altered_files_reported": 0,
+          "embedded_microcode_reported": true,
+          "early_update_reported": true,
+          "previous_revision": "0xb4",
+          "running_revision": "0xf8",
+          "microcode_mitigations_reported": [
+            "SRBDS",
+            "GDS"
+          ],
+          "separate_image_configured_reported": true,
+          "applied_image_source_verified": false,
+          "separate_image_necessity_verified": false,
+          "upstream_currency_verified": false,
+          "independent_cryptographic_verification": false,
+          "exit_statuses_recorded": false,
+          "configuration_changes": false,
+          "package_transaction_performed": false,
+          "image_regeneration_performed": false,
+          "reboot_performed": false,
           "independently_verified": false
         }
       }

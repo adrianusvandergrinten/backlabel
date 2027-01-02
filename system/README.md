@@ -256,6 +256,33 @@ Before any authorised boot-critical change, verify independent backup and recove
 
 At revision `e608fdd02fc4593f685609bd37e0753c85aef4ee`, the maintainer reported a physical Legacy BIOS/GPT Arch Linux installation with GRUB, Linux LTS and software RAID1. GRUB probes recognized RAID and GPT; the syntax check reported no errors (exit status not captured). Provider-specific command-line and serial settings were observed; their necessity remains unresolved. Two unmanaged custom RAID hook files were identified, and the runtime hook was confirmed embedded in the current initramfs. Inspection identified forced assembly, hardcoded virtual-device assumptions and a conditional destructive metadata/recreation fallback. No evidence of actual damage or verified authorship was established. Native mkinitcpio RAID assembly and mdadm udev rules were package-owned and relevant modules, binaries, rules and array configuration were present in the image. Native-only bootability, package file integrity, bootloader redundancy, microcode integration and independent recovery remain unverified. No configuration changes, regeneration, upgrade or reboot were performed. Planned boot-critical changes remain blocked. These findings are maintainer-reported reference evidence, not independent validation or mandatory architecture.
 
+## Processor microcode assessment (system.02)
+
+Assess processor-specific microcode applicability on every existing Arch Linux installation. Determine the processor vendor, architecture and whether microcode management is controlled by the installation, firmware or underlying host. In virtual or managed environments, guest-visible revisions and mitigation reports may be incomplete; record host-managed requirements and unavailable evidence rather than requiring a guest microcode package. Neither a particular vendor package nor a boot delivery mechanism is universally required.
+
+### Passive inspection
+
+Use applicable existing tools and appropriate authority. Examples for an Intel x86 installation using mkinitcpio:
+
+```bash
+lscpu | grep -E 'Vendor ID:|Model name:|Stepping:'
+pacman -Q intel-ucode
+pacman -Qkk intel-ucode
+grep '^microcode' /proc/cpuinfo | sort -u
+lsinitcpio --early /boot/initramfs-linux-lts.img | grep -Ei 'microcode|GenuineIntel|AuthenticAMD'
+journalctl -k -b --no-pager | grep -i microcode
+```
+
+Adapt package names, image paths and tools to the actual processor and boot chain. Review configured boot entries, early archives, separate microcode images, firmware delivery and runtime revision where available. Record command exit statuses, distinguishing absent matches from diagnostic failures; for pipelines inspect component statuses immediately. An empty archive or log search does not by itself establish failure. Review applicable processor vulnerability reports under /sys/devices/system/cpu/vulnerabilities/ and interpret them in the context of the processor, kernel and host.
+
+Distinguish installed package files, generated boot artifacts and actually loaded revisions. Local package metadata checks do not establish independent cryptographic integrity or upstream currency. An early update log establishes a reported update, not necessarily its source when multiple delivery mechanisms exist. Compare applicable revisions with trusted vendor and distribution information before claiming currency. Do not remove a separate image merely because embedded microcode exists; assess actual boot ordering and compatibility first.
+
+Record satisfied, not applicable (with rationale), and unresolved requirements separately. Keep raw instance evidence private. Any proposed package, firmware or boot configuration change requires separate human authorisation and applicable recovery and boot-critical prerequisites. Do not regenerate images or reboot as part of passive assessment.
+
+### Reference assessment status
+
+At revision `9ea88050030bec350dc2eeb9b20a1276ffc22897`, the maintainer reported an Intel physical reference installation with intel-ucode 20261110-1 installed. Local package verification reported 167 total files and zero altered files. The early initramfs archive contained kernel/x86/microcode/GenuineIntel.bin. The current boot journal reported an early update from 0xb4 to 0xf8 and SRBDS and GDS microcode mitigations. The configured GRUB entry also referenced a separate Intel microcode image. The source of the applied revision, necessity of the separate image, upstream currency and independent cryptographic verification remain unresolved. No configuration change, package transaction, image regeneration or reboot was performed during this assessment. Exit statuses were not recorded. These findings are maintainer-reported, not independent validation. Previously identified hazardous RAID customization and independent recovery requirements continue to block planned boot-critical changes.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.
