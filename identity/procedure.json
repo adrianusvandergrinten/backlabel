@@ -34,7 +34,16 @@
         "date_time": "strict_rfc3339_subset",
         "additional_package_required_for_date_time": false,
         "verification_pending": true,
-        "previous_dependency_assessment": "historical; do not install solely for this profile"
+        "previous_dependency_assessment": "historical; do not install solely for this profile",
+        "uri": "native_absolute_uri_syntax_profile_pending_verification"
+      },
+      "latest_reference_verification": {
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
+        "uuid": "passed",
+        "date_time": "passed",
+        "uri": "failed",
+        "exit_status": 1,
+        "independently_reproduced": false
       }
     },
     {
@@ -129,6 +138,14 @@
         "structural_test_cases_defined": 37,
         "structural_test_cases_executed": 0,
         "structural_validator_functionally_verified": false
+      },
+      "latest_reference_verification": {
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
+        "tests_executed": 0,
+        "tests_blocked": 37,
+        "exit_status": 2,
+        "reason": "ineffective uri format validation",
+        "independently_reproduced": false
       }
     },
     {
@@ -163,7 +180,7 @@
         "independently_reproduced": false
       },
       "latest_reference_verification": {
-        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 12,
         "tests_failed": 0,
@@ -189,7 +206,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 11,
         "tests_failed": 0,
@@ -214,7 +231,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 8,
         "tests_failed": 0,
@@ -232,7 +249,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 6,
         "tests_failed": 0,
@@ -250,7 +267,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 5,
         "tests_failed": 0,
@@ -269,7 +286,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 6,
         "tests_failed": 0,
@@ -282,7 +299,16 @@
       "name": "Native timestamp profile tests",
       "execution": "python3 -B test_formats.py",
       "read_only": true,
-      "independently_verified": false
+      "independently_verified": false,
+      "latest_reference_verification": {
+        "repository_commit": "239796dcd3c6d01ce9c7153e5f0e3d56a7ef8ca1",
+        "tests_passed": 6,
+        "tests_failed": 1,
+        "exit_status": 1,
+        "failed_test": "test_capabilities",
+        "ineffective_format": "uri",
+        "independently_reproduced": false
+      }
     }
   ],
   "bootstrap": {

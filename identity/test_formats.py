@@ -52,6 +52,26 @@ class FormatTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertFalse(self.validator.is_valid(value))
 
+    def test_uri_valid(self):
+        validator = Draft202012Validator({"type": "string", "format": "uri"},
+                                         format_checker=format_checker())
+        for value in ("https://example.invalid/repo.git", "ssh://git@example.invalid:22/repo",
+                      "file:///srv/repo", "urn:example:repository", "git://[::1]/repo",
+                      "https://example.invalid/a%20b?q=x/y#part", "x://[v1.a:b]/"):
+            with self.subTest(value=value):
+                self.assertTrue(validator.is_valid(value))
+
+    def test_uri_invalid(self):
+        validator = Draft202012Validator({"type": "string", "format": "uri"},
+                                         format_checker=format_checker())
+        for value in ("invalid", "/relative/path", "1x:abc", "https://",
+                      "https:/repo", "https://host:abc/repo", "https://[bad]/",
+                      "https://[fe80::1%25eth0]/", "https://host/a%2",
+                      "https://host/a%GG", "https://host/a b", "https://host/é",
+                      "https://host/a\\b", "https://host/#a#b", "x:a\n", None):
+            with self.subTest(value=value):
+                self.assertFalse(validator.is_valid(value))
+
     def test_instant_equivalence(self):
         self.assertEqual(parse_timestamp("2026-01-01T05:30:00+05:30"),
                          parse_timestamp("2026-01-01T00:00:00Z"))
