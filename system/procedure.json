@@ -799,7 +799,7 @@
         }
       },
       "system.03": {
-        "status": "assessment_started",
+        "status": "runtime_kernel_hardening_applied_verification_pending",
         "configuration_changes": true,
         "administrator_authorization": {
           "source_commit": "18f4e23293403bcffe367a796611fa240de839b1",
@@ -926,6 +926,41 @@
           "permanent_recreation_prevention_verified": false,
           "independent_recovery_verified": false,
           "independently_verified": false
+        },
+        "kernel_hardening_execution": {
+          "source_commit": "d10be922347682248212f63e9f898f3144e01c06",
+          "evidence": "maintainer_reported",
+          "inspection_completed": true,
+          "explicit_confirmation": "HARDEN",
+          "initial_parameters": {
+            "kernel.kptr_restrict": 0,
+            "kernel.dmesg_restrict": 1,
+            "kernel.yama.ptrace_scope": 1,
+            "kernel.kexec_load_disabled": 0
+          },
+          "applied_parameters": {
+            "kernel.kptr_restrict": 2,
+            "kernel.dmesg_restrict": 1,
+            "kernel.yama.ptrace_scope": 1
+          },
+          "configuration_path": "/etc/sysctl.d/90-backlabel-hardening.conf",
+          "configuration_contents_verified": true,
+          "owner": "root",
+          "group": "root",
+          "mode": "0644",
+          "script_runtime_verification_reported": true,
+          "separate_runtime_query_verified": true,
+          "kexec_load_disabled_outside_scope": true,
+          "additional_packages_installed": false,
+          "service_restart_reported": false,
+          "reboot_performed": false,
+          "configuration_precedence_verified": false,
+          "post_reboot_persistence_verified": false,
+          "rollback_verified": false,
+          "workload_compatibility_comprehensively_verified": false,
+          "independent_recovery_verified": false,
+          "independently_verified": false,
+          "system_03_complete": false
         }
       }
     }
