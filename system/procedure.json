@@ -241,6 +241,21 @@
         "automatic_reload_or_restart": false,
         "automatic_reboot": false,
         "independently_verified": false
+      },
+      "assessment_conclusion_and_upgrade_readiness": {
+        "scope": "all_existing_arch_linux_installations",
+        "inspection_conclusion_distinct_from_implementation": true,
+        "record_unresolved_prerequisites": true,
+        "inspect_effective_repositories_and_cached_currency": true,
+        "optional_isolated_update_check": true,
+        "pacman_contrib_required": false,
+        "independent_recovery_required": true,
+        "boot_critical_hazards_must_be_resolved": true,
+        "upstream_currency_and_transaction_review_required": true,
+        "human_authorisation_required": true,
+        "automatic_upgrade": false,
+        "automatic_reboot": false,
+        "independently_verified": false
       }
     },
     {
@@ -671,6 +686,49 @@
             "post_change_connectivity",
             "persistence",
             "independent_verification"
+          ]
+        },
+        "assessment_conclusion_and_upgrade_readiness": {
+          "source_commit": "c8dd61a4bbfe164f3294ae8a425d8d6b917fa5e8",
+          "evidence": "maintainer_reported",
+          "inspection_phase_concluded": true,
+          "implementation_complete": false,
+          "upgrade_ready": false,
+          "checkupdates_available": false,
+          "pacman_contrib_installed": false,
+          "effective_repositories": [
+            "core",
+            "extra"
+          ],
+          "cached_database_modification_dates": {
+            "core": "2026-12-16",
+            "extra": "2026-12-16",
+            "multilib": "2026-12-15",
+            "multilib-testing": "2026-12-15"
+          },
+          "local_database_errors_reported": false,
+          "cached_upgrades_listed": false,
+          "upgrade_query_exit_status": 1,
+          "upstream_currency_verified": false,
+          "remote_console_available": true,
+          "remote_console_input_failed": true,
+          "remote_console_functionally_verified": false,
+          "console_troubleshooting_deferred": true,
+          "rescue_access_verified": false,
+          "independent_recovery_verified": false,
+          "boot_critical_hazard_resolved": false,
+          "live_database_refresh": false,
+          "package_transaction": false,
+          "additional_configuration_changes": false,
+          "reboot": false,
+          "independently_verified": false,
+          "unresolved": [
+            "independent_recovery_and_restoration",
+            "boot_critical_remediation",
+            "upstream_currency",
+            "transaction_protection",
+            "post_change_connectivity_and_persistence",
+            "independent_reproducibility"
           ]
         }
       }
