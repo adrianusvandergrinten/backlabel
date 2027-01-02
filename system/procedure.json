@@ -155,7 +155,17 @@
         "mitigation_review_required": true,
         "changes_require_human_authorisation": true,
         "automatic_reboot": false,
-        "independently_verified": false
+        "independently_verified": false,
+        "processor_vulnerability_and_smt_assessment": {
+          "documentation": "README.md#processor-vulnerability-and-smt-policy-assessment",
+          "read_only": true,
+          "architecture_and_host_specific": true,
+          "conditional_mitigation_review_required": true,
+          "runtime_and_configured_policy_comparison_required": true,
+          "smt_disablement_universally_required": false,
+          "post_reboot_verification_separate": true,
+          "independently_verified": false
+        }
       }
     },
     {
@@ -354,7 +364,28 @@
           "package_transaction_performed": false,
           "image_regeneration_performed": false,
           "reboot_performed": false,
-          "independently_verified": false
+          "independently_verified": false,
+          "processor_vulnerability_and_smt_assessment": {
+            "source_commit": "8525c5f471d7fbe923d82736056a7227a4f9e909",
+            "status": "passive_assessment_reported",
+            "vulnerability_entries_reported": 19,
+            "mitigated_reported": 13,
+            "not_affected_reported": 6,
+            "explicitly_unmitigated_reported": 0,
+            "conditional_mitigations_present": true,
+            "smt_active_reported": 0,
+            "smt_control_reported": "off",
+            "running_nosmt_reported": true,
+            "configured_nosmt_consistent_reported": true,
+            "configuration_changes": false,
+            "reboot_performed": false,
+            "exit_statuses_recorded": false,
+            "upstream_currency_verified": false,
+            "complete_security_established": false,
+            "provider_parameter_necessity_verified": false,
+            "post_reboot_persistence_verified": false,
+            "independently_verified": false
+          }
         }
       }
     }

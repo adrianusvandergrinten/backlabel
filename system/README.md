@@ -283,6 +283,21 @@ Record satisfied, not applicable (with rationale), and unresolved requirements s
 
 At revision `9ea88050030bec350dc2eeb9b20a1276ffc22897`, the maintainer reported an Intel physical reference installation with intel-ucode 20261110-1 installed. Local package verification reported 167 total files and zero altered files. The early initramfs archive contained kernel/x86/microcode/GenuineIntel.bin. The current boot journal reported an early update from 0xb4 to 0xf8 and SRBDS and GDS microcode mitigations. The configured GRUB entry also referenced a separate Intel microcode image. The source of the applied revision, necessity of the separate image, upstream currency and independent cryptographic verification remain unresolved. No configuration change, package transaction, image regeneration or reboot was performed during this assessment. Exit statuses were not recorded. These findings are maintainer-reported, not independent validation. Previously identified hazardous RAID customization and independent recovery requirements continue to block planned boot-critical changes.
 
+### Processor vulnerability and SMT policy assessment
+
+Where supported, inspect the running kernel's vulnerability reports and actual simultaneous multithreading (SMT) state using read-only commands:
+
+```bash
+grep -H . /sys/devices/system/cpu/vulnerabilities/*
+cat /sys/devices/system/cpu/smt/active
+cat /sys/devices/system/cpu/smt/control
+cat /proc/cmdline
+```
+
+Adapt checks to the architecture and infrastructure. Distinguish reported mitigations, unaffected processors, explicit vulnerabilities, unknown or unavailable results and diagnostic failures. Interpret complete report strings, including conditional, per-process, virtualization and SMT-dependent protections; a mitigation label does not establish universal protection. Compare configured boot policy with the actual running command line and runtime state. Assess SMT policy against processor characteristics, workload, security requirements and host control; disabling SMT is not universally required. Preserve justified existing settings and review unresolved or adverse findings before proposing separately authorised changes. Do not publish raw command lines or instance identifiers. Runtime consistency does not establish persistence after a future reboot or complete processor security.
+
+At revision `8525c5f471d7fbe923d82736056a7227a4f9e909`, the maintainer reported 19 vulnerability entries: 13 reporting mitigations, six reporting not affected and none explicitly reporting an unmitigated vulnerability. Conditional mitigations included speculative store bypass control via prctl and conditional IBPB; several reports identified disabled SMT. Runtime SMT active was 0, control was off, and the running command line contained nosmt, consistent with the previously inspected GRUB configuration. No processor configuration change or reboot was performed. Command exit statuses were not recorded. Upstream currency, comprehensive security, provider-specific parameter necessity, post-reboot persistence and independent verification remain unresolved. Existing boot-critical and recovery blockers remain in effect.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.
