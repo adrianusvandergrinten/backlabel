@@ -33,3 +33,15 @@ At repository revision `66d96da8196e0ecafdd275f8028f50b7d4bc45ce`, the revised i
 The isolated cryptographic test script returned exit status 0 with six PASS results: valid signature, altered record, wrong namespace, unauthorized principal, distinct untrusted key and revoked key. The positive test expected status 0; each negative test expected status 255. OpenSSH diagnostics about incorrect signatures, namespace mismatch and inability to verify signatures are expected rejection evidence in these negative tests, not failures of the test suite. The script retains native diagnostics for transparency.
 
 Evidence is human-reported terminal output from the reference installation. Independent reproduction and separate confirmation of temporary artifact cleanup remain outstanding. These results do not establish operational authorization enforcement, structural or semantic record validation, or permanent identity enrollment. Ineffective RFC 3339 validation remains a blocker for affected operations; system.02 package transaction restrictions remain applicable. No permanent keys, package installation or live trust configuration changes were reported.
+
+## Synthetic structural validation tests
+
+From the repository root, as a non-root user, after authorization for temporary synthetic artifacts:
+
+```bash
+python3 -B identity/test_validation.py
+```
+
+The suite generates synthetic records for all six schemas and invokes the published validator. It checks valid records, missing required fields, unexpected fields, invalid UUIDs and timestamps, invalid enumerations, nested identity references, duplicate JSON members and non-standard constants. Synthetic values are structural examples only, not real keys, signatures or authorizations. Temporary records are removed on normal completion.
+
+The suite first checks effective UUID, date-time and URI format validation. Exit status 2 means blocked by ineffective format validation; 1 means test or infrastructure failure; 0 means all tests passed. Expected schema rejections must match the validator's rejection diagnostic, rather than merely returning nonzero. Duplicate members and non-standard constants expect its ValueError diagnostic. The reference date-time blocker is expected to prevent the full suite from running. No dependency is installed automatically. Semantic validation and operational authorization remain separate requirements.

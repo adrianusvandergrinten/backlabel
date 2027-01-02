@@ -90,6 +90,25 @@
       "execution": "python3 -B validate.py SCHEMA RECORD",
       "read_only": true,
       "independently_verified": false
+    },
+    {
+      "id": "identity.04",
+      "name": "Synthetic structural validation tests",
+      "execution": "python3 -B test_validation.py",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "independently_verified": false,
+      "exit_status": {
+        "passed": 0,
+        "failed": 1,
+        "blocked_missing_format_capability": 2
+      },
+      "required_formats": [
+        "uuid",
+        "date-time",
+        "uri"
+      ]
     }
   ],
   "bootstrap": {
