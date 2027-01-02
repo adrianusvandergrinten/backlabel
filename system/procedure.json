@@ -209,6 +209,23 @@
           "distinguish_job_completion_service_activation_and_reconnection": true,
           "execute_service_jobs_during_assessment": false
         }
+      },
+      "network_configuration_compatibility_assessment": {
+        "scope": "all_existing_arch_linux_installations",
+        "required_network_manager": null,
+        "required_firewall": null,
+        "required_dhcp_client": null,
+        "read_only_assessment": true,
+        "inspect_installed_documentation": true,
+        "inspect_merged_configuration_and_boot_warnings": true,
+        "inspect_dependencies_and_provenance": true,
+        "compare_global_default_and_interface_runtime": true,
+        "conditional_remediation_requires_verified_backup_and_independent_recovery": true,
+        "human_authorisation_required": true,
+        "automatic_package_removal": false,
+        "automatic_service_restart": false,
+        "automatic_reboot": false,
+        "independently_verified": false
       }
     },
     {
@@ -551,6 +568,56 @@
             "service_operations_executed": false,
             "independently_verified": false
           }
+        },
+        "network_configuration_compatibility_assessment": {
+          "source_commit": "8d0a37b030b548fc7b0d2f465bd804f82c8c8f0a",
+          "evidence": "maintainer_reported",
+          "independently_verified": false,
+          "ufw": {
+            "package": "0.36.2-7",
+            "files": 76,
+            "altered_files": 0,
+            "backup_files_with_differences": 6,
+            "sysctl_assignments": 15,
+            "matching_assignments": 15,
+            "firewall_assessment_complete": false
+          },
+          "interface": {
+            "rp_filter_global": 1,
+            "rp_filter_interface": 2,
+            "ipv6_redirects_global": 0,
+            "ipv6_redirects_interface": 1,
+            "inspected_forwarding_disabled": true,
+            "initial_accept_ra_assignment_failed": true
+          },
+          "networkmanager": {
+            "version": "1.58.1-3",
+            "configured_backend": "dhclient",
+            "runtime_backend": "internal",
+            "supported_backends": [
+              "internal",
+              "dhcpcd"
+            ],
+            "default_backend": "internal",
+            "dhclient_required_by_cloud_init": true,
+            "override_package_owned": false,
+            "regeneration_mechanism_identified": false,
+            "authorship_verified": false,
+            "network_activation_successful": true
+          },
+          "configuration_changes": false,
+          "package_removal": false,
+          "service_restart": false,
+          "reboot": false,
+          "unresolved": [
+            "independent_recovery",
+            "interface_runtime_writer",
+            "regeneration_risk",
+            "remaining_firewall_assessment",
+            "post_change_connectivity",
+            "persistence",
+            "independent_verification"
+          ]
         }
       }
     }
