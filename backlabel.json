@@ -317,6 +317,69 @@
       "key_rotation_supported": true,
       "key_revocation_supported": true,
       "blockchain_dependency_required": false
+    },
+    "cryptographic_model": {
+      "initial_implementation": "OpenSSH",
+      "exclusive_implementation_required": false,
+      "initial_signing_algorithm": "ed25519",
+      "dedicated_signing_keys_required": true,
+      "signature_format": "SSHSIG",
+      "detached_signatures": true,
+      "signed_payload": "exact_record_bytes",
+      "signature_namespaces": {
+        "authorization": "backlabel.authorization",
+        "execution": "backlabel.execution",
+        "verification": "backlabel.verification",
+        "instance": "backlabel.instance"
+      },
+      "trust": {
+        "trusted_signer_enrollment_required": true,
+        "protected_trust_storage_required": true,
+        "expected_signer_identity_required": true,
+        "expected_namespace_required": true,
+        "revocation_enforcement_required": true,
+        "signature_validity_alone_implies_authorization": false,
+        "human_authorization_private_key_location": "human_controlled_client",
+        "human_private_key_disclosure_permitted": false
+      },
+      "native_operations": {
+        "key_generation": "ssh-keygen -t ed25519",
+        "sign": "ssh-keygen -Y sign",
+        "verify": "ssh-keygen -Y verify",
+        "find_principals": "ssh-keygen -Y find-principals",
+        "match_principals": "ssh-keygen -Y match-principals",
+        "revocation_list_create": "ssh-keygen -k",
+        "revocation_list_query": "ssh-keygen -Q",
+        "revocation_list_verification_option": "-r"
+      },
+      "reference_capability_assessment": {
+        "repository_commit": "75ab1397e8bc4c06feac8c760bf93cf44441de79",
+        "openssh_package_version": "10.6p2-1",
+        "openssh_client_version": "10.6p2",
+        "openssl_version": "4.1.1",
+        "advertised_key_types": [
+          "ecdsa",
+          "ecdsa-sk",
+          "ed25519",
+          "ed25519-sk",
+          "mldsa44-ed25519",
+          "rsa"
+        ],
+        "assessment_method": "installed_package_version_and_command_usage_inspection",
+        "functional_signing_test_completed": false,
+        "functional_verification_test_completed": false,
+        "keys_generated": false,
+        "packages_installed": false,
+        "system_configuration_modified": false,
+        "additional_packages_required_for_assessment": false
+      },
+      "implementation_pending": [
+        "functional_signing_and_verification_tests",
+        "trusted_signer_enrollment",
+        "protected_trust_storage",
+        "revocation_enforcement",
+        "replay_protection"
+      ]
     }
   },
   "development": {
