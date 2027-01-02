@@ -37,5 +37,47 @@
   "bootstrap": {
     "status": "not_implemented",
     "permanent_enrollment_permitted": false
+  },
+  "conditional_dependencies": {
+    "required_capabilities": [
+      "effective_uuid_format_validation",
+      "effective_rfc3339_date_time_format_validation"
+    ],
+    "preserve_satisfactory_existing_capabilities": true,
+    "arch_linux_candidates": [
+      {
+        "package": "python-rfc3339-validator",
+        "declared_dependency": "python-six",
+        "condition": "date_time_format_validation_ineffective_and_candidate_compatibility_verified"
+      }
+    ],
+    "automatic_installation_permitted": false,
+    "missing_capability_blocks_affected_operations": true,
+    "isolated_cryptographic_testing_independently_authorizable": true,
+    "authorization_gate": {
+      "id": "identity.01.validation_dependency_installation",
+      "operation": "install_required_validation_dependencies",
+      "conditional": true,
+      "authorization": {
+        "required": true,
+        "authority": "human",
+        "scope": "explicitly_approved_package_transaction"
+      },
+      "prerequisites": {
+        "procedure": "system.02",
+        "actual_instance_evidence_required": true,
+        "package_transaction_readiness_required": true
+      },
+      "on_missing_authorization": "awaiting_human",
+      "on_denied_authorization": "blocked",
+      "verification": {
+        "required": true,
+        "conditions": [
+          "required_package_transaction_successful",
+          "uuid_format_validation_passed",
+          "date_time_format_validation_passed"
+        ]
+      }
+    }
   }
 }

@@ -17,5 +17,32 @@ openssl version
 flock --version
 sha256sum --version | head -n 1
 uuidgen --version
-python3 -B -c 'from importlib.metadata import version; from jsonschema import Draft202012Validator, FormatChecker; from referencing import Registry; print("jsonschema", version("jsonschema")); assert not Draft202012Validator({"format":"uuid"}, format_checker=FormatChecker()).is_valid("invalid"); assert not Draft202012Validator({"format":"date-time"}, format_checker=FormatChecker()).is_valid("invalid")' || exit 1
+python3 -B - <<'PY' || exit 1
+try:
+    from importlib.metadata import version
+    from jsonschema import Draft202012Validator, FormatChecker
+    from referencing import Registry
+    print("jsonschema", version("jsonschema"))
+except Exception as exc:
+    print("FAIL: schema validation capability (" + type(exc).__name__ + ")")
+    raise SystemExit(1)
+
+checker = FormatChecker()
+failed = False
+for fmt, valid in (
+    ("uuid", "123e4567-e89b-12d3-a456-426614174000"),
+    ("date-time", "2026-01-01T00:00:00Z"),
+):
+    try:
+        validator = Draft202012Validator(
+            {"type": "string", "format": fmt}, format_checker=checker
+        )
+        passed = (fmt in checker.checkers and validator.is_valid(valid)
+                  and not validator.is_valid("invalid"))
+    except Exception:
+        passed = False
+    print(("PASS: " if passed else "FAIL: ") + fmt + " format validation")
+    failed = failed or not passed
+raise SystemExit(1 if failed else 0)
+PY
 printf 'Capability assessment passed; functional tests remain required.\n'
