@@ -54,3 +54,11 @@ def verify_proof(record, expected_bytes, instance_id, public_key, signature, now
             timeout=15, check=False)
         require(result.returncode == 0, "proof_rejected")
     # No approval, enrollment, or challenge consumption occurs here.
+
+
+def verify_and_consume_candidate(store, record, expected_bytes, instance_id,
+                                 public_key, signature, now):
+    """Isolated candidate only; expected challenge must be independently trusted."""
+    with store.transaction():
+        verify_proof(record, expected_bytes, instance_id, public_key, signature, now)
+        store.consume("challenge", record["nonce"], instance_id)

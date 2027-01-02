@@ -140,3 +140,8 @@ if __name__ == "__main__":
         # Do not echo record contents or untrusted parser diagnostics.
         print("FAIL: semantic validation (" + type(exc).__name__ + ")", file=sys.stderr)
         sys.exit(1)
+
+
+def requires_reassessment(record):
+    """An interrupted operation must be assessed, not automatically repeated."""
+    return record["state"] in ("executing", "verifying", "blocked", "failed")

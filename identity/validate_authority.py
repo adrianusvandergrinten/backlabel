@@ -79,3 +79,12 @@ def verify_candidate(payload, signature, execution, registry, expected_scope,
             "signer_registry_mismatch")
     native_verify(payload, signature, principal, allowed_signers, revoked_keys)
     return record
+
+
+def require_unconsumed_candidate(store, authorization_id):
+    """Advisory isolated check; not atomic with operational execution."""
+    from uuid import UUID
+    require(str(UUID(authorization_id)) == authorization_id, "authorization_uuid")
+    with store.transaction():
+        require(store.read("authorization-" + authorization_id) is None,
+                "already_consumed")

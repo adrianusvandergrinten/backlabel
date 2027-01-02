@@ -156,7 +156,7 @@
         "independently_reproduced": false
       },
       "latest_reference_verification": {
-        "repository_commit": "582b7dd18c1de904065e9839d0f76a81243d91f3",
+        "repository_commit": "c13994524bf40ef7de1a1bed2e31618095ffaba7",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 12,
         "tests_failed": 0,
@@ -182,9 +182,9 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "582b7dd18c1de904065e9839d0f76a81243d91f3",
+        "repository_commit": "c13994524bf40ef7de1a1bed2e31618095ffaba7",
         "evidence_source": "human_reported_terminal_output",
-        "tests_passed": 10,
+        "tests_passed": 11,
         "tests_failed": 0,
         "exit_status": 0,
         "independently_reproduced": false
@@ -205,6 +205,34 @@
       "scope": "isolated_temporary_test_artifacts_only",
       "human_authorisation_required": true,
       "root_permitted": false,
+      "independently_verified": false,
+      "latest_reference_verification": {
+        "repository_commit": "c13994524bf40ef7de1a1bed2e31618095ffaba7",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 8,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
+      }
+    },
+    {
+      "id": "identity.11",
+      "name": "Isolated persistence tests",
+      "execution": "python3 -B test_persistence.py",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "operational_use_permitted": false,
+      "independently_verified": false
+    },
+    {
+      "id": "identity.12",
+      "name": "Synthetic execution lifecycle tests",
+      "execution": "python3 -B test_execution.py",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "operational_use_permitted": false,
       "independently_verified": false
     }
   ],
