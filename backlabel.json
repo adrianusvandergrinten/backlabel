@@ -79,7 +79,14 @@
       "human_input_supported": true,
       "suspend_on_missing_authorization": true,
       "suspend_on_missing_required_input": true,
-      "resume_after_prerequisites_verified": true
+      "resume_after_prerequisites_verified": true,
+      "minimize_human_intervention": true,
+      "advance_authorization_supported": true,
+      "consolidated_authorization_requests_supported": true,
+      "repeated_authorization_for_same_approved_operation_required": false,
+      "unnecessary_human_input_requests_permitted": false,
+      "preserve_satisfactory_existing_configuration": true,
+      "additional_authorization_on_scope_change_required": true
     },
     "verification": {
       "required": true,
