@@ -43,7 +43,7 @@ def verify_proof(record, expected_bytes, instance_id, public_key, signature, now
     # temporary allowed-signers file to bind the exact expected public key.
     import tempfile
     from pathlib import Path
-    with tempfile.TemporaryDirectory(prefix="backlabel-enrollment-") as directory:
+    with tempfile.TemporaryDirectory(prefix="backlabel-enrollment-", dir="/tmp") as directory:
         allowed = Path(directory) / "allowed"
         allowed.write_text('enrollment namespaces="' + NAMESPACE + '" ' +
                            " ".join(public_key.split()) + "\n", encoding="utf-8")
@@ -51,7 +51,8 @@ def verify_proof(record, expected_bytes, instance_id, public_key, signature, now
             ["/usr/bin/ssh-keygen", "-Y", "verify", "-f", str(allowed),
              "-I", "enrollment", "-n", NAMESPACE, "-s", str(signature)],
             input=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            timeout=15, check=False)
+            timeout=15, check=False, cwd="/",
+            env={"PATH": "/usr/bin", "LC_ALL": "C", "HOME": "/root"})
         require(result.returncode == 0, "proof_rejected")
     # No approval, enrollment, or challenge consumption occurs here.
 

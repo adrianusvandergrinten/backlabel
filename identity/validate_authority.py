@@ -25,7 +25,8 @@ def native_verify(payload, signature, principal, allowed_signers, revoked_keys, 
          "-I", principal, "-n", namespace, "-s", str(signature),
          "-r", str(revoked_keys)],
         input=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-        timeout=15, check=False)
+        timeout=15, check=False, cwd="/",
+        env={"PATH": "/usr/bin", "LC_ALL": "C", "HOME": "/root"})
     require(result.returncode == 0, "signature_rejected")
 
 

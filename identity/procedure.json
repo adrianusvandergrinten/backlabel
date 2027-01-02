@@ -319,8 +319,9 @@
     }
   ],
   "bootstrap": {
-    "status": "not_implemented",
-    "permanent_enrollment_permitted": false
+    "status": "protected_operational_candidate_implemented_reference_verification_pending",
+    "permanent_enrollment_permitted": false,
+    "operational_procedure": "../operational/procedure.json"
   },
   "conditional_dependencies": {
     "required_capabilities": [

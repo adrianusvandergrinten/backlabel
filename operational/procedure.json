@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "06",
+  "status": "implementation_candidate_reference_verification_pending",
+  "permanent_deployment_authorized": false,
+  "operational_execution_permitted": false,
+  "reference_verification": {
+    "script": "operational/reference.sh",
+    "requires_non_root": true,
+    "requires_exact_reviewed_commit": true,
+    "disposable_keys_only": true,
+    "live_dispatch": false,
+    "source": "isolated_reference_suite",
+    "independent_arch_verification_pending": true
+  },
+  "dispatch": {
+    "procedure_id": "system.01",
+    "operation": "inspect",
+    "scope": "read_only_system_inspection",
+    "script": "system/inspect.sh",
+    "fixed_interpreter": "/usr/bin/bash",
+    "output_limit_bytes_per_stream": 1048576,
+    "timeout_seconds": 120,
+    "authorization_namespace": "backlabel.authorization",
+    "executor_signature_namespace": "backlabel.execution",
+    "verification_namespace": "backlabel.verification",
+    "independent_verification_condition": "inspection_evidence_reviewed",
+    "human_or_agent_executor": true,
+    "distinct_human_authorizer_required": true,
+    "distinct_verifier_required": true,
+    "actual_prerequisites": [
+      "arch_linux",
+      "privileged_broker",
+      "synchronized_clock",
+      "effective_format_validation",
+      "installation_and_script_digest"
+    ],
+    "package_upgrade_readiness_established": false
+  },
+  "deployment": {
+    "documentation": "operational/deployment.md",
+    "staging": "operational/stage.sh",
+    "installation_root": "/usr/local/lib/backlabel",
+    "installation_manifest": "installation.json",
+    "broker": "/usr/local/lib/backlabel/operational/broker.py",
+    "administrator_only": "/usr/local/lib/backlabel/operational/admin.py",
+    "arbitrary_arguments_permitted": false,
+    "arbitrary_sudo_permitted": false,
+    "configuration_changes_automatic": false
+  },
+  "state": {
+    "root": "/var/lib/backlabel",
+    "instance": "instance.json",
+    "execution_records": "executions",
+    "authorization_records": "authorizations",
+    "verification_records": "verifications",
+    "enrollment_evidence": "enrollments",
+    "journal": "operational",
+    "common_lock": "operational/lock",
+    "protected": true,
+    "durable_replay_consumption": true,
+    "interruption_blocks_new_operations": true,
+    "automatic_retry": false,
+    "automatic_rollback": false
+  },
+  "trust": {
+    "configuration": "/etc/backlabel/trust",
+    "protected_policy": "operational-policy.json",
+    "pending_marker": "pending-update",
+    "shared_lock_required": true,
+    "enrollment_proof_and_separate_human_approval_required": true,
+    "sequential_revision_required": true,
+    "previous_bytes_preserved": true,
+    "revocations_preserved": true,
+    "authorized_forward_recovery": true,
+    "instance_or_repository_migration_implemented": false
+  },
+  "development_verification": {
+    "environment": "isolated_nonroot_debian_development_workspace",
+    "identity_structural_and_regression_tests_passed": 114,
+    "fixed_dispatch_and_gate_tests_passed": 15,
+    "operational_integration_and_boundary_tests_passed": 26,
+    "native_cryptographic_tests_passed": 6,
+    "total_tests_passed": 161,
+    "tests_failed": 0,
+    "host_capability_inspection": "blocked_missing_uuidgen",
+    "arch_reference_verification": false,
+    "live_privilege_boundary_verified": false,
+    "live_inspection_dispatched": false,
+    "permanent_configuration_modified": false
+  }
+}

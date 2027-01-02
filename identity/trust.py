@@ -132,8 +132,8 @@ def readiness_findings():
         inspect_live_layout()
     except (OSError, ValueError):
         findings.append("protected_trust_layout_unverified")
-    findings.extend(("protected_trust_acquisition_unimplemented",
-                     "privileged_state_writer_unimplemented",
+    findings.extend(("protected_operational_candidate_not_deployed",
+                     "privilege_separation_reference_verification_pending",
                      "independent_evidence_and_policy_unverified",
                      "power_loss_recovery_unverified",
                      "system_readiness_requires_separate_evidence"))

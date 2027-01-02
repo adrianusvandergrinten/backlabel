@@ -112,7 +112,7 @@ class IntegrationTests(unittest.TestCase):
 
     def test_readiness_blocks_operational_use(self):
         from trust import readiness_findings
-        self.assertIn("privileged_state_writer_unimplemented", readiness_findings())
+        self.assertIn("protected_operational_candidate_not_deployed", readiness_findings())
 
     def test_pending_update_blocks_start(self):
         with self.store.transaction():

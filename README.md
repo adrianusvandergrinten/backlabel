@@ -119,3 +119,5 @@ Review the findings before any further changes. Keep instance-specific evidence 
 ## Development status
 
 backlabel is under active development. Implementation and verification status are documented individually.
+
+Milestone 06: see [operational/README.md](operational/README.md) for the protected first-inspection implementation candidate and consolidated non-root reference verification. Permanent deployment, enrollment and delegation require separate human authorization.

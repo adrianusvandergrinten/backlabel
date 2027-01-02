@@ -65,8 +65,8 @@
       "cryptographic_tests": "identity/test.sh",
       "structural_validation": "identity/validate.py",
       "schema_validation_engine": "Python jsonschema Draft 2020-12",
-      "status": "integrated_candidate_trust_readiness_assessment_pending_verification",
-      "permanent_bootstrap_implemented": false,
+      "status": "operational_candidate_integrated_reference_verification_pending",
+      "permanent_bootstrap_implemented": true,
       "semantic_validation": "identity/validate_semantics.py",
       "authority_validation": "identity/validate_authority.py",
       "trust": "identity/trust.py",
@@ -80,6 +80,18 @@
       "date_time_profile": "strict_rfc3339_subset_microsecond_known_offset_no_leap_seconds",
       "uri_profile": "native_absolute_uri_syntax_with_repository_scheme_constraints",
       "verification_validation": "identity/validate_verification.py"
+    },
+    "operational": {
+      "directory": "operational",
+      "procedure": "operational/procedure.json",
+      "status": "implementation_candidate_reference_verification_pending",
+      "development_staging": "operational/stage.sh",
+      "consolidated_reference_verification": "operational/reference.sh",
+      "protected_broker": "operational/broker.py",
+      "administrative_interface": "operational/admin.py",
+      "deployment_documentation": "operational/deployment.md",
+      "operational_execution_permitted": false,
+      "permanent_deployment_authorized": false
     }
   },
   "execution": {
@@ -398,10 +410,10 @@
         "additional_packages_required_for_assessment": false
       },
       "implementation_pending": [
-        "trusted_signer_enrollment",
-        "protected_trust_storage",
-        "revocation_enforcement",
-        "replay_protection"
+        "independent_arch_reference_verification",
+        "authorized_permanent_trust_establishment",
+        "installed_privilege_boundary_verification",
+        "real_power_loss_and_independent_recovery_verification"
       ],
       "reference_functional_verification": {
         "repository_commit": "abebdcae44983e8f1e8f454b3688aacdca4a88b9",
@@ -501,16 +513,11 @@
         "unrestricted_root_can_circumvent_local_trust_protections": true
       },
       "implementation_pending": [
-        "key_rotation_and_revocation_procedures",
-        "trust_recovery_procedure",
-        "formal_schema_validation",
-        "bootstrap_execution_and_verification",
-        "filesystem_policy_enforcement",
-        "challenge_encoding_and_nonce_generation",
-        "enrollment_challenge_consumption_enforcement",
-        "restricted_evidence_storage_permissions",
-        "multi_file_trust_transaction_implementation",
-        "interrupted_update_recovery_implementation"
+        "independently_verified_arch_bootstrap_and_activation",
+        "permanent_deployment_authorization",
+        "existing_layout_or_repository_revision_migration",
+        "loss_of_all_human_authority_recovery",
+        "actual_storage_and_disaster_recovery_verification"
       ],
       "identity_registry_schema": "schemas/identity.schema.json",
       "filesystem_policy": {
@@ -586,6 +593,13 @@
         "previous_valid_configuration_preservation_required": true,
         "authorized_recovery_only": true,
         "unauthorized_rollback_permitted": false
+      },
+      "milestone_06_candidate": {
+        "procedure": "operational/procedure.json",
+        "protected_bootstrap_and_sequential_updates_implemented": true,
+        "permanent_trust_established": false,
+        "live_privilege_boundary_verified": false,
+        "independent_recovery_verified": false
       }
     }
   },
