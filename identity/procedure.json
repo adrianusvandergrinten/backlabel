@@ -108,7 +108,21 @@
         "uuid",
         "date-time",
         "uri"
-      ]
+      ],
+      "reference_verification": {
+        "repository_commit": "56292ffb9fef4c533eb279b51fd786c050f71563",
+        "evidence_source": "human_reported_terminal_output",
+        "independently_reproduced": false,
+        "exit_status": 2,
+        "expected_exit_status": 2,
+        "diagnostic": "BLOCKED: ineffective date-time format validation",
+        "prerequisite_enforcement_verified": true,
+        "environment_prerequisites_satisfied": false,
+        "execution_state": "blocked",
+        "structural_test_cases_defined": 37,
+        "structural_test_cases_executed": 0,
+        "structural_validator_functionally_verified": false
+      }
     }
   ],
   "bootstrap": {
