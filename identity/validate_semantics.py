@@ -73,7 +73,9 @@ def check_records(instance, execution, authorizations, verifications, registry,
         if execution["state"] in ("authorized", "executing"):
             require(record["decision"] == "approved", "authorization_not_approved")
             require(now < expires, "authorization_expired")
-    if execution["state"] == "authorized":
+    if execution["state"] == "authorized" or any(
+            step["from_state"] == "authorized" and step["to_state"] == "executing"
+            for step in execution["transition_history"]):
         require(bool(authorizations), "authorization_missing")
     for record in verifications:
         require(created <= instant(record["verified_at"]) <= now,

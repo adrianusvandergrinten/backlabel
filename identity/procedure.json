@@ -146,7 +146,33 @@
       "independently_verified": false,
       "synthetic_only": true,
       "structural_validation_bypassed_for_unit_tests_only": true,
-      "operational_authority_established": false
+      "operational_authority_established": false,
+      "reference_verification": {
+        "repository_commit": "22cb9476f120574ce00a57b8cc267602bec0341a",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 11,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
+      }
+    },
+    {
+      "id": "identity.07",
+      "name": "Candidate authority validation library",
+      "read_only": true,
+      "operational_use_permitted": false,
+      "independently_verified": false,
+      "structural_validation_required_for_operational_use": true
+    },
+    {
+      "id": "identity.08",
+      "name": "Synthetic authority tests",
+      "execution": "python3 -B test_authority.py",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "root_permitted": false,
+      "independently_verified": false
     }
   ],
   "bootstrap": {

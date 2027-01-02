@@ -89,6 +89,12 @@ class SemanticTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inconsistent_identity_type"):
             self.check()
 
+    def test_authorized_without_record(self):
+        self.execution["authorization_ids"] = []
+        with self.assertRaisesRegex(ValueError, "authorization_missing"):
+            check_records(self.instance, self.execution, [], [], self.registry,
+                          self.model, self.now)
+
     def test_completion_without_evidence(self):
         self.execution["transition_history"].extend(
             dict(from_state=a, to_state=b, recorded_at=self.execution["updated_at"])
