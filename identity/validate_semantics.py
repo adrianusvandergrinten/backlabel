@@ -15,10 +15,8 @@ def require(condition, reason):
 
 
 def instant(value):
-    # Structural RFC 3339 validation is required before operational use.
-    result = datetime.fromisoformat(value)
-    require(result.utcoffset() is not None, "timezone_required")
-    return result
+    from formats import parse_timestamp
+    return parse_timestamp(value)
 
 
 def check_registry(instance, registry):
@@ -98,29 +96,15 @@ def main():
     parser.add_argument("--authorization", action="append", default=[], type=Path)
     parser.add_argument("--verification", action="append", default=[], type=Path)
     args = parser.parse_args()
-    from validate import load, NAMES, ROOT as SCHEMAS
-    from jsonschema import Draft202012Validator, FormatChecker
-    from referencing import Registry, Resource
-    checker = FormatChecker()
-    for fmt, valid in (("uuid", "123e4567-e89b-12d3-a456-426614174000"),
-                       ("date-time", "2026-01-01T00:00:00Z"),
-                       ("uri", "https://example.invalid/")):
-        if (fmt not in checker.checkers or not checker.conforms(valid, fmt)
-                or checker.conforms("invalid", fmt)):
-            print("BLOCKED: ineffective " + fmt + " format validation")
-            return 2
-    schemas = {name: load(SCHEMAS / (name + ".schema.json")) for name in NAMES}
-    resources = Registry()
-    for name, schema in schemas.items():
-        Draft202012Validator.check_schema(schema)
-        resources = resources.with_resource(name + ".schema.json",
-                                            Resource.from_contents(schema))
+    from validate import load, validate_record
+    from formats import format_checker, ineffective_formats
+    missing = ineffective_formats(format_checker())
+    if missing:
+        print("BLOCKED: ineffective " + missing[0] + " format validation")
+        return 2
 
     def validated(name, path):
-        record = load(path)
-        require(Draft202012Validator(schemas[name], registry=resources,
-                format_checker=checker).is_valid(record), "structural_" + name)
-        return record
+        return validate_record(name, load(path))
 
     check_records(validated("instance", args.instance),
                   validated("execution", args.execution),

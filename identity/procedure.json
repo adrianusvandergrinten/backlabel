@@ -28,6 +28,13 @@
         "failure_reporting_verified": true,
         "inspection_behavior_verified": true,
         "environment_prerequisites_satisfied": false
+      },
+      "current_format_profile": {
+        "implementation": "identity/formats.py",
+        "date_time": "strict_rfc3339_subset",
+        "additional_package_required_for_date_time": false,
+        "verification_pending": true,
+        "previous_dependency_assessment": "historical; do not install solely for this profile"
       }
     },
     {
@@ -156,7 +163,7 @@
         "independently_reproduced": false
       },
       "latest_reference_verification": {
-        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 12,
         "tests_failed": 0,
@@ -182,7 +189,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 11,
         "tests_failed": 0,
@@ -207,7 +214,7 @@
       "root_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 8,
         "tests_failed": 0,
@@ -225,7 +232,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 6,
         "tests_failed": 0,
@@ -243,7 +250,7 @@
       "operational_use_permitted": false,
       "independently_verified": false,
       "latest_reference_verification": {
-        "repository_commit": "5c30ac5585319c6335dfc8d6912e81fc9b0a4910",
+        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
         "evidence_source": "human_reported_terminal_output",
         "tests_passed": 5,
         "tests_failed": 0,
@@ -260,6 +267,21 @@
       "human_authorisation_required": true,
       "root_permitted": false,
       "operational_use_permitted": false,
+      "independently_verified": false,
+      "latest_reference_verification": {
+        "repository_commit": "f848240dac4dafbeb7414b00ce769e80c7d893b9",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 6,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
+      }
+    },
+    {
+      "id": "identity.14",
+      "name": "Native timestamp profile tests",
+      "execution": "python3 -B test_formats.py",
+      "read_only": true,
       "independently_verified": false
     }
   ],

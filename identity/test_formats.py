@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Timestamp profile boundary tests; not full RFC 3339 conformance."""
+import unittest
+from datetime import timezone
+from jsonschema import Draft202012Validator
+from formats import format_checker, ineffective_formats, parse_timestamp
+
+
+class FormatTests(unittest.TestCase):
+    def setUp(self):
+        self.validator = Draft202012Validator(
+            {"type": "string", "format": "date-time"}, format_checker=format_checker())
+
+    def test_capabilities(self):
+        self.assertEqual(ineffective_formats(format_checker()), [])
+
+    def test_valid(self):
+        for value in ("2024-02-29T23:59:59Z", "2000-02-29t00:00:00z",
+                      "2026-01-01T00:00:00.123456+05:30",
+                      "2026-01-01T00:00:00.1-04:00",
+                      "2026-01-01T00:00:00+00:00"):
+            with self.subTest(value=value):
+                self.assertTrue(self.validator.is_valid(value))
+                self.assertEqual(parse_timestamp(value).tzinfo, timezone.utc)
+
+    def test_calendar(self):
+        for value in ("1900-02-29T00:00:00Z", "2026-02-29T00:00:00Z",
+                      "2026-04-31T00:00:00Z", "0000-01-01T00:00:00Z",
+                      "2026-13-01T00:00:00Z", "2026-01-00T00:00:00Z"):
+            with self.subTest(value=value):
+                self.assertFalse(self.validator.is_valid(value))
+
+    def test_clock(self):
+        for value in ("2026-01-01T24:00:00Z", "2026-01-01T00:60:00Z",
+                      "2026-01-01T00:00:61Z", "2016-12-31T23:59:60Z"):
+            with self.subTest(value=value):
+                self.assertFalse(self.validator.is_valid(value))
+
+    def test_offsets(self):
+        for value in ("2026-01-01T00:00:00+24:00", "2026-01-01T00:00:00+01:60",
+                      "2026-01-01T00:00:00+0100", "2026-01-01T00:00:00-00:00",
+                      "0001-01-01T00:00:00+01:00", "9999-12-31T23:59:59-01:00"):
+            with self.subTest(value=value):
+                self.assertFalse(self.validator.is_valid(value))
+
+    def test_syntax(self):
+        for value in ("2026-01-01 00:00:00Z", "20260101T000000Z",
+                      "2026-01-01T00:00Z", "2026-01-01T00:00:00",
+                      "2026-01-01T00:00:00.Z", "2026-01-01T00:00:00.1234567Z",
+                      "2026-01-01T00:00:00,1Z", "2026-01-01T00:00:00Z\n",
+                      "２０２６-01-01T00:00:00Z", None, 123):
+            with self.subTest(value=value):
+                self.assertFalse(self.validator.is_valid(value))
+
+    def test_instant_equivalence(self):
+        self.assertEqual(parse_timestamp("2026-01-01T05:30:00+05:30"),
+                         parse_timestamp("2026-01-01T00:00:00Z"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

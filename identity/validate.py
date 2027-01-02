@@ -7,6 +7,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
+from formats import format_checker, ineffective_formats
 
 NAMES = ("instance", "execution", "authorization", "verification",
          "identity", "identity-registry")
@@ -38,13 +39,10 @@ def structural_validator(name):
     for key, schema in schemas.items():
         Draft202012Validator.check_schema(schema)
         registry = registry.with_resource(key + ".schema.json", Resource.from_contents(schema))
-    checker = FormatChecker()
-    for fmt, valid in (("uuid", "123e4567-e89b-12d3-a456-426614174000"),
-                       ("date-time", "2026-01-01T00:00:00Z"),
-                       ("uri", "https://example.invalid/")):
-        if (fmt not in checker.checkers or not checker.conforms(valid, fmt)
-                or checker.conforms("invalid", fmt)):
-            raise ValueError("Required format checker unavailable: " + fmt)
+    checker = format_checker()
+    missing = ineffective_formats(checker)
+    if missing:
+        raise ValueError("Required format checker unavailable: " + ", ".join(missing))
     return Draft202012Validator(schemas[name], registry=registry, format_checker=checker)
 
 

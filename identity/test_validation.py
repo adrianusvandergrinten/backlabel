@@ -7,7 +7,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator
+from formats import format_checker, SAMPLES
 
 HERE = Path(__file__).resolve().parent
 UID = "123e4567-e89b-12d3-a456-426614174000"
@@ -46,9 +47,8 @@ def fixtures():
 
 
 def main():
-    checker = FormatChecker()
-    for fmt, valid in (("uuid", UID), ("date-time", STAMP),
-                       ("uri", "https://example.invalid/repository")):
+    checker = format_checker()
+    for fmt, valid in SAMPLES:
         validator = Draft202012Validator({"type": "string", "format": fmt},
                                          format_checker=checker)
         if (fmt not in checker.checkers or not validator.is_valid(valid)

@@ -65,7 +65,7 @@
       "cryptographic_tests": "identity/test.sh",
       "structural_validation": "identity/validate.py",
       "schema_validation_engine": "Python jsonschema Draft 2020-12",
-      "status": "candidate_integration_published_pending_functional_verification",
+      "status": "native_format_profile_published_pending_functional_verification",
       "permanent_bootstrap_implemented": false,
       "semantic_validation": "identity/validate_semantics.py",
       "authority_validation": "identity/validate_authority.py",
@@ -74,7 +74,10 @@
       "persistence": "identity/persistence.py",
       "execution": "identity/execution.py",
       "integration_tests": "identity/test_integration.py",
-      "operational_execution_permitted": false
+      "operational_execution_permitted": false,
+      "format_validation": "identity/formats.py",
+      "format_tests": "identity/test_formats.py",
+      "date_time_profile": "strict_rfc3339_subset_microsecond_known_offset_no_leap_seconds"
     }
   },
   "execution": {

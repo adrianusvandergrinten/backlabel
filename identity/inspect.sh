@@ -17,22 +17,21 @@ openssl version
 flock --version
 sha256sum --version | head -n 1
 uuidgen --version
-python3 -B - <<'PY' || exit 1
+identity_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+PYTHONPATH="$identity_dir" python3 -B - <<'PY' || exit 1
 try:
     from importlib.metadata import version
     from jsonschema import Draft202012Validator, FormatChecker
     from referencing import Registry
+    from formats import format_checker, SAMPLES
     print("jsonschema", version("jsonschema"))
 except Exception as exc:
     print("FAIL: schema validation capability (" + type(exc).__name__ + ")")
     raise SystemExit(1)
 
-checker = FormatChecker()
+checker = format_checker()
 failed = False
-for fmt, valid in (
-    ("uuid", "123e4567-e89b-12d3-a456-426614174000"),
-    ("date-time", "2026-01-01T00:00:00Z"),
-):
+for fmt, valid in SAMPLES:
     try:
         validator = Draft202012Validator(
             {"type": "string", "format": fmt}, format_checker=checker
