@@ -436,6 +436,54 @@
         "system_configuration_modified": false,
         "instance_specific_key_material_published": false
       }
+    },
+    "trust_model": {
+      "authority": "human",
+      "provider_independent": true,
+      "initial_enrollment": {
+        "explicit_human_approval_required": true,
+        "trusted_bootstrap_required": true,
+        "proof_of_key_possession_required": true,
+        "public_key_enrollment_only": true,
+        "agent_self_establishment_permitted": false
+      },
+      "storage": {
+        "configuration_directory": "/etc/backlabel/trust",
+        "identity_registry": "identities.json",
+        "allowed_signers": "allowed_signers",
+        "revocation_list": "revoked_keys",
+        "separate_from_execution_state": true,
+        "public_access_permitted": false,
+        "repository_publication_permitted": false,
+        "web_exposure_permitted": false,
+        "ordinary_execution_agent_write_access_permitted": false,
+        "human_private_key_storage_permitted": false
+      },
+      "lifecycle": {
+        "additional_human_enrollment_requires_existing_human_authority": true,
+        "agent_enrollment_requires_human_authorization": true,
+        "agent_replacement_requires_human_authorization": true,
+        "advance_authorization_supported": true,
+        "key_rotation_requires_valid_authority_or_established_recovery": true,
+        "key_revocation_requires_human_authorization": true,
+        "agent_self_enrollment_permitted": false,
+        "agent_self_authorization_permitted": false,
+        "agent_self_expansion_of_authority_permitted": false
+      },
+      "security": {
+        "privilege_separation_required": true,
+        "protected_trust_updates_required": true,
+        "signature_validity_alone_establishes_authority": false,
+        "unrestricted_root_can_circumvent_local_trust_protections": true
+      },
+      "implementation_pending": [
+        "trusted_bootstrap_procedure",
+        "identity_registry_schema",
+        "exact_ownership_and_permissions",
+        "atomic_trust_updates",
+        "key_rotation_and_revocation_procedures",
+        "trust_recovery_procedure"
+      ]
     }
   },
   "development": {
