@@ -65,7 +65,7 @@
       "cryptographic_tests": "identity/test.sh",
       "structural_validation": "identity/validate.py",
       "schema_validation_engine": "Python jsonschema Draft 2020-12",
-      "status": "authenticated_candidate_verification_pending_functional_verification",
+      "status": "isolated_snapshot_and_interruption_guards_pending_verification",
       "permanent_bootstrap_implemented": false,
       "semantic_validation": "identity/validate_semantics.py",
       "authority_validation": "identity/validate_authority.py",

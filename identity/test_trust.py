@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from enrollment import challenge, encode, verify_proof
-from trust import fingerprint, allowed_signers_text, check_path, check_candidate_registry
+from trust import candidate_snapshot, fingerprint, allowed_signers_text, check_path, check_candidate_registry
 
 
 class TrustTests(unittest.TestCase):
@@ -66,6 +66,27 @@ class TrustTests(unittest.TestCase):
         link.symlink_to(path)
         with self.assertRaisesRegex(ValueError, "unexpected_path_type"):
             check_path(link, 0o600, False, os.getuid(), os.getgid())
+
+    def test_snapshot(self):
+        stamp = self.now.isoformat()
+        instance = dict(self.instance, schema_version="1.0.0", created_at=stamp,
+                        repository_commit="synthetic", repository_source="https://example.invalid/repo")
+        self.entry.update(schema_version="1.0.0", enrolled_at=stamp, enrollment_evidence={})
+        self.registry.update(schema_version="1.0.0", revision=1, updated_at=stamp)
+        allowed = self.root / "allowed"
+        allowed.write_text(allowed_signers_text(instance, self.registry))
+        krl = self.root / "revoked"
+        other = self.root / "other"
+        self.run_key("-t", "ed25519", "-N", "", "-f", other)
+        self.run_key("-k", "-f", krl, self.root / "other.pub")
+        args = (instance, self.registry, allowed, krl, "backlabel.authorization", self.uid)
+        self.assertEqual(candidate_snapshot(*args)[0], allowed.read_bytes())
+        allowed.write_text("wrong")
+        with self.assertRaisesRegex(ValueError, "snapshot_signer_mismatch"):
+            candidate_snapshot(*args)
+        allowed.chmod(0o666)
+        with self.assertRaisesRegex(ValueError, "unsafe_snapshot_file"):
+            candidate_snapshot(*args)
 
     def test_challenge_nonce(self):
         self.assertNotEqual(challenge(self.uid, self.public, self.now)["nonce"],

@@ -88,6 +88,19 @@ class IntegrationTests(unittest.TestCase):
             self.payload, self.signature, "synthetic", self.parameters,
             self.allowed, self.revoked, ["synthetic"], self.evidence, self.model)
 
+    def test_pending_update_blocks_start(self):
+        with self.store.transaction():
+            self.store.write("pending-update", {"binding": self.eid, "pending": True})
+        with self.assertRaisesRegex(ValueError, "interrupted_update"):
+            self.start()
+
+    def test_pending_update_blocks_completion(self):
+        verification = self.verification()
+        with self.store.transaction():
+            self.store.write("pending-update", {"binding": self.eid, "pending": True})
+        with self.assertRaisesRegex(ValueError, "interrupted_update"):
+            self.complete(verification)
+
     def test_start_and_interruption(self):
         self.assertEqual(self.start()["state"], "executing")
         with self.assertRaisesRegex(ValueError, "reassessment_or_authorization_required"):

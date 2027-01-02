@@ -13,6 +13,7 @@ def transition(store, execution_id, expected, target, model, executor, now,
     require(now.utcoffset() is not None, "timezone_required")
     name = "execution-" + execution_id
     with store.transaction():
+        store.require_clean()
         record = store.read(name)
         require(record is not None and record["execution_id"] == execution_id,
                 "execution_missing")
@@ -61,6 +62,7 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
     require(str(UUID(execution_id)) == execution_id, "execution_uuid")
     name = "execution-" + execution_id
     with store.transaction():
+        store.require_clean()
         record = store.read(name)
         require(record is not None and record["execution_id"] == execution_id,
                 "execution_missing")
@@ -79,16 +81,17 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
                 "authorization_not_current")
         aid = approval["authorization_id"]
         require(str(UUID(aid)) == aid, "authorization_uuid")
-        store.consume("authorization", aid, execution_id)
-        store.write("approval-digest-" + aid, {"sha256": hashlib.sha256(payload).hexdigest(),
-                    "binding": execution_id})
-        stamp = now.isoformat()
-        record["transition_history"].append(dict(from_state="authorized",
-            to_state="executing", recorded_at=stamp,
-            executor_identity=record["executor_identity"]))
-        record["state"] = "executing"
-        record["updated_at"] = stamp
-        store.write(name, record)
+        with store.guarded_update(execution_id):
+            store.consume("authorization", aid, execution_id)
+            store.write("approval-digest-" + aid, {"sha256": hashlib.sha256(payload).hexdigest(),
+                        "binding": execution_id})
+            stamp = now.isoformat()
+            record["transition_history"].append(dict(from_state="authorized",
+                to_state="executing", recorded_at=stamp,
+                executor_identity=record["executor_identity"]))
+            record["state"] = "executing"
+            record["updated_at"] = stamp
+            store.write(name, record)
         return record
 
 
@@ -106,6 +109,7 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
     require(str(UUID(execution_id)) == execution_id, "execution_uuid")
     name = "execution-" + execution_id
     with store.transaction():
+        store.require_clean()
         record = store.read(name)
         require(record is not None and record.get("synthetic_only") is True
                 and record["execution_id"] == execution_id, "synthetic_only")
@@ -147,7 +151,8 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
         vid = verification["verification_id"]
         require(str(UUID(vid)) == vid, "verification_uuid")
         require(store.read("verification-" + vid) is None, "verification_replayed")
-        store.write("verification-" + vid, {"binding": execution_id,
-                    "sha256": hashlib.sha256(verification_payload).hexdigest()})
-        store.write(name, record)
+        with store.guarded_update(execution_id):
+            store.write("verification-" + vid, {"binding": execution_id,
+                        "sha256": hashlib.sha256(verification_payload).hexdigest()})
+            store.write(name, record)
         return record

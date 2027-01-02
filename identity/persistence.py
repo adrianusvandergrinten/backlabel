@@ -87,3 +87,22 @@ class Store:
         name = kind + "-" + identifier
         require(self.read(name) is None, "already_consumed")
         self.write(name, {"binding": binding, "consumed": True})
+
+
+    @contextmanager
+    def guarded_update(self, binding):
+        """Durable intent marker; never automatically roll back an interrupted update."""
+        require(self.locked, "transaction_required")
+        require(self.read("pending-update") is None, "interrupted_update")
+        self.write("pending-update", {"binding": binding, "pending": True})
+        yield
+        path = self.path("pending-update")
+        path.unlink()
+        fd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+    def require_clean(self):
+        require(self.read("pending-update") is None, "interrupted_update")

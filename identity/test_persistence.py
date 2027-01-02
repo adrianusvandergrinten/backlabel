@@ -11,6 +11,25 @@ class PersistenceTests(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.store = Store(directory.name)
 
+    def test_guarded_update(self):
+        with self.store.transaction():
+            with self.store.guarded_update("execution"):
+                self.store.write("record", {"value": 1})
+            self.store.require_clean()
+
+    def test_interrupted_update(self):
+        with self.store.transaction():
+            with self.assertRaises(RuntimeError):
+                with self.store.guarded_update("execution"):
+                    self.store.write("record", {"value": 1})
+                    raise RuntimeError("synthetic interruption")
+        with Store(self.store.root).transaction() as other:
+            with self.assertRaisesRegex(ValueError, "interrupted_update"):
+                other.require_clean()
+            with self.assertRaisesRegex(ValueError, "interrupted_update"):
+                with other.guarded_update("other"):
+                    pass
+
     def test_roundtrip(self):
         with self.store.transaction():
             self.assertIsNone(self.store.read("record"))

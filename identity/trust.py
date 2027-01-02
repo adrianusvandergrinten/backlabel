@@ -72,3 +72,36 @@ def inspect_live_layout():
     check_path(root / "trust", 0o755, True)
     for name in ("identities.json", "allowed_signers", "revoked_keys"):
         check_path(root / "trust" / name, 0o644, False)
+
+
+def candidate_snapshot(instance, registry, allowed_signers, revoked_keys, namespace, principal):
+    """Check isolated trust inputs and return immutable bytes, not operational authority."""
+    from validate import validate_record
+    validate_record("instance", instance)
+    validate_record("identity-registry", registry)
+    check_candidate_registry(instance, registry)
+    purpose = {"backlabel.authorization": "authorization",
+               "backlabel.verification": "verification"}[namespace]
+    entries = [e for e in registry["identities"] if e["identity_id"] == principal
+               and e["status"] == "active" and e["key_purpose"] == purpose]
+    require(len(entries) == 1, "unique_active_snapshot_key")
+    entry = entries[0]
+    expected = (principal + ' namespaces="' + namespace + '" '
+                + " ".join(entry["public_key"].split())).encode()
+    def read(path):
+        require(os.geteuid() != 0, "non_root_snapshot_required")
+        path = Path(path)
+        require(path.resolve().is_relative_to(Path("/tmp")), "isolated_snapshot_only")
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            require(stat.S_ISREG(info.st_mode) and info.st_uid == os.geteuid()
+                    and info.st_nlink == 1 and not info.st_mode & 0o022,
+                    "unsafe_snapshot_file")
+            data = stream.read(1048577)
+            require(len(data) <= 1048576, "snapshot_size")
+            return data
+    signers, krl = read(allowed_signers), read(revoked_keys)
+    require(signers.strip() == expected, "snapshot_signer_mismatch")
+    require(krl.startswith(b"SSHKRL\n\0"), "snapshot_krl_format")
+    return signers, krl
