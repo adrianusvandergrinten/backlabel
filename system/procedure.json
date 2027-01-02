@@ -97,6 +97,26 @@
         "cached_metadata_only": true,
         "independently_verified": false,
         "status": "published"
+      },
+      "storage_assessment": {
+        "documentation": "README.md#infrastructure-aware-storage-health-assessment-system02",
+        "execution": "manual",
+        "status": "published",
+        "independently_verified": false,
+        "infrastructure_specific_checks": true,
+        "raid_required": false,
+        "smart_required": false,
+        "passive_inspection_read_only": true,
+        "active_diagnostics": {
+          "conditional": true,
+          "human_authorisation_required": true,
+          "backup_and_recovery_verification_required": true,
+          "stable_storage_required": true,
+          "sequential_raid_member_tests": true,
+          "verify_new_test_result_and_array_health": true,
+          "stop_on_unresolved_or_adverse_findings": true,
+          "automatic_repair": false
+        }
       }
     },
     {
@@ -226,6 +246,26 @@
           "package_transaction_performed": false,
           "upstream_currency_verified": false,
           "historical_provenance_verified": false,
+          "independently_verified": false
+        },
+        "storage_assessment": {
+          "source_commit": "07e2d6753b9ce4b3c6156e769f58c71ceb0ec61e",
+          "status": "passive_assessment_reported",
+          "raid_level": "raid1",
+          "raid_clean_reported": true,
+          "expected_members": 2,
+          "active_members": 2,
+          "smart_health_passed_reported": true,
+          "smart_error_logs_empty_reported": true,
+          "high_operating_hours_review_required": true,
+          "historical_self_tests_passed_reported": true,
+          "historical_test_recency_verified": false,
+          "extended_tests_supported_reported": true,
+          "active_diagnostics": "not_executed",
+          "independent_recovery_verified": false,
+          "boot_redundancy_verified": false,
+          "manufacturer_endurance_interpretation_verified": false,
+          "configuration_changes": false,
           "independently_verified": false
         }
       }

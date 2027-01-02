@@ -136,6 +136,68 @@ Adapt the repository names to the actual enabled repositories. The first command
 
 At revision `2f19515a5af4539cd6bc5afbc7828ccb144fb54b`, the maintainer reported no output or visible errors from all three commands after remediation to core and extra. This supports local cached package consistency; individual exit statuses were not recorded. No additional system modification or package transaction was performed. Historical package provenance, upstream currency, independent verification and upgrade readiness remain unresolved. Review upstream notices, boot and kernel configuration, processor microcode, storage health and recovery access before authorising a full upgrade. Do not refresh sync databases in isolation and then install individual packages.
 
+## Infrastructure-aware storage health assessment (system.02)
+
+Before authorising an upgrade, assess storage availability, integrity indicators, redundancy and independent recovery capability. Identify the actual infrastructure and applicable storage technology. RAID and SMART are not universal prerequisites. For virtual or managed storage, assess guest-visible health, capacity, provider-supported diagnostics and recovery arrangements; document unavailable physical-device evidence as unresolved or not applicable with rationale.
+
+### Passive inspection
+
+Use appropriate existing tools. Do not install diagnostic packages without separate authorisation. Example read-only checks for a Linux software RAID system:
+
+```bash
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+lsblk -o NAME,PTTYPE,PARTTYPE,FSTYPE
+findmnt --target /boot
+cat /proc/mdstat
+```
+
+For an identified software RAID array, inspect its details with administrative authority, substituting its actual device path:
+
+```bash
+mdadm --detail /dev/md0
+```
+
+Review expected, active, working and failed members, synchronization and recovery state. A clean array does not establish physical disk health, bootloader redundancy or independent backups. Do not repartition solely because a working member has a generic partition type.
+
+For identified physical SATA devices with SMART support, use the following examples as root, substituting verified device paths:
+
+```bash
+lsblk -d -o NAME,MODEL,SIZE,ROTA,TRAN
+smartctl -H /dev/sda
+smartctl -A /dev/sda
+smartctl -l error -l selftest /dev/sda
+smartctl -c /dev/sda
+```
+
+Repeat for each relevant device. Adapt diagnostics for NVMe, SAS or other storage. Review smartctl exit status as a bitmask, not a simple pass/fail; investigate unsupported commands, unavailable evidence and reported errors. Interpret vendor-specific attributes using device-specific documentation. Review media and communication errors, temperatures, wear, operating hours and diagnostic history. A passing health flag is not a reliability guarantee. Historical self-test counters may wrap; do not infer an exact test date from them alone. Keep identifiers and raw evidence private.
+
+### Conditional active diagnostics
+
+Fresh self-tests may be appropriate when supported and justified by the assessment. Confirm verified backup and recovery arrangements, stable array health, absence of rebuild or other conflicting maintenance, workload tolerance and correct device identity. Stop if prerequisites are unresolved. Obtain explicit human authorisation before starting any test. Tests may affect performance and are not a substitute for backups.
+
+For the reference two-member SATA RAID1 architecture, test one physical member at a time. Example for the first authorised member:
+
+```bash
+smartctl -t long /dev/sda
+```
+
+Review the command result and reported polling time. Wait for completion, using read-only status and log checks:
+
+```bash
+smartctl -c /dev/sda
+smartctl -l selftest -l error /dev/sda
+smartctl -H /dev/sda
+smartctl -A /dev/sda
+cat /proc/mdstat
+mdadm --detail /dev/md0
+```
+
+Verify a new completed test entry, not merely an old passing result. If the test fails, is interrupted, remains in progress, reports new concerning errors, or array health deteriorates, stop and review; do not start the next member. Only after satisfactory completion and array verification, repeat for the second authorised member using its actual device path. Verify both members and the array at the end. No automatic repair, disk replacement, RAID modification or reboot is permitted by this procedure.
+
+### Reference assessment status
+
+At revision `07e2d6753b9ce4b3c6156e769f58c71ceb0ec61e`, the maintainer reported a physical GPT/Legacy BIOS system with a clean two-member software RAID1 root array, both members active and synchronized. Both SATA SSDs reported passing SMART health, no logged errors, no reported reallocated or pending sectors, and no listed attribute threshold failures. High accumulated operating hours and differing historical wear and shutdown counters warrant review. Existing extended self-test logs reported successful historical tests; their recency is not established (lifetime counters may wrap). Both devices support extended tests with a reported two-minute polling interval. No new tests, storage modifications or repairs were performed. Independent recovery, boot redundancy, manufacturer-specific endurance interpretation and fresh diagnostic verification remain unresolved. This is maintainer-reported evidence, not independent validation.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.
