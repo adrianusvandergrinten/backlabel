@@ -14,7 +14,21 @@
       "name": "Capability assessment",
       "execution": "bash inspect.sh",
       "read_only": true,
-      "independently_verified": false
+      "independently_verified": false,
+      "reference_verification": {
+        "repository_commit": "66d96da8196e0ecafdd275f8028f50b7d4bc45ce",
+        "evidence_source": "human_reported_terminal_output",
+        "independently_reproduced": false,
+        "exit_status": 1,
+        "expected_exit_status": 1,
+        "executables_available": 10,
+        "jsonschema_version": "4.26.0",
+        "uuid_format_validation": "passed",
+        "date_time_format_validation": "failed",
+        "failure_reporting_verified": true,
+        "inspection_behavior_verified": true,
+        "environment_prerequisites_satisfied": false
+      }
     },
     {
       "id": "identity.02",
@@ -24,7 +38,51 @@
       "scope": "isolated_temporary_test_artifacts_only",
       "human_authorisation_required": true,
       "root_permitted": false,
-      "independently_verified": false
+      "independently_verified": false,
+      "reference_verification": {
+        "repository_commit": "66d96da8196e0ecafdd275f8028f50b7d4bc45ce",
+        "evidence_source": "human_reported_terminal_output",
+        "independently_reproduced": false,
+        "exit_status": 0,
+        "tests": [
+          {
+            "name": "valid",
+            "expected_exit_status": 0,
+            "passed": true
+          },
+          {
+            "name": "altered",
+            "expected_exit_status": 255,
+            "passed": true
+          },
+          {
+            "name": "wrong_namespace",
+            "expected_exit_status": 255,
+            "passed": true
+          },
+          {
+            "name": "unauthorized_principal",
+            "expected_exit_status": 255,
+            "passed": true
+          },
+          {
+            "name": "untrusted_key",
+            "expected_exit_status": 255,
+            "passed": true
+          },
+          {
+            "name": "revoked_key",
+            "expected_exit_status": 255,
+            "passed": true
+          }
+        ],
+        "tests_passed": 6,
+        "tests_failed": 0,
+        "expected_negative_diagnostics_observed": true,
+        "cleanup_independently_verified": false,
+        "operational_authorization_enforcement_verified": false,
+        "permanent_enrollment_performed": false
+      }
     },
     {
       "id": "identity.03",
