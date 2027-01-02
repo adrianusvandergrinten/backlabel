@@ -477,13 +477,47 @@
         "unrestricted_root_can_circumvent_local_trust_protections": true
       },
       "implementation_pending": [
-        "trusted_bootstrap_procedure",
-        "identity_registry_schema",
-        "exact_ownership_and_permissions",
         "atomic_trust_updates",
         "key_rotation_and_revocation_procedures",
-        "trust_recovery_procedure"
-      ]
+        "trust_recovery_procedure",
+        "identity_registry_collection_structure",
+        "formal_schema_validation",
+        "bootstrap_execution_and_verification",
+        "filesystem_policy_enforcement",
+        "proof_of_possession_protocol",
+        "restricted_evidence_storage_definition"
+      ],
+      "identity_registry_schema": "schemas/identity.schema.json",
+      "filesystem_policy": {
+        "owner": "root",
+        "group": "root",
+        "paths": {
+          "/etc/backlabel": "0755",
+          "/etc/backlabel/trust": "0755",
+          "/etc/backlabel/trust/identities.json": "0644",
+          "/etc/backlabel/trust/allowed_signers": "0644",
+          "/etc/backlabel/trust/revoked_keys": "0644"
+        },
+        "local_unprivileged_read_supported": true,
+        "confidential_enrollment_evidence_in_registry_permitted": false,
+        "sensitive_evidence_separate_restricted_storage_required": true,
+        "web_exposure_permitted": false
+      },
+      "bootstrap_procedure": {
+        "conditional": true,
+        "preserve_valid_existing_trust": true,
+        "steps": [
+          "generate_dedicated_authorization_key_on_trusted_human_client",
+          "transfer_public_key_only",
+          "verify_fingerprint_and_proof_of_possession",
+          "obtain_explicit_human_authorization_through_trusted_administrative_bootstrap",
+          "establish_protected_trust_registry_with_permitted_signing_purpose",
+          "verify_enrollment_and_rejection_of_unauthorized_alternatives"
+        ],
+        "agent_self_enrollment_permitted": false,
+        "private_key_transfer_permitted": false,
+        "completion_requires_verification": true
+      }
     }
   },
   "development": {

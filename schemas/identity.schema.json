@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "backlabel identity key record",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "identity_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "instance_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "identity_type": {
+      "type": "string",
+      "enum": [
+        "human",
+        "agent",
+        "instance"
+      ]
+    },
+    "key_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "key_purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "public_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fingerprint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "retired",
+        "revoked"
+      ]
+    },
+    "enrolled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "enrollment_evidence": {
+      "type": "object",
+      "description": "Non-confidential enrollment evidence references only; sensitive evidence is stored separately."
+    }
+  },
+  "required": [
+    "schema_version",
+    "identity_id",
+    "instance_id",
+    "identity_type",
+    "key_id",
+    "key_purpose",
+    "public_key",
+    "fingerprint",
+    "status",
+    "enrolled_at",
+    "enrollment_evidence"
+  ],
+  "additionalProperties": false
+}

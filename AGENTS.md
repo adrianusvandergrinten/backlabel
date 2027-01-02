@@ -43,6 +43,12 @@ defined in backlabel.json.
 - Do not mark an operation completed while required verification
   remains unresolved.
 
+## Trusted identity establishment
+
+Follow the global trust model and identity record schema. Preserve valid existing trust. Initial enrollment requires explicit human approval through a trusted administrative bootstrap, fingerprint verification and proof of key possession. Accept only the public key; never request or transfer the human private key. Register the authorized identity and signing purpose, then verify the expected signer and rejection of unauthorized alternatives before declaring enrollment complete.
+
+Protect trust configuration under `/etc/backlabel/trust/` according to the declared ownership and permissions. Ordinary execution agents may read non-confidential trust records but must not modify them. Keep confidential enrollment evidence in separate restricted storage and never expose trust configuration through the web or public repository. Do not self-enroll, expand authority or treat a valid signature alone as authorization. Unrestricted root access can circumvent local protections.
+
 ## Foundation
 
 Refer to README.md and backlabel.json for the definition, architecture and governance of backlabel.
