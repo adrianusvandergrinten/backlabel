@@ -301,6 +301,21 @@
         "verify_complete_policy_and_authentication": true,
         "independent_recovery_distinct": true,
         "independently_verified": false
+      },
+      "staged_ssh_authentication": {
+        "scope": "all_existing_arch_linux_installations",
+        "conditional_on_actual_remote_access": true,
+        "private_key_client_only": true,
+        "verify_public_key_login_before_policy_change": true,
+        "inspect_include_and_match_scope": true,
+        "validate_staged_complete_configuration": true,
+        "verify_administrator_and_root_effective_policy": true,
+        "independent_recovery_required_for_consequential_access_changes": true,
+        "human_authorisation_required": true,
+        "automatic_reload": false,
+        "automatic_root_access_restriction": false,
+        "verify_sudo_before_root_restriction": true,
+        "independently_verified": false
       }
     },
     {
@@ -748,7 +763,7 @@
       },
       "system.03": {
         "status": "assessment_started",
-        "configuration_changes": false,
+        "configuration_changes": true,
         "administrator_authorization": {
           "source_commit": "18f4e23293403bcffe367a796611fa240de839b1",
           "evidence": "maintainer_reported",
@@ -765,6 +780,29 @@
           "individual_rule_proposed": true,
           "policy_modified": false,
           "authentication_verified": false,
+          "independent_recovery_verified": false,
+          "independently_verified": false
+        },
+        "staged_ssh_authentication": {
+          "source_commit": "183242ff1fe8e0d459b039f738aafe0e0c6e531e",
+          "evidence": "maintainer_reported",
+          "administrator_password_locked": true,
+          "client_key_generated": true,
+          "authorized_keys_configured": true,
+          "directory_mode": "0700",
+          "file_mode": "0600",
+          "public_key_login_verified": true,
+          "client_alias_configured": true,
+          "client_alias_test_reported": false,
+          "root_authorized_keys_empty": true,
+          "external_key_lookup_configured": true,
+          "password_authentication_enabled": true,
+          "keyboard_interactive_authentication_enabled": false,
+          "root_login_permitted": true,
+          "account_specific_restriction_proposed": true,
+          "exact_placement_validated": false,
+          "ssh_policy_modified": false,
+          "ssh_reloaded": false,
           "independent_recovery_verified": false,
           "independently_verified": false
         }
