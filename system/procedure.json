@@ -226,6 +226,21 @@
         "automatic_service_restart": false,
         "automatic_reboot": false,
         "independently_verified": false
+      },
+      "firewall_and_service_exposure_assessment": {
+        "scope": "all_existing_arch_linux_installations",
+        "required_firewall": null,
+        "required_resolver": null,
+        "read_only_assessment": true,
+        "inspect_initialization_and_extensions": true,
+        "compare_persistent_and_runtime_rules": true,
+        "inspect_legacy_interfaces_and_listeners": true,
+        "inspect_resolver_and_nss": true,
+        "conditional_remediation_requires_verified_backup_and_independent_recovery": true,
+        "human_authorisation_required": true,
+        "automatic_reload_or_restart": false,
+        "automatic_reboot": false,
+        "independently_verified": false
       }
     },
     {
@@ -614,6 +629,45 @@
             "interface_runtime_writer",
             "regeneration_risk",
             "remaining_firewall_assessment",
+            "post_change_connectivity",
+            "persistence",
+            "independent_verification"
+          ]
+        },
+        "firewall_and_service_exposure_assessment": {
+          "source_commit": "0121b991121fce3b156fd53febee84b898509691",
+          "evidence": "maintainer_reported",
+          "independently_verified": false,
+          "passive_review_concluded": true,
+          "persistent_rule_files_inspected": 6,
+          "observed_rule_semantics_consistent": true,
+          "initialization_statically_reviewed": true,
+          "extensions_package_owned": true,
+          "extensions_executable": false,
+          "legacy_proc_interfaces_available": false,
+          "legacy_absence_verified": false,
+          "ssh_ipv4_ipv6_unrestricted_source": true,
+          "ssh_rate_limited": false,
+          "http_https_listeners_observed": false,
+          "resolver": {
+            "active": true,
+            "mdns_enabled": true,
+            "llmnr_enabled": true,
+            "dns_over_tls": false,
+            "dnssec": "no/unsupported",
+            "resolv_conf_mode": "foreign",
+            "resolv_conf_package_owned": true,
+            "nss_resolve_configured": true
+          },
+          "configuration_changes": false,
+          "firewall_reload": false,
+          "service_restart": false,
+          "reboot": false,
+          "unresolved": [
+            "external_protection_and_reachability",
+            "legacy_exclusion",
+            "discovery_and_resolver_dependencies",
+            "independent_recovery",
             "post_change_connectivity",
             "persistence",
             "independent_verification"
