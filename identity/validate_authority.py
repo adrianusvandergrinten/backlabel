@@ -67,13 +67,14 @@ def verify_candidate(payload, signature, execution, registry, expected_scope,
     record = decode_record(payload)
     entry = check_candidate(record, execution, registry, expected_scope,
                             parameter_bytes, datetime.now(timezone.utc))
+    from trust import signer_line
     # Restrict the allowed-signers file to exactly the selected registry key.
     # This initial profile intentionally excludes multi-key rotation and options
     # other than the fixed namespace restriction.
     key = entry["public_key"].split()
     require(len(key) == 2 and key[0] == "ssh-ed25519", "unsupported_key_encoding")
     principal = record["authorizer_identity"]
-    expected = principal + ' namespaces="' + NAMESPACE + '" ' + " ".join(key)
+    expected = signer_line(entry)
     require(allowed_signers.read_text(encoding="utf-8").strip() == expected,
             "signer_registry_mismatch")
     native_verify(payload, signature, principal, allowed_signers, revoked_keys)

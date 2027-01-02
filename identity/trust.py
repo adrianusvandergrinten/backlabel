@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Read-only trust candidate checks; no enrollment or activation."""
+import base64
+import hashlib
+import os
+import stat
+import struct
+from pathlib import Path
+
+from validate_semantics import require, check_registry
+
+
+def fingerprint(public_key):
+    parts = public_key.split()
+    require(len(parts) == 2 and parts[0] == "ssh-ed25519", "key_encoding")
+    blob = base64.b64decode(parts[1], validate=True)
+    # SSH wire encoding: string algorithm, string 32-byte public key.
+    prefix = struct.pack(">I", 11) + b"ssh-ed25519" + struct.pack(">I", 32)
+    require(blob.startswith(prefix) and len(blob) == len(prefix) + 32, "key_blob")
+    require(base64.b64encode(blob).decode("ascii") == parts[1], "noncanonical_key")
+    return "SHA256:" + base64.b64encode(hashlib.sha256(blob).digest()).decode().rstrip("=")
+
+
+def check_candidate_registry(instance, registry):
+    check_registry(instance, registry)
+    seen = set()
+    for entry in registry["identities"]:
+        fp = fingerprint(entry["public_key"])
+        require(fp == entry["fingerprint"], "fingerprint_mismatch")
+        require(fp not in seen, "duplicate_key_material")
+        seen.add(fp)
+        if entry["key_purpose"] == "authorization":
+            require(entry["identity_type"] == "human", "human_authorization_only")
+
+
+def signer_line(entry):
+    import re
+    principal = entry["identity_id"]
+    require(re.fullmatch(r"[A-Za-z0-9_.-]+", principal) is not None, "principal")
+    require(entry["identity_type"] == "human" and entry["status"] == "active"
+            and entry["key_purpose"] == "authorization", "signer_not_eligible")
+    require(fingerprint(entry["public_key"]) == entry["fingerprint"], "fingerprint_mismatch")
+    return principal + ' namespaces="backlabel.authorization" ' + " ".join(entry["public_key"].split())
+
+
+def allowed_signers_text(instance, registry):
+    check_candidate_registry(instance, registry)
+    entries = [e for e in registry["identities"] if e["status"] == "active"
+               and e["key_purpose"] == "authorization"]
+    require(len({e["identity_id"] for e in entries}) == len(entries), "ambiguous_active_key")
+    return "".join(line + "\n" for line in sorted(map(signer_line, entries)))
+
+
+def check_path(path, mode, directory, uid=0, gid=0):
+    info = os.lstat(path)
+    require((stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode)),
+            "unexpected_path_type")
+    require(info.st_uid == uid and info.st_gid == gid, "unexpected_owner")
+    require(stat.S_IMODE(info.st_mode) == mode, "unexpected_mode")
+    if not directory:
+        require(info.st_nlink == 1, "unexpected_hardlinks")
+
+
+def inspect_live_layout():
+    """Point-in-time metadata inspection only; not a protected snapshot."""
+    root = Path("/etc/backlabel")
+    for path in (Path("/"), Path("/etc")):
+        info = os.lstat(path)
+        require(stat.S_ISDIR(info.st_mode) and info.st_uid == 0
+                and not info.st_mode & 0o022, "unsafe_ancestor")
+    check_path(root, 0o755, True)
+    check_path(root / "trust", 0o755, True)
+    for name in ("identities.json", "allowed_signers", "revoked_keys"):
+        check_path(root / "trust" / name, 0o644, False)

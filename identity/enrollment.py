@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Candidate proof-of-possession protocol; proof never grants authority."""
+import json
+import re
+import secrets
+import subprocess
+from datetime import datetime, timedelta, timezone
+from uuid import UUID
+
+from trust import fingerprint
+from validate_semantics import instant, require
+
+NAMESPACE = "backlabel.enrollment"
+
+
+def challenge(instance_id, public_key, now, lifetime_seconds=300):
+    require(str(UUID(instance_id)) == instance_id, "instance_uuid")
+    require(now.utcoffset() is not None, "timezone_required")
+    require(1 <= lifetime_seconds <= 300, "challenge_lifetime")
+    return {"nonce": secrets.token_hex(32), "instance_id": instance_id,
+            "key_fingerprint": fingerprint(public_key),
+            "expires_at": (now + timedelta(seconds=lifetime_seconds)).astimezone(
+                timezone.utc).isoformat().replace("+00:00", "Z")}
+
+
+def encode(record):
+    require(set(record) == {"nonce", "instance_id", "key_fingerprint", "expires_at"},
+            "challenge_fields")
+    return (json.dumps(record, sort_keys=True, separators=(",", ":"),
+                       ensure_ascii=True) + "\n").encode("ascii")
+
+
+def verify_proof(record, expected_bytes, instance_id, public_key, signature, now):
+    """Expected bytes must originate from a protected, unconsumed challenge store."""
+    payload = encode(record)
+    require(payload == expected_bytes, "challenge_mismatch")
+    require(record["instance_id"] == instance_id, "challenge_instance")
+    require(record["key_fingerprint"] == fingerprint(public_key), "challenge_key")
+    require(re.fullmatch(r"[0-9a-f]{64}", record["nonce"]) is not None, "challenge_nonce")
+    require(now < instant(record["expires_at"]) <= now + timedelta(seconds=300),
+            "challenge_expired_or_excessive")
+    # check-novalidate checks signature integrity but not identity; use a
+    # temporary allowed-signers file to bind the exact expected public key.
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory(prefix="backlabel-enrollment-") as directory:
+        allowed = Path(directory) / "allowed"
+        allowed.write_text('enrollment namespaces="' + NAMESPACE + '" ' +
+                           " ".join(public_key.split()) + "\n", encoding="utf-8")
+        result = subprocess.run(
+            ["/usr/bin/ssh-keygen", "-Y", "verify", "-f", str(allowed),
+             "-I", "enrollment", "-n", NAMESPACE, "-s", str(signature)],
+            input=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            timeout=15, check=False)
+        require(result.returncode == 0, "proof_rejected")
+    # No approval, enrollment, or challenge consumption occurs here.

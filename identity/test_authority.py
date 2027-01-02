@@ -85,6 +85,41 @@ class AuthorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "self_authorization"):
             self.check()
 
+    def test_combined_candidate(self):
+        from trust import fingerprint, signer_line
+        from datetime import timedelta
+        self.assertNotEqual(os.geteuid(), 0)
+        with tempfile.TemporaryDirectory(prefix="backlabel-combined-") as directory:
+            root = Path(directory)
+            def run(*args):
+                subprocess.run(["/usr/bin/ssh-keygen", *map(str, args)], check=True,
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            key, other = root / "key", root / "other"
+            for path in (key, other):
+                run("-t", "ed25519", "-N", "", "-f", path)
+            self.entry["public_key"] = " ".join((root / "key.pub").read_text().split()[:2])
+            self.entry["fingerprint"] = fingerprint(self.entry["public_key"])
+            now = datetime.now(timezone.utc)
+            self.record["issued_at"] = (now - timedelta(minutes=1)).isoformat()
+            self.record["expires_at"] = (now + timedelta(minutes=5)).isoformat()
+            payload = json.dumps(self.record).encode()
+            record = root / "record"
+            record.write_bytes(payload)
+            run("-Y", "sign", "-f", key, "-n", "backlabel.authorization", record)
+            allowed, revoked = root / "allowed", root / "revoked"
+            allowed.write_text(signer_line(self.entry) + "\n")
+            run("-k", "-f", revoked, root / "other.pub")
+            def verify(data):
+                return verify_candidate(data, root / "record.sig", self.execution,
+                                        self.registry, "synthetic", self.parameters,
+                                        allowed, revoked)
+            self.assertEqual(verify(payload), self.record)
+            with self.assertRaisesRegex(ValueError, "signature_rejected"):
+                verify(payload + b" ")
+            allowed.write_text("wrong")
+            with self.assertRaisesRegex(ValueError, "signer_registry_mismatch"):
+                verify(payload)
+
     def test_native(self):
         if os.geteuid() == 0:
             self.fail("Run isolated key tests as a non-root user")

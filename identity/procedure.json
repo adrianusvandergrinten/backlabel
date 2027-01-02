@@ -154,6 +154,14 @@
         "tests_failed": 0,
         "exit_status": 0,
         "independently_reproduced": false
+      },
+      "latest_reference_verification": {
+        "repository_commit": "582b7dd18c1de904065e9839d0f76a81243d91f3",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 12,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
       }
     },
     {
@@ -168,6 +176,31 @@
       "id": "identity.08",
       "name": "Synthetic authority tests",
       "execution": "python3 -B test_authority.py",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "root_permitted": false,
+      "independently_verified": false,
+      "latest_reference_verification": {
+        "repository_commit": "582b7dd18c1de904065e9839d0f76a81243d91f3",
+        "evidence_source": "human_reported_terminal_output",
+        "tests_passed": 10,
+        "tests_failed": 0,
+        "exit_status": 0,
+        "independently_reproduced": false
+      }
+    },
+    {
+      "id": "identity.09",
+      "name": "Candidate trust and enrollment library",
+      "operational_use_permitted": false,
+      "permanent_enrollment_permitted": false,
+      "independently_verified": false
+    },
+    {
+      "id": "identity.10",
+      "name": "Disposable trust and enrollment tests",
+      "execution": "python3 -B test_trust.py",
       "read_only": false,
       "scope": "isolated_temporary_test_artifacts_only",
       "human_authorisation_required": true,
