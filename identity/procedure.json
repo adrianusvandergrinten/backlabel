@@ -123,6 +123,30 @@
         "structural_test_cases_executed": 0,
         "structural_validator_functionally_verified": false
       }
+    },
+    {
+      "id": "identity.05",
+      "name": "Semantic record consistency validation",
+      "execution": "python3 -B validate_semantics.py --help",
+      "read_only": true,
+      "independently_verified": false,
+      "structural_validation_required": true,
+      "operational_authority_established": false,
+      "exit_status": {
+        "consistent": 0,
+        "failed": 1,
+        "blocked": 2
+      }
+    },
+    {
+      "id": "identity.06",
+      "name": "Isolated semantic unit tests",
+      "execution": "python3 -B test_semantics.py",
+      "read_only": true,
+      "independently_verified": false,
+      "synthetic_only": true,
+      "structural_validation_bypassed_for_unit_tests_only": true,
+      "operational_authority_established": false
     }
   ],
   "bootstrap": {
