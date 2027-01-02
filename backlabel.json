@@ -91,7 +91,8 @@
     "verification": {
       "required": true,
       "execution_success_implies_verification": false,
-      "record_unresolved_findings": true
+      "record_unresolved_findings": true,
+      "pending_verification_implies_success": false
     },
     "state_model": {
       "initial_state": "pending",
@@ -163,6 +164,21 @@
           "completed",
           "not_applicable"
         ]
+      },
+      "transition_guards": {
+        "assessing_to_executing": {
+          "read_only_operation_required": true,
+          "authorized_scope_required": true,
+          "additional_authorization_required": false
+        },
+        "authorized_to_executing": {
+          "valid_authorization_required": true,
+          "prerequisites_satisfied_required": true
+        },
+        "verifying_to_completed": {
+          "all_required_verifications_passed": true,
+          "unresolved_required_verifications_permitted": false
+        }
       }
     },
     "authorization_model": {
@@ -230,6 +246,11 @@
         "reassessment_before_resumption": true,
         "authorization_revalidation_required": true
       }
+    },
+    "prerequisite_validation": {
+      "definition_reference_implies_satisfaction": false,
+      "actual_instance_evidence_required": true,
+      "unresolved_required_prerequisites_block_execution": true
     }
   },
   "development": {

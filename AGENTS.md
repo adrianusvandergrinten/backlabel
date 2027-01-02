@@ -30,6 +30,19 @@ defined in backlabel.json.
 - Record unresolved findings and execution state
   without publishing sensitive instance information.
 
+## Minimal human intervention
+
+- Use valid advance authorisation within its exact scope.
+- Consolidate known approval requests while retaining individual
+  operation-specific authorisation records.
+- Avoid redundant requests for authorisation or human input.
+- Preserve satisfactory existing configuration.
+- Request additional authorisation when the approved scope changes.
+- Validate actual prerequisite satisfaction; a reference to a
+  prerequisite definition is not evidence of satisfaction.
+- Do not mark an operation completed while required verification
+  remains unresolved.
+
 ## Foundation
 
 Refer to README.md and backlabel.json for the definition, architecture and governance of backlabel.

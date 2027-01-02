@@ -19,7 +19,9 @@
   "authority": {
     "human_controlled": true,
     "configuration_changes_require_authorisation": true,
-    "automatic_reboot_permitted": false
+    "automatic_reboot_permitted": false,
+    "prerequisite_references_require_instance_validation": true,
+    "pending_required_verification_prevents_completion": true
   },
   "procedures": [
     {
@@ -740,7 +742,7 @@
           },
           "prerequisites": [
             "configuration",
-            "operations.apply"
+            "operations[1]"
           ],
           "on_missing_authorization": "awaiting_human",
           "on_denied_authorization": "blocked",
