@@ -198,6 +198,64 @@ Verify a new completed test entry, not merely an old passing result. If the test
 
 At revision `07e2d6753b9ce4b3c6156e769f58c71ceb0ec61e`, the maintainer reported a physical GPT/Legacy BIOS system with a clean two-member software RAID1 root array, both members active and synchronized. Both SATA SSDs reported passing SMART health, no logged errors, no reported reallocated or pending sectors, and no listed attribute threshold failures. High accumulated operating hours and differing historical wear and shutdown counters warrant review. Existing extended self-test logs reported successful historical tests; their recency is not established (lifetime counters may wrap). Both devices support extended tests with a reported two-minute polling interval. No new tests, storage modifications or repairs were performed. Independent recovery, boot redundancy, manufacturer-specific endurance interpretation and fresh diagnostic verification remain unresolved. This is maintainer-reported evidence, not independent validation.
 
+## Boot-critical configuration and executable customization assessment (system.02)
+
+Assess every existing Arch Linux installation before authorising kernel, bootloader or boot-image replacement or a planned reboot associated with remediation. This requirement applies to physical, virtual, cloud and independently provisioned installations, regardless of provider. Identify the actual firmware, bootloader, kernel, early userspace generator, root storage and recovery architecture. GRUB, mkinitcpio, RAID, separate microcode images and physical disk access are not universal prerequisites. Adapt checks to the actual boot chain, including direct EFI boot, unified kernel images or alternative initramfs generators where applicable. Record satisfied, not applicable (with rationale), and unresolved requirements separately.
+
+### Passive inspection
+
+Use existing tools and appropriate authority. Examples for an installation using GRUB and mkinitcpio:
+
+```bash
+uname -r
+pacman -Q
+findmnt --target /boot
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS
+grub-script-check /boot/grub/grub.cfg
+grub-probe --target=abstraction /boot
+grub-probe --target=fs /boot
+grub-probe --target=partmap /boot
+cat /etc/default/grub
+grep -E '^[[:space:]]*(menuentry|submenu|linux|linuxefi|initrd|initrdefi)[[:space:]]' /boot/grub/grub.cfg
+cat /etc/mkinitcpio.conf
+mkinitcpio -L
+ls -l /etc/initcpio/hooks /etc/initcpio/install
+```
+
+Adapt paths and tools to the installed system; inspect applicable drop-ins, presets, boot entries, command line, firmware mode, kernel versions and actual mounted boot destinations. Check command exit statuses, distinguishing expected absent components from failures. Review hardware- and provider-specific parameters without automatically removing them, particularly console and storage settings. Verify applicable processor microcode configuration and actual loaded revision; distinguish configured files from embedded and loaded contents. Syntax checks and bootloader probes do not establish bootability or redundant bootloader installation.
+
+### Executable provenance and generated images
+
+Identify executable hooks, rules, generators and local overrides used in the actual boot chain. Inspect package ownership with `pacman -Qo /actual/path` and applicable package integrity checks (for example `pacman -Qkk package-name`); ownership is not proof of integrity, and an unmanaged file is not inherently defective. Read executable source without sourcing or running it. Assess dependencies, device assumptions, ordering, error handling, side effects and recovery behavior. Inspect actual generated images with the appropriate read-only inspection tool, for example:
+
+```bash
+lsinitcpio /boot/initramfs-linux-lts.img
+```
+
+Compare configured hooks with their actual generated artifacts; build-time hooks may contribute binaries, modules or rules rather than a same-named runtime script. For software RAID with mkinitcpio, inspect applicable native assembly hooks, udev rules, array configuration and embedded artifacts. Example paths, only where present:
+
+```bash
+pacman -Qo /usr/lib/initcpio/install/mdadm_udev
+pacman -Qo /usr/lib/udev/rules.d/63-md-raid-arrays.rules
+pacman -Qo /usr/lib/udev/rules.d/64-md-raid-assembly.rules
+cat /usr/lib/initcpio/install/mdadm_udev
+cat /usr/lib/udev/rules.d/63-md-raid-arrays.rules
+cat /usr/lib/udev/rules.d/64-md-raid-assembly.rules
+cat /etc/mdadm.conf
+```
+
+Keep raw evidence, identifiers and credentials private. Do not execute discovered custom hooks as diagnostics.
+
+### Risk classification and conditional remediation
+
+Prefer native package-managed mechanisms where they satisfy operational requirements. Preserve justified customizations; document their purpose, provenance where known, dependencies and side effects. Distinguish ordinary boot-time activation or assembly from destructive remediation. Unattended forced storage recovery, metadata erasure or array recreation without human authorisation is incompatible with the operational requirements. If hazardous behavior is identified, stop planned upgrades, boot-image replacement and deliberate reboot pending a reviewed remediation and recovery plan. Do not automatically delete hooks, edit package-owned rules, regenerate images, reinstall bootloaders or change storage metadata.
+
+Before any authorised boot-critical change, verify independent backup and recovery access, identify the exact affected files and boot targets, preserve a recoverable known configuration and artifacts, establish a rollback and boot verification plan, and review applicable upstream notices. Validate a proposed replacement without overwriting the working boot image where feasible. Presence of native components does not prove that removing a customization will boot successfully. Record unresolved risks explicitly; a successful controlled boot and post-boot checks are separate verification steps. No automatic reboot or destructive repair is authorised by this assessment.
+
+### Reference assessment status
+
+At revision `e608fdd02fc4593f685609bd37e0753c85aef4ee`, the maintainer reported a physical Legacy BIOS/GPT Arch Linux installation with GRUB, Linux LTS and software RAID1. GRUB probes recognized RAID and GPT; the syntax check reported no errors (exit status not captured). Provider-specific command-line and serial settings were observed; their necessity remains unresolved. Two unmanaged custom RAID hook files were identified, and the runtime hook was confirmed embedded in the current initramfs. Inspection identified forced assembly, hardcoded virtual-device assumptions and a conditional destructive metadata/recreation fallback. No evidence of actual damage or verified authorship was established. Native mkinitcpio RAID assembly and mdadm udev rules were package-owned and relevant modules, binaries, rules and array configuration were present in the image. Native-only bootability, package file integrity, bootloader redundancy, microcode integration and independent recovery remain unverified. No configuration changes, regeneration, upgrade or reboot were performed. Planned boot-critical changes remain blocked. These findings are maintainer-reported reference evidence, not independent validation or mandatory architecture.
+
 ## Dependencies
 
 Use native Arch Linux facilities wherever possible.

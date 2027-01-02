@@ -117,6 +117,27 @@
           "stop_on_unresolved_or_adverse_findings": true,
           "automatic_repair": false
         }
+      },
+      "boot_critical_assessment": {
+        "documentation": "README.md#boot-critical-configuration-and-executable-customization-assessment-system02",
+        "execution": "manual",
+        "status": "published",
+        "scope": "all_existing_arch_linux_installations",
+        "infrastructure_specific_checks": true,
+        "required_bootloader": null,
+        "required_initramfs_generator": null,
+        "raid_required": false,
+        "passive_inspection_read_only": true,
+        "package_ownership_and_integrity_assessment": true,
+        "generated_artifact_inspection": true,
+        "unmanaged_executable_review": true,
+        "prefer_native_when_sufficient": true,
+        "unattended_destructive_remediation_allowed": false,
+        "boot_critical_changes_require_human_authorisation": true,
+        "independent_recovery_required": true,
+        "stop_on_hazardous_boot_behavior": true,
+        "automatic_reboot": false,
+        "independently_verified": false
       }
     },
     {
@@ -265,6 +286,27 @@
           "independent_recovery_verified": false,
           "boot_redundancy_verified": false,
           "manufacturer_endurance_interpretation_verified": false,
+          "configuration_changes": false,
+          "independently_verified": false
+        },
+        "boot_critical_assessment": {
+          "source_commit": "e608fdd02fc4593f685609bd37e0753c85aef4ee",
+          "status": "hazardous_customization_identified",
+          "grub_syntax_no_errors_reported": true,
+          "syntax_exit_status_recorded": false,
+          "raid_and_gpt_recognized_reported": true,
+          "unmanaged_hook_identified": true,
+          "custom_hook_embedded_reported": true,
+          "destructive_fallback_identified": true,
+          "actual_damage_established": false,
+          "custom_hook_authorship_verified": false,
+          "native_assembly_components_present_reported": true,
+          "native_only_boot_verified": false,
+          "package_file_integrity_verified": false,
+          "bootloader_redundancy_verified": false,
+          "microcode_integration_verified": false,
+          "independent_recovery_verified": false,
+          "boot_critical_changes": "blocked_pending_remediation_and_recovery",
           "configuration_changes": false,
           "independently_verified": false
         }
