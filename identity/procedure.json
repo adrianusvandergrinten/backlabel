@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "module": "identity",
+  "status": "active_development",
+  "working_directory": "identity",
+  "authority": {
+    "human_controlled": true,
+    "configuration_changes_require_authorisation": true,
+    "pending_required_verification_prevents_completion": true
+  },
+  "procedures": [
+    {
+      "id": "identity.01",
+      "name": "Capability assessment",
+      "execution": "bash inspect.sh",
+      "read_only": true,
+      "independently_verified": false
+    },
+    {
+      "id": "identity.02",
+      "name": "Disposable cryptographic tests",
+      "execution": "bash test.sh",
+      "read_only": false,
+      "scope": "isolated_temporary_test_artifacts_only",
+      "human_authorisation_required": true,
+      "root_permitted": false,
+      "independently_verified": false
+    },
+    {
+      "id": "identity.03",
+      "name": "Structural record validation",
+      "execution": "python3 -B validate.py SCHEMA RECORD",
+      "read_only": true,
+      "independently_verified": false
+    }
+  ],
+  "bootstrap": {
+    "status": "not_implemented",
+    "permanent_enrollment_permitted": false
+  }
+}

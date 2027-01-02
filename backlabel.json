@@ -58,7 +58,17 @@
   "implementation": {
     "configuration_format": "JSON",
     "procedure_language": "Bash",
-    "independent_verification": true
+    "independent_verification": true,
+    "identity": {
+      "directory": "identity",
+      "procedure": "identity/procedure.json",
+      "inspection": "identity/inspect.sh",
+      "cryptographic_tests": "identity/test.sh",
+      "structural_validation": "identity/validate.py",
+      "schema_validation_engine": "Python jsonschema Draft 2020-12",
+      "status": "published_pending_functional_verification",
+      "permanent_bootstrap_implemented": false
+    }
   },
   "execution": {
     "provider_independent": true,
