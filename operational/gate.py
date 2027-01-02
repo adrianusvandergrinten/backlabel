@@ -192,6 +192,77 @@ def prepare_authorization(payload, signature, policy, instance, registry, krl):
     return approval
 
 
+def execute_reviewed(payload, signature):
+    """Internal orchestration for deployment review, not an exposed entrypoint."""
+    from inspection import dispatch_internal
+    from validate_semantics import instant
+    with locked_state():
+        policy, instance, registry, krl = load_trust()
+        approval = prepare_authorization(payload, signature, policy, instance, registry, krl)
+        aid, eid = approval["authorization_id"], approval["execution_id"]
+        require(not (STATE / ("authorization-" + aid)).exists(), "authorization_replayed")
+        require(not (STATE / ("execution-" + eid)).exists(), "execution_replayed")
+        require(instant(approval["expires_at"]) > datetime.now(timezone.utc), "expired")
+        create_record(STATE, "pending", canonical({"execution_id": eid}))
+        create_record(STATE, "authorization-" + aid, payload)
+        create_record(STATE, "authorization-signature-" + aid, signature)
+        create_record(STATE, "execution-" + eid, canonical({"authorization_id": aid,
+                      "policy": policy, "registry_sha256": digest(canonical(registry)),
+                      "krl_sha256": digest(krl)}))
+        result = dispatch_internal(PROCEDURE, OPERATION, policy["script_sha256"])
+        create_record(STATE, "stdout-" + eid, result["stdout"])
+        create_record(STATE, "stderr-" + eid, result["stderr"])
+        evidence = {"execution_id": eid, "authorization_id": aid,
+                    "exit_status": result["exit_status"],
+                    "stdout_sha256": digest(result["stdout"]),
+                    "stderr_sha256": digest(result["stderr"]),
+                    "script_sha256": result["script_sha256"],
+                    "finished_at": datetime.now(timezone.utc).isoformat()}
+        create_record(STATE, "evidence-" + eid, canonical(evidence))
+        (STATE / "pending").unlink()
+        sync_directory(STATE)
+        return evidence
+
+
+def verify_reviewed(payload, signature):
+    """Internal completion orchestration; requires separately reviewed deployment."""
+    from validate_authority import decode_record, native_verify
+    from validate import validate_record
+    from validate_semantics import instant
+    with locked_state():
+        policy, instance, registry, krl = load_trust()
+        verification = decode_record(payload)
+        validate_record("verification", verification)
+        eid = identifier(verification["execution_id"])
+        vid = identifier(verification["verification_id"])
+        execution = decode_record(protected_read(STATE / ("execution-" + eid)))
+        require(execution["policy"] == policy, "policy_changed")
+        aid = identifier(execution["authorization_id"])
+        approval = decode_record(protected_read(STATE / ("authorization-" + aid)))
+        evidence = decode_record(protected_read(STATE / ("evidence-" + eid)))
+        require(evidence["execution_id"] == eid and evidence["authorization_id"] == aid,
+                "execution_evidence_binding")
+        for name in ("stdout", "stderr"):
+            require(digest(protected_read(STATE / (name + "-" + eid))) ==
+                    evidence[name + "_sha256"], "output_digest_mismatch")
+        verification_binding(verification, approval, policy, evidence)
+        require(instant(evidence["finished_at"]) <= instant(verification["verified_at"])
+                <= datetime.now(timezone.utc), "verification_time_order")
+        with signer_snapshot(registry, verification["verifier_identity"], "verification",
+                             signature, krl) as (allowed, revoked, sig):
+            native_verify(payload, sig, verification["verifier_identity"], allowed, revoked,
+                          namespace="backlabel.verification")
+        require(not (STATE / ("completed-" + eid)).exists(), "execution_completed")
+        require(not (STATE / ("verification-" + vid)).exists(), "verification_replayed")
+        create_record(STATE, "pending", canonical({"execution_id": eid}))
+        create_record(STATE, "verification-" + vid, payload)
+        create_record(STATE, "verification-signature-" + vid, signature)
+        create_record(STATE, "completed-" + eid, canonical({"verification_id": vid,
+                      "evidence_sha256": digest(canonical(evidence))}))
+        (STATE / "pending").unlink()
+        sync_directory(STATE)
+
+
 def run_candidate(payload, signature):
     """Disabled until deployment review; never grant sudo access to this module."""
     raise ValueError("deployment_not_authorized")
