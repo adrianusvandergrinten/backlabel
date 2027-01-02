@@ -287,7 +287,21 @@
         }
       },
       "status": "published",
-      "independently_verified": false
+      "independently_verified": false,
+      "administrator_authorization": {
+        "scope": "all_existing_arch_linux_installations",
+        "manual_procedure": true,
+        "inspect_effective_policy_and_group_membership": true,
+        "explicit_human_authorisation_required": true,
+        "automatic_group_privileges": false,
+        "passwordless_default": false,
+        "individual_rule_example_path": "/etc/sudoers.d/90-administrator",
+        "overwrite_existing": false,
+        "preserve_root_access": true,
+        "verify_complete_policy_and_authentication": true,
+        "independent_recovery_distinct": true,
+        "independently_verified": false
+      }
     },
     {
       "id": "system.04",
@@ -730,6 +744,29 @@
             "post_change_connectivity_and_persistence",
             "independent_reproducibility"
           ]
+        }
+      },
+      "system.03": {
+        "status": "assessment_started",
+        "configuration_changes": false,
+        "administrator_authorization": {
+          "source_commit": "18f4e23293403bcffe367a796611fa240de839b1",
+          "evidence": "maintainer_reported",
+          "sudo_version": "1.9.17.p2-7",
+          "root_authority_confirmed": true,
+          "sudoers_syntax_valid": true,
+          "intended_administrator_supplementary_groups": false,
+          "intended_administrator_sudo_allowed": false,
+          "other_wheel_member_present": true,
+          "other_member_password_locked": true,
+          "other_member_sudo_allowed": false,
+          "wheel_rules_enabled": false,
+          "include_directory_empty": true,
+          "individual_rule_proposed": true,
+          "policy_modified": false,
+          "authentication_verified": false,
+          "independent_recovery_verified": false,
+          "independently_verified": false
         }
       }
     }
