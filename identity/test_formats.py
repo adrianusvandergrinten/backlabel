@@ -57,7 +57,9 @@ class FormatTests(unittest.TestCase):
                                          format_checker=format_checker())
         for value in ("https://example.invalid/repo.git", "ssh://git@example.invalid:22/repo",
                       "file:///srv/repo", "urn:example:repository", "git://[::1]/repo",
-                      "https://example.invalid/a%20b?q=x/y#part", "x://[v1.a:b]/"):
+                      "https://example.invalid/a%20b?q=x/y#part", "x://[v1.a:b]/",
+                      "https://host:443/repo", "https://host/a$b&c",
+                      "x://[v1.$&]/", "ssh://user:pass@host:22/repo"):
             with self.subTest(value=value):
                 self.assertTrue(validator.is_valid(value))
 
@@ -68,7 +70,9 @@ class FormatTests(unittest.TestCase):
                       "https:/repo", "https://host:abc/repo", "https://[bad]/",
                       "https://[fe80::1%25eth0]/", "https://host/a%2",
                       "https://host/a%GG", "https://host/a b", "https://host/é",
-                      "https://host/a\\b", "https://host/#a#b", "x:a\n", None):
+                      "https://host/a\\b", "https://host/#a#b", "x:a\n", None,
+                      "https://host:12abc/repo", "https://host:22:33/repo",
+                      "https://[::1]:abc/repo", "https://host/a(b):c@d|e"):
             with self.subTest(value=value):
                 self.assertFalse(validator.is_valid(value))
 

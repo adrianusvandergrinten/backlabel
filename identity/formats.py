@@ -42,7 +42,7 @@ def timestamp_valid(value):
 # RFC 3986 absolute URI syntax, without scheme-specific reachability checks.
 _UNRESERVED = r"[A-Za-z0-9._~-]"
 _PCT = r"%[0-9A-Fa-f]{2}"
-_SUB = r"[!def format_checker():'()*+,;=]"
+_SUB = r"[!$&'()*+,;=]"
 _REG = rf"(?:{_UNRESERVED}|{_PCT}|{_SUB})"
 _PCHAR = rf"(?:{_REG}|[:@])"
 _PATH = re.compile(rf"(?:{_PCHAR}|/)*")
@@ -69,7 +69,7 @@ def uri_valid(value):
         if host.startswith("["):
             import ipaddress
             literal = host[1:-1]
-            if not re.fullmatch(r"[vV][0-9A-Fa-f]+\.[A-Za-z0-9._~!def format_checker():'()*+,;=:-]+", literal):
+            if not re.fullmatch(r"[vV][0-9A-Fa-f]+\.[A-Za-z0-9._~!$&'()*+,;=:-]+", literal):
                 try:
                     if "%" in literal:
                         return False
