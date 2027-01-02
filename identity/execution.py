@@ -56,9 +56,9 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
     Synthetic evidence and caller-selected trust are not authoritative.
     The older transition helper remains a synthetic unit-test interface.
     """
-    from validate_authority import validate_signed_candidate
+    from validate_authority import validate_signed_candidate, decode_record
     from validate_semantics import check_required_evidence, check_records
-    from trust import check_candidate_registry
+    from trust import check_candidate_registry, assessed_candidate_files
     require(str(UUID(execution_id)) == execution_id, "execution_uuid")
     name = "execution-" + execution_id
     with store.transaction():
@@ -71,9 +71,11 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
         check_required_evidence(required, evidence)
         check_candidate_registry(instance, registry)
         canonical = {k: v for k, v in record.items() if k != "synthetic_only"}
-        approval = validate_signed_candidate(payload, signature, instance, canonical, registry,
-                                    expected_scope, parameter_bytes,
-                                    allowed_signers, revoked_keys)
+        principal = decode_record(payload)["authorizer_identity"]
+        with assessed_candidate_files(instance, registry, allowed_signers, revoked_keys,
+                                      "backlabel.authorization", principal) as (allowed, revoked):
+            approval = validate_signed_candidate(payload, signature, instance, canonical, registry,
+                                        expected_scope, parameter_bytes, allowed, revoked)
         now = datetime.now(timezone.utc)
         check_records(instance, record, [approval], [], registry, model, now)
         require("executing" in model["transitions"]["authorized"], "forbidden_transition")
@@ -81,9 +83,12 @@ def guarded_candidate_start(store, execution_id, instance, registry, payload,
                 "authorization_not_current")
         aid = approval["authorization_id"]
         require(str(UUID(aid)) == aid, "authorization_uuid")
+        require(store.read("authorization-" + aid) is None, "already_consumed")
         with store.guarded_update(execution_id):
             store.consume("authorization", aid, execution_id)
             store.write("approval-digest-" + aid, {"sha256": hashlib.sha256(payload).hexdigest(),
+                        "binding": execution_id})
+            store.write("approval-evidence-" + aid, {"payload_hex": payload.hex(),
                         "binding": execution_id})
             stamp = now.isoformat()
             record["transition_history"].append(dict(from_state="authorized",
@@ -105,7 +110,7 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
     verification = decode_record(verification_payload)
     from validate import validate_record
     from validate_semantics import check_records, check_required_evidence
-    from trust import check_candidate_registry
+    from trust import check_candidate_registry, assessed_candidate_files
     require(str(UUID(execution_id)) == execution_id, "execution_uuid")
     name = "execution-" + execution_id
     with store.transaction():
@@ -126,11 +131,16 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
         require(store.read("approval-digest-" + approval["authorization_id"]) ==
                 {"sha256": hashlib.sha256(approval_payload).hexdigest(), "binding": execution_id},
                 "approval_digest_mismatch")
+        require(store.read("approval-evidence-" + approval["authorization_id"]) ==
+                {"payload_hex": approval_payload.hex(), "binding": execution_id},
+                "approval_evidence_mismatch")
         require(approval["decision"] == "approved", "approval_required")
         require(verification["verifier_identity"] != record["executor_identity"],
                 "independent_verifier_required")
-        verification = verify_candidate(verification_payload, signature, registry,
-                                        allowed_signers, revoked_keys)
+        with assessed_candidate_files(instance, registry, allowed_signers, revoked_keys,
+                                      "backlabel.verification", verification["verifier_identity"]) as (allowed, revoked):
+            verification = verify_candidate(verification_payload, signature, registry,
+                                            allowed, revoked)
         require(verification["outcome"] == "passed", "verification_not_passed")
         conditions = verification["conditions"]
         evidence = {item["condition"]: item for item in conditions}
@@ -153,6 +163,7 @@ def guarded_candidate_complete(store, execution_id, instance, registry, approval
         require(store.read("verification-" + vid) is None, "verification_replayed")
         with store.guarded_update(execution_id):
             store.write("verification-" + vid, {"binding": execution_id,
-                        "sha256": hashlib.sha256(verification_payload).hexdigest()})
+                        "sha256": hashlib.sha256(verification_payload).hexdigest(),
+                        "payload_hex": verification_payload.hex()})
             store.write(name, record)
         return record

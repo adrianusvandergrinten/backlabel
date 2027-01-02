@@ -88,6 +88,32 @@ class IntegrationTests(unittest.TestCase):
             self.payload, self.signature, "synthetic", self.parameters,
             self.allowed, self.revoked, ["synthetic"], self.evidence, self.model)
 
+    def test_snapshot_mismatch_blocks_start(self):
+        self.allowed.write_text("wrong")
+        with self.assertRaisesRegex(ValueError, "snapshot_signer_mismatch"):
+            self.start()
+
+    def test_snapshot_copies_assessed_bytes(self):
+        from trust import assessed_candidate_files
+        with assessed_candidate_files(self.instance, self.registry, self.allowed,
+                self.revoked, "backlabel.authorization",
+                self.approval["authorizer_identity"]) as (allowed, revoked):
+            original = allowed.read_bytes()
+            self.allowed.write_text("wrong")
+            self.assertEqual(allowed.read_bytes(), original)
+            self.assertEqual(revoked.read_bytes(), self.revoked.read_bytes())
+
+    def test_missing_approval_evidence(self):
+        verification = self.verification()
+        with self.store.transaction():
+            self.store.write("approval-evidence-" + self.aid, {"binding": self.eid})
+        with self.assertRaisesRegex(ValueError, "approval_evidence_mismatch"):
+            self.complete(verification)
+
+    def test_readiness_blocks_operational_use(self):
+        from trust import readiness_findings
+        self.assertIn("privileged_state_writer_unimplemented", readiness_findings())
+
     def test_pending_update_blocks_start(self):
         with self.store.transaction():
             self.store.write("pending-update", {"binding": self.eid, "pending": True})
@@ -203,7 +229,7 @@ class IntegrationTests(unittest.TestCase):
     def test_verification_untrusted(self):
         verification = self.verification()
         self.registry["identities"][-1]["status"] = "revoked"
-        with self.assertRaisesRegex(ValueError, "unique_active_verifier_required"):
+        with self.assertRaisesRegex(ValueError, "unique_active_snapshot_key"):
             self.complete(verification)
 
     def test_approval_substitution(self):

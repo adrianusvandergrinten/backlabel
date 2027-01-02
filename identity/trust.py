@@ -105,3 +105,36 @@ def candidate_snapshot(instance, registry, allowed_signers, revoked_keys, namesp
     require(signers.strip() == expected, "snapshot_signer_mismatch")
     require(krl.startswith(b"SSHKRL\n\0"), "snapshot_krl_format")
     return signers, krl
+
+
+from contextlib import contextmanager
+
+
+@contextmanager
+def assessed_candidate_files(instance, registry, allowed, revoked, namespace, principal):
+    """Use copies of assessed bytes, not the original caller paths."""
+    import tempfile
+    signers, krl = candidate_snapshot(instance, registry, allowed, revoked, namespace, principal)
+    with tempfile.TemporaryDirectory(prefix="backlabel-snapshot-", dir="/tmp") as directory:
+        root = Path(directory)
+        a, k = root / "allowed", root / "revoked"
+        for path, data in ((a, signers), (k, krl)):
+            with path.open("xb") as stream:
+                os.fchmod(stream.fileno(), 0o600)
+                stream.write(data)
+        yield a, k
+
+
+def readiness_findings():
+    """Read-only assessment; absence of findings is not operational authorization."""
+    findings = []
+    try:
+        inspect_live_layout()
+    except (OSError, ValueError):
+        findings.append("protected_trust_layout_unverified")
+    findings.extend(("protected_trust_acquisition_unimplemented",
+                     "privileged_state_writer_unimplemented",
+                     "independent_evidence_and_policy_unverified",
+                     "power_loss_recovery_unverified",
+                     "system_readiness_requires_separate_evidence"))
+    return findings
